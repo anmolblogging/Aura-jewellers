@@ -15,7 +15,7 @@ const NAV_LEFT = [
 ];
 
 export function Navbar() {
-  const { theme, toggleTheme, arabic, toggleLanguage } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -86,15 +86,6 @@ export function Navbar() {
 
             <button
               type="button"
-              onClick={toggleLanguage}
-              className="hidden lg:inline-block text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-200 cursor-pointer"
-              title="Toggle language"
-            >
-              {arabic ? "English" : "العربية"}
-            </button>
-
-            <button
-              type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
               className="hidden sm:inline-flex items-center justify-center p-1.5 text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-200 cursor-pointer"
@@ -158,14 +149,7 @@ export function Navbar() {
                 Book a viewing
               </Link>
 
-              <div className="flex items-center justify-between text-[13px] text-[var(--muted)]">
-                <button
-                  type="button"
-                  onClick={toggleLanguage}
-                  className="hover:text-[var(--ink)]"
-                >
-                  {arabic ? "English" : "العربية"}
-                </button>
+              <div className="flex items-center justify-end text-[13px] text-[var(--muted)]">
                 <button
                   type="button"
                   onClick={toggleTheme}
