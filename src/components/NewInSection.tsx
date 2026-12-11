@@ -37,11 +37,11 @@ export function NewInSection() {
           {NEW_IN_PRODUCTS.map((product, idx) => (
             <motion.article
               key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, ease: EASE, delay: idx * 0.08 }}
-              className="group flex flex-col"
+              initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0 0 0)" }}
+              whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.85, ease: EASE, delay: idx * 0.08 }}
+              className="group flex flex-col transition-transform duration-500 ease-out hover:-translate-y-1"
             >
               <Link href="/contact" className="block">
                 <div
@@ -64,7 +64,7 @@ export function NewInSection() {
 
                 <div className="mt-4 flex flex-col gap-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-serif-display text-lg text-[var(--ink)]">
+                    <h3 className="font-serif-display text-lg text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
                       {product.name}
                     </h3>
                     <span className="text-[13px] text-[var(--ink)] tabular-nums shrink-0">

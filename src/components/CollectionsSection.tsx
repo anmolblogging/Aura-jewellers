@@ -37,11 +37,11 @@ export function CollectionsSection() {
           {COLLECTIONS.map((col, idx) => (
             <motion.article
               key={col.name}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, ease: EASE, delay: idx * 0.09 }}
-              className="group"
+              initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0 0 0)" }}
+              whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.85, ease: EASE, delay: idx * 0.09 }}
+              className="group transition-transform duration-500 ease-out hover:-translate-y-1"
             >
               <Link href="/contact" className="block">
                 <div
@@ -55,7 +55,7 @@ export function CollectionsSection() {
                   />
                 </div>
 
-                <div className="mt-4 flex flex-col gap-0.5">
+                <div className="mt-4 flex flex-col gap-0.5 pb-2 relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[var(--ink)] after:transition-all after:duration-500 group-hover:after:w-full">
                   <h3 className="font-serif-display text-xl text-[var(--ink)]">
                     {col.name}
                   </h3>

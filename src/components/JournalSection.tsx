@@ -37,11 +37,11 @@ export function JournalSection() {
           {JOURNAL_POSTS.map((post, idx) => (
             <motion.article
               key={post.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, ease: EASE, delay: idx * 0.09 }}
-              className="group"
+              initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0 0 0)" }}
+              whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.85, ease: EASE, delay: idx * 0.09 }}
+              className="group transition-transform duration-500 ease-out hover:-translate-y-1"
             >
               <Link href="/contact" className="block">
                 <div
@@ -61,7 +61,7 @@ export function JournalSection() {
                   <span>{post.readTime}</span>
                 </div>
 
-                <h3 className="mt-1.5 font-serif-display text-xl text-[var(--ink)] group-hover:text-[var(--muted)] transition-colors">
+                <h3 className="mt-1.5 font-serif-display text-xl text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                   {post.title}
                 </h3>
               </Link>

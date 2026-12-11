@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Sun, Moon, ShoppingBag, ArrowUpRight, Phone } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { SALON_INFO } from "@/lib/aura-data";
@@ -18,6 +18,13 @@ export function Navbar() {
   const { theme, toggleTheme, arabic, toggleLanguage } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
     <>
       <header
@@ -27,45 +34,52 @@ export function Navbar() {
           borderBottom: "1px solid var(--border)",
         }}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-10">
-          {/* Desktop Left Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-[13px] tracking-[0.02em]">
-            {NAV_LEFT.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-200"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+        {/* Scroll progress hairline */}
+        <motion.div
+          style={{ scaleX, transformOrigin: "0% 50%" }}
+          className="absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent)] z-50"
+        />
 
-          {/* Mobile/Tablet Menu Button */}
-          <div className="flex lg:hidden items-center">
+        <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-3 items-center px-5 md:px-10">
+          {/* Left: Desktop Links / Mobile Menu Button */}
+          <div className="flex items-center justify-start">
+            <nav className="hidden lg:flex items-center gap-7 text-[13px] tracking-[0.02em]">
+              {NAV_LEFT.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="relative py-1 text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[var(--ink)] after:transition-all after:duration-300 hover:after:w-full"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
             <button
               type="button"
               onClick={() => setDrawerOpen((o) => !o)}
               aria-label={drawerOpen ? "Close menu" : "Open menu"}
-              className="p-1.5 text-[var(--ink)]"
+              className="lg:hidden p-1.5 text-[var(--ink)]"
             >
               {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
 
-          {/* Center Wordmark */}
-          <Link
-            href="/"
-            className="font-serif-display text-[17px] tracking-[0.32em] pl-[0.32em] uppercase text-[var(--ink)]"
-          >
-            AURA
-          </Link>
+          {/* Center: Mathematically Centered Wordmark */}
+          <div className="flex items-center justify-center">
+            <Link
+              href="/"
+              className="font-serif-display text-[17px] tracking-[0.34em] pl-[0.34em] uppercase text-[var(--ink)] transition-opacity hover:opacity-75"
+            >
+              AURA
+            </Link>
+          </div>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-5 text-[13px]">
+          {/* Right: Actions */}
+          <div className="flex items-center justify-end gap-5 text-[13px]">
             <Link
               href="/contact"
-              className="hidden lg:inline-block text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-200"
+              className="hidden lg:inline-block relative py-1 text-[var(--muted)] hover:text-[var(--ink)] transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[var(--ink)] after:transition-all after:duration-300 hover:after:w-full"
             >
               Contact
             </Link>

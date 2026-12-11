@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { RevealText } from "./RevealText";
 import { CRAFT_STEPS, IMAGES } from "@/lib/aura-data";
@@ -9,6 +10,13 @@ import { CRAFT_STEPS, IMAGES } from "@/lib/aura-data";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CraftSection() {
+  const imageWrapRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: imageWrapRef,
+    offset: ["start end", "end start"],
+  });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+
   return (
     <section
       id="craftsmanship"
@@ -16,11 +24,12 @@ export function CraftSection() {
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          {/* Left Workshop Photo */}
+          {/* Left Workshop Photo with parallax */}
           <motion.div
+            ref={imageWrapRef}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.85, ease: EASE }}
             className="lg:col-span-6"
           >
@@ -28,10 +37,11 @@ export function CraftSection() {
               data-cursor="media"
               className="group relative aspect-[4/5] w-full overflow-hidden bg-[var(--bg-soft)]"
             >
-              <img
+              <motion.img
+                style={{ y: imgY, scale: 1.08 }}
                 src={IMAGES.craftMicroscope}
                 alt="A setter at the microscope"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
               />
             </div>
           </motion.div>
@@ -44,17 +54,17 @@ export function CraftSection() {
               className="font-serif-display text-3xl sm:text-4xl md:text-[42px] leading-[1.15] text-[var(--ink)]"
             />
 
-            <div className="mt-10 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+            <div className="mt-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
               {CRAFT_STEPS.map((step, idx) => (
                 <motion.div
                   key={step.number}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.7, ease: EASE, delay: idx * 0.08 }}
-                  className="grid grid-cols-12 gap-4 py-7"
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: idx * 0.1 }}
+                  className="grid grid-cols-12 gap-4 py-6 transition-all duration-300 hover:pl-2"
                 >
-                  <span className="col-span-2 text-[12px] tracking-[0.12em] text-[var(--muted-2)] pt-1">
+                  <span className="col-span-2 text-[12px] tracking-[0.12em] text-[var(--accent)] pt-1">
                     {step.number}
                   </span>
                   <div className="col-span-10 space-y-2">

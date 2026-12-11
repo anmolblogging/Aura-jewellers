@@ -18,48 +18,53 @@ export function RevealText({
   as: Tag = "p",
   className = "",
   delay = 0,
-  stagger = 0.035,
+  stagger = 0.03,
   immediate = false,
 }: RevealTextProps) {
   const words = text.split(" ");
+  const MotionTag = motion[Tag];
+
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: stagger,
+        delayChildren: delay,
+      },
+    },
+  };
+
+  const wordVariants = {
+    hidden: { y: "110%", opacity: 0 },
+    visible: {
+      y: "0%",
+      opacity: 1,
+      transition: {
+        duration: 0.85,
+        ease: EASE_OUT_EXPO,
+      },
+    },
+  };
 
   return (
-    <Tag className={className}>
+    <MotionTag
+      className={className}
+      variants={containerVariants}
+      initial="hidden"
+      animate={immediate ? "visible" : undefined}
+      whileInView={immediate ? undefined : "visible"}
+      viewport={immediate ? undefined : { once: true, amount: 0.05 }}
+    >
       {words.map((word, idx) => (
         <span
           key={`${word}-${idx}`}
-          className="inline-block overflow-clip align-top py-[0.12em] -my-[0.12em] mr-[0.26em] last:mr-0"
+          className="inline-block overflow-hidden align-top py-[0.08em] -my-[0.08em] mr-[0.26em] last:mr-0"
         >
-          {immediate ? (
-            <motion.span
-              className="inline-block"
-              initial={{ y: "115%" }}
-              animate={{ y: "0%" }}
-              transition={{
-                duration: 0.9,
-                ease: EASE_OUT_EXPO,
-                delay: delay + idx * stagger,
-              }}
-            >
-              {word}
-            </motion.span>
-          ) : (
-            <motion.span
-              className="inline-block"
-              initial={{ y: "115%" }}
-              whileInView={{ y: "0%" }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.9,
-                ease: EASE_OUT_EXPO,
-                delay: delay + idx * stagger,
-              }}
-            >
-              {word}
-            </motion.span>
-          )}
+          <motion.span className="inline-block" variants={wordVariants}>
+            {word}
+          </motion.span>
         </span>
       ))}
-    </Tag>
+    </MotionTag>
   );
 }

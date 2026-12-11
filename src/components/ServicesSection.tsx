@@ -25,9 +25,9 @@ export function ServicesSection() {
               key={service.title}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.7, ease: EASE, delay: idx * 0.08 }}
-              className="flex flex-col gap-2.5"
+              className="flex flex-col gap-2.5 transition-transform duration-300 hover:-translate-y-1"
             >
               <h3 className="font-serif-display text-xl text-[var(--ink)]">
                 {service.title}

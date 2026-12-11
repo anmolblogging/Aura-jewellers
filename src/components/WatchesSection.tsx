@@ -11,9 +11,19 @@ export function WatchesSection() {
   return (
     <section
       id="watches"
-      className="bg-[var(--bg-deep)] py-12 md:py-16 text-[var(--on-deep)]"
+      className="relative overflow-hidden bg-[var(--bg-deep)] py-12 md:py-16 text-[var(--on-deep)]"
     >
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+      {/* Subtle rotating watch dial bezel motif */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
+        className="pointer-events-none absolute -left-48 top-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full border border-white/[0.05] flex items-center justify-center"
+      >
+        <div className="h-[400px] w-[400px] rounded-full border border-dashed border-white/[0.06]" />
+      </motion.div>
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 md:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Left Content */}
           <div className="lg:col-span-6 flex flex-col">
@@ -31,15 +41,15 @@ export function WatchesSection() {
             </p>
 
             {/* Watch Rows */}
-            <div className="mt-10 divide-y divide-white/15 border-t border-b border-white/15">
+            <div className="mt-8 divide-y divide-white/15 border-t border-b border-white/15">
               {WATCHES.map((watch, idx) => (
                 <motion.div
                   key={watch.name}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.7, ease: EASE, delay: idx * 0.1 }}
-                  className="flex items-baseline justify-between gap-4 py-6"
+                  className="flex items-baseline justify-between gap-4 py-6 transition-all duration-300 hover:pl-2"
                 >
                   <div className="space-y-1">
                     <h3 className="font-serif-display text-xl text-white">
@@ -54,10 +64,10 @@ export function WatchesSection() {
               ))}
             </div>
 
-            <div className="mt-9">
+            <div className="mt-8">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center border border-white/30 px-6 py-3.5 text-[13px] tracking-[0.03em] text-white transition-colors duration-200 hover:bg-white hover:text-[#131211]"
+                className="inline-flex items-center justify-center border border-white/30 px-6 py-3.5 text-[13px] tracking-[0.03em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#131211]"
               >
                 Explore watches
               </Link>
@@ -66,9 +76,9 @@ export function WatchesSection() {
 
           {/* Right Wrist Photo */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0 0 0)" }}
+            whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.85, ease: EASE }}
             className="lg:col-span-6"
           >
