@@ -77,14 +77,21 @@
   border-radius: 50%;
   border: 1px solid #ffffff;
   mix-blend-mode: difference;
+  pointer-events-none: none;
   pointer-events: none;
   z-index: 9995;
   opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: #141312;
   transition:
-    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -97,6 +104,44 @@
   height: 88px;
   margin: -44px 0 0 -44px;
   background-color: #ffffff;
+}
+
+.fx-ring .fx-ring-label {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fx-ring.fx-media .fx-ring-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Luxury button light sheen */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-luxury::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-luxury:hover::after {
+  left: 140%;
 }
 
 /* Warm radial light sweep for Services section */

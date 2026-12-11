@@ -26,14 +26,24 @@ export function HeroSection() {
       {/* Subtle warm radial aura behind hero */}
       <motion.div
         aria-hidden="true"
-        animate={{ opacity: [0.35, 0.6, 0.35], scale: [1, 1.06, 1] }}
+        animate={{ opacity: [0.35, 0.65, 0.35], scale: [1, 1.08, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[520px] w-[520px] rounded-full blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[540px] w-[540px] rounded-full blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(216, 180, 130, 0.16) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(216, 180, 130, 0.18) 0%, transparent 70%)",
         }}
       />
+
+      {/* Delicate rotating celestial filigree ring */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
+        className="pointer-events-none absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[380px] md:h-[460px] md:w-[460px] rounded-full border border-[var(--border)] opacity-55"
+      >
+        <div className="absolute inset-5 rounded-full border border-dashed border-[var(--border)]" />
+      </motion.div>
 
       <div className="relative z-10 mx-auto flex min-h-[calc(86vh-4rem)] max-w-[1440px] flex-col justify-between px-5 pt-5 pb-6 md:px-10 md:pt-7 md:pb-8">
         {/* Top Monumental Wordmark + Floating Pendant */}
@@ -100,7 +110,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="#new-in"
-              className="group relative inline-flex items-center justify-center overflow-hidden px-6 py-3.5 text-[13px] tracking-[0.03em] transition-transform duration-300 hover:-translate-y-0.5"
+              className="btn-luxury inline-flex items-center justify-center px-6 py-3.5 text-[13px] tracking-[0.03em] transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.98]"
               style={{
                 backgroundColor: "var(--ink)",
                 color: "var(--bg)",
@@ -110,7 +120,7 @@ export function HeroSection() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center border border-[var(--border-strong)] px-6 py-3.5 text-[13px] tracking-[0.03em] text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--bg-soft)]"
+              className="inline-flex items-center justify-center border border-[var(--border-strong)] px-6 py-3.5 text-[13px] tracking-[0.03em] text-[var(--ink)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--bg-soft)] active:scale-[0.98]"
             >
               Book a private viewing
             </Link>

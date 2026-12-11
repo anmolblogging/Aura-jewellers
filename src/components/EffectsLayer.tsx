@@ -54,7 +54,9 @@ export function EffectsLayer() {
   return (
     <>
       <div className="fx-grain" aria-hidden="true" />
-      <div ref={ringRef} className="fx-ring" aria-hidden="true" />
+      <div ref={ringRef} className="fx-ring" aria-hidden="true">
+        <span className="fx-ring-label font-medium uppercase">View</span>
+      </div>
     </>
   );
 }

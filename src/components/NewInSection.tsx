@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { RevealText } from "./RevealText";
 import { NEW_IN_PRODUCTS } from "@/lib/aura-data";
 
@@ -41,7 +41,7 @@ export function NewInSection() {
               whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.85, ease: EASE, delay: idx * 0.08 }}
-              className="group flex flex-col transition-transform duration-500 ease-out hover:-translate-y-1"
+              className="group flex flex-col transition-transform duration-500 ease-out hover:-translate-y-1.5"
             >
               <Link href="/contact" className="block">
                 <div
@@ -60,6 +60,17 @@ export function NewInSection() {
                     alt={`${product.name} alternate view`}
                     className="absolute inset-0 h-full w-full object-cover opacity-0 scale-105 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
                   />
+                  {/* Floating Corner Pill */}
+                  <span
+                    className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+                    style={{
+                      backgroundColor: "color-mix(in srgb, var(--bg) 90%, transparent)",
+                      color: "var(--ink)",
+                    }}
+                  >
+                    <span>Enquire</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </span>
                 </div>
 
                 <div className="mt-4 flex flex-col gap-1">

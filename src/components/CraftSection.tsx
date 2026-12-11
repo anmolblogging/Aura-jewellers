@@ -11,11 +11,18 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CraftSection() {
   const imageWrapRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const stepsWrapRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: imgProgress } = useScroll({
     target: imageWrapRef,
     offset: ["start end", "end start"],
   });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const imgY = useTransform(imgProgress, [0, 1], ["-5%", "5%"]);
+
+  const { scrollYProgress: stepsProgress } = useScroll({
+    target: stepsWrapRef,
+    offset: ["start 80%", "end 55%"],
+  });
 
   return (
     <section
@@ -46,7 +53,7 @@ export function CraftSection() {
             </div>
           </motion.div>
 
-          {/* Right Steps Content */}
+          {/* Right Steps Content with scroll-drawn vertical progress line */}
           <div className="lg:col-span-6 flex flex-col">
             <RevealText
               as="h2"
@@ -54,7 +61,16 @@ export function CraftSection() {
               className="font-serif-display text-3xl sm:text-4xl md:text-[42px] leading-[1.15] text-[var(--ink)]"
             />
 
-            <div className="mt-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+            <div
+              ref={stepsWrapRef}
+              className="relative mt-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]"
+            >
+              {/* Scroll-driven vertical accent line */}
+              <motion.div
+                style={{ scaleY: stepsProgress, transformOrigin: "50% 0%" }}
+                className="pointer-events-none absolute left-0 top-0 bottom-0 w-[2px] bg-[var(--accent)]"
+              />
+
               {CRAFT_STEPS.map((step, idx) => (
                 <motion.div
                   key={step.number}
@@ -62,7 +78,7 @@ export function CraftSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.7, ease: EASE, delay: idx * 0.1 }}
-                  className="grid grid-cols-12 gap-4 py-6 transition-all duration-300 hover:pl-2"
+                  className="grid grid-cols-12 gap-4 py-6 pl-4 transition-all duration-300 hover:pl-6"
                 >
                   <span className="col-span-2 text-[12px] tracking-[0.12em] text-[var(--accent)] pt-1">
                     {step.number}

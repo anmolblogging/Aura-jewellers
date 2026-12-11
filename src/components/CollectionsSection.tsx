@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { RevealText } from "./RevealText";
 import { COLLECTIONS } from "@/lib/aura-data";
@@ -9,8 +10,18 @@ import { COLLECTIONS } from "@/lib/aura-data";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CollectionsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Subtle staggered editorial column parallax on desktop
+  const evenY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+
   return (
     <section
+      ref={sectionRef}
       id="collections"
       className="border-b border-[var(--border)] bg-[var(--bg-soft)] py-12 md:py-16"
     >
@@ -37,11 +48,12 @@ export function CollectionsSection() {
           {COLLECTIONS.map((col, idx) => (
             <motion.article
               key={col.name}
+              style={idx % 2 === 1 ? { y: evenY } : undefined}
               initial={{ opacity: 0, y: 24, clipPath: "inset(8% 0 0 0)" }}
               whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.85, ease: EASE, delay: idx * 0.09 }}
-              className="group transition-transform duration-500 ease-out hover:-translate-y-1"
+              className="group transition-transform duration-500 ease-out hover:-translate-y-1.5"
             >
               <Link href="/contact" className="block">
                 <div
@@ -53,6 +65,9 @@ export function CollectionsSection() {
                     alt={col.line}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
+                  <span className="pointer-events-none absolute top-3 left-3 text-[11px] tracking-[0.14em] text-white/85 drop-shadow">
+                    0{idx + 1}
+                  </span>
                 </div>
 
                 <div className="mt-4 flex flex-col gap-0.5 pb-2 relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[var(--ink)] after:transition-all after:duration-500 group-hover:after:w-full">

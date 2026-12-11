@@ -58,7 +58,7 @@ export function ClosingSection() {
           <div className="flex flex-wrap items-center gap-3 pt-3">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center bg-white px-6 py-3.5 text-[13px] tracking-[0.03em] text-[#141312] transition-opacity duration-200 hover:opacity-90"
+              className="btn-luxury inline-flex items-center justify-center bg-white px-6 py-3.5 text-[13px] tracking-[0.03em] text-[#141312] transition-all duration-300 hover:-translate-y-0.5 hover:opacity-95"
             >
               Book a viewing
             </Link>

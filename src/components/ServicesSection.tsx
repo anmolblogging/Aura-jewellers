@@ -5,6 +5,7 @@ import { RevealText } from "./RevealText";
 import { SERVICES } from "@/lib/aura-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const NUMERALS = ["I", "II", "III", "IV"];
 
 export function ServicesSection() {
   return (
@@ -27,8 +28,11 @@ export function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.7, ease: EASE, delay: idx * 0.08 }}
-              className="flex flex-col gap-2.5 transition-transform duration-300 hover:-translate-y-1"
+              className="group relative flex flex-col gap-2.5 pt-3 transition-transform duration-300 hover:-translate-y-1 before:absolute before:top-0 before:left-0 before:h-[1px] before:w-0 before:bg-[var(--accent)] before:transition-all before:duration-500 hover:before:w-12"
             >
+              <span className="font-serif-display text-xs tracking-[0.14em] text-[var(--muted-2)]">
+                {NUMERALS[idx]}
+              </span>
               <h3 className="font-serif-display text-xl text-[var(--ink)]">
                 {service.title}
               </h3>
