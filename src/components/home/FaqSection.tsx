@@ -10,14 +10,14 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section className="bg-[var(--bg-soft)] px-5 py-20 md:px-10 md:py-28">
-      <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+    <section className="bg-[var(--bg-soft)] section">
+      <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow">Good to know</p>
-          <h2 className="mt-4 font-serif-display text-[36px] leading-[1.1] md:text-[46px]">
-            Before you <span className="font-accent text-[var(--accent)]">ask</span>
+          <h2 className="mt-4 h-section">
+            Before you <span className="accent-word">ask</span>
           </h2>
-          <p className="mt-5 max-w-[340px] text-[15px] font-light leading-[1.8] text-[var(--muted)]">
+          <p className="mt-6 lede max-w-[340px]">
             Something else on your mind?{" "}
             <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] underline underline-offset-4">
               Message us
@@ -37,8 +37,8 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center gap-6 py-6 text-left cursor-pointer"
                 >
-                  <span className="font-accent text-[18px] text-[var(--muted-2)]">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="flex-1 font-serif-display text-[19px] md:text-[21px]">{f.question}</span>
+                  <span className="text-[13px] tabular-nums tracking-[0.1em] text-[var(--muted-2)]">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="flex-1 h-item">{f.question}</span>
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${isOpen ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]" : "border-[var(--border-strong)]"}`}>
                     {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
                   </span>

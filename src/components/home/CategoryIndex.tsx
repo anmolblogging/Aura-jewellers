@@ -17,13 +17,13 @@ export function CategoryIndex() {
   const current = CATEGORY_INDEX[active];
 
   return (
-    <section id="categories" className="scroll-mt-28 px-5 py-20 md:px-10 md:py-28">
-      <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+    <section id="categories" className="scroll-mt-28 section">
+      <div className="container-site grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <div>
           <Reveal>
             <p className="eyebrow">The collection</p>
-            <h2 className="mt-4 max-w-[560px] font-serif-display text-[36px] leading-[1.1] md:text-[50px]">
-              Six ways to wear <span className="font-accent text-[var(--accent)]">22K gold</span>
+            <h2 className="mt-4 max-w-[560px] h-section">
+              Six ways to wear <span className="accent-word">22K gold</span>
             </h2>
           </Reveal>
 
@@ -39,7 +39,7 @@ export function CategoryIndex() {
                     onFocus={() => setActive(i)}
                     className="group grid grid-cols-[48px_1fr_auto] items-center gap-4 py-5 md:py-6"
                   >
-                    <span className={`font-accent text-[20px] transition-colors ${isActive ? "text-[var(--accent)]" : "text-[var(--muted-2)]"}`}>
+                    <span className={`text-[13px] tabular-nums tracking-[0.1em] transition-colors ${isActive ? "text-[var(--accent)]" : "text-[var(--muted-2)]"}`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span>
@@ -75,7 +75,7 @@ export function CategoryIndex() {
                 </motion.div>
               </AnimatePresence>
             </div>
-            <p className="mt-4 text-center font-accent text-[20px] text-[var(--muted)]">{CATEGORY_LABELS[current.id]}</p>
+            <p className="mt-4 text-center font-accent text-[15px] tracking-[0.08em] text-[var(--muted)]">{CATEGORY_LABELS[current.id]}</p>
           </div>
         </div>
       </div>

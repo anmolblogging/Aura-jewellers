@@ -57,7 +57,86 @@
 
 .font-accent {
   font-family: var(--font-accent), Georgia, serif;
-  font-style: italic;
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Layout and type system ---------- */
+
+/* Page width shared by header, sections and footer */
+.container-site {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+/* Standard vertical rhythm for every content section */
+.section {
+  padding: 96px 20px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 128px 40px;
+  }
+}
+
+/* With its own gutter, widen so content edges line up with sections */
+.container-site.gutter {
+  max-width: 1400px;
+}
+
+/* Horizontal gutter only, for bars and headers */
+.gutter {
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .gutter {
+    padding-inline: 40px;
+  }
+}
+
+/* Section heading (h2) */
+.h-section {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+
+@media (min-width: 768px) {
+  .h-section {
+    font-size: 52px;
+  }
+}
+
+/* Card and item titles (h3) */
+.h-item {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  .h-item {
+    font-size: 22px;
+  }
+}
+
+/* Intro paragraph under a section heading */
+.lede {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+/* Highlighted words inside a heading */
+.accent-word {
+  font-family: var(--font-display), Georgia, serif;
+  color: var(--gold);
 }
 
 .font-sans-body {
@@ -66,11 +145,21 @@
 
 /* Small uppercase label above a heading */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   font-family: var(--font-body), sans-serif;
   font-size: 12px;
   letter-spacing: 0.24rem;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
 }
 
 /* Temple arch: a pointed top, like a mandir doorway */

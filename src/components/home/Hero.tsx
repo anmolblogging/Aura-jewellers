@@ -13,7 +13,7 @@ export function Hero() {
     <section className="relative overflow-hidden bg-[var(--bg-deep)] text-[var(--on-deep)]">
       <Mandala className="animate-spin-slow pointer-events-none absolute -right-48 -top-40 h-[760px] w-[760px] text-[var(--gold)]/15" />
 
-      <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-16 pt-12 md:px-10 lg:min-h-[min(calc(100svh-72px),860px)] lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-16">
+      <div className="container-site gutter relative grid items-center gap-12 pb-16 pt-12 lg:min-h-[min(calc(100svh-72px),860px)] lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-16">
         <div className="relative z-10">
           <p
             style={{ animationDelay: "1.5s" }}
@@ -31,7 +31,7 @@ export function Hero() {
               </span>
             ))}
             <span className="block overflow-hidden pb-2">
-              <span className="hero-rise font-accent text-[1.08em] text-[var(--gold-soft)]" style={{ animationDelay: "1.8s" }}>
+              <span className="hero-rise text-[var(--gold-soft)]" style={{ animationDelay: "1.8s" }}>
                 family forward.
               </span>
             </span>
@@ -39,7 +39,7 @@ export function Hero() {
 
           <p
             style={{ animationDelay: "2s" }}
-            className="hero-fade mt-7 max-w-[460px] text-[16px] font-light leading-[1.8] text-[var(--on-deep)]/75"
+            className="hero-fade mt-6 lede !text-[var(--on-deep)]/75"
           >
             Temple necklaces, rani haars, jhumkas and bangles, made by karigars who
             learned the work from their fathers. Ask us on WhatsApp and we will send

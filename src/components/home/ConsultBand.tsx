@@ -10,12 +10,12 @@ export function ConsultBand() {
     <section className="relative overflow-hidden">
       <Image src={BG} alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-[var(--bg-deep)]/85" />
-      <Reveal className="relative mx-auto max-w-[820px] px-5 py-24 text-center text-[var(--on-deep)] md:py-32">
+      <Reveal className="section relative mx-auto max-w-[900px] text-center text-[var(--on-deep)]">
         <p className="eyebrow !text-[var(--gold-soft)]">Talk to us</p>
-        <h2 className="mt-5 font-serif-display text-[38px] leading-[1.1] md:text-[58px]">
-          See it on a video call <span className="font-accent text-[var(--gold-soft)]">before you decide</span>
+        <h2 className="mt-4 h-section">
+          See it on a video call <span className="accent-word !text-[var(--gold-soft)]">before you decide</span>
         </h2>
-        <p className="mx-auto mt-6 max-w-[540px] text-[16px] font-light leading-[1.8] text-[var(--on-deep)]/75">
+        <p className="mx-auto mt-6 lede !text-[var(--on-deep)]/75">
           We will turn any piece in the light for you, weigh it on camera and answer every
           question, with no pressure to buy.
         </p>

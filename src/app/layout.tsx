@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Jost, Marcellus } from "next/font/google";
+import { Jost, Marcellus, Marcellus_SC } from "next/font/google";
 import "./globals.css";
 import { Preloader } from "@/components/Preloader";
 import { EffectsLayer } from "@/components/EffectsLayer";
@@ -11,10 +11,9 @@ const display = Marcellus({
   display: "swap",
 });
 
-const accent = Cormorant_Garamond({
+const accent = Marcellus_SC({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["italic"],
+  weight: "400",
   variable: "--font-accent",
   display: "swap",
 });

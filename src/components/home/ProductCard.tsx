@@ -32,7 +32,7 @@ export function ProductCard({ product, sizes }: { product: Product; sizes: strin
           <h3 className="font-serif-display text-[17px] leading-snug md:text-[18px]">{product.name}</h3>
           <p className="mt-1 text-[13px] font-light text-[var(--muted)]">{product.note}</p>
         </div>
-        <span className="shrink-0 pt-1 font-accent text-[15px] text-[var(--accent)]">Ask price</span>
+        <span className="shrink-0 pt-1 font-accent text-[13px] text-[var(--accent)]">Ask price</span>
       </div>
     </a>
   );

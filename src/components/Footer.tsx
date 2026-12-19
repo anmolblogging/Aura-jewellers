@@ -52,10 +52,10 @@ export function Footer() {
     <footer className="relative mt-auto overflow-hidden bg-[var(--bg-deep)] text-[var(--on-deep)]">
       <Mandala className="pointer-events-none absolute -bottom-64 -left-40 h-[620px] w-[620px] text-[var(--gold)]/10" />
 
-      <div className="relative mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-20">
+      <div className="relative container-site gutter pt-24 md:pt-32">
         <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
           <div>
-            <p className="font-accent text-[26px] leading-snug text-[var(--gold-soft)] md:text-[30px]">
+            <p className="font-serif-display text-[24px] leading-snug text-[var(--gold-soft)] md:text-[28px]">
               Handcrafted 22K gold,<br />priced honestly on the day.
             </p>
             <ul className="mt-8 space-y-2 text-[14px] font-light text-[var(--on-deep)]/70">

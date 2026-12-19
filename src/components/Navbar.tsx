@@ -41,7 +41,7 @@ export function Navbar() {
             : "bg-[var(--bg-deep)] text-[var(--on-deep)]"
         }`}
       >
-        <div className="mx-auto grid h-[72px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-10">
+        <div className="container-site gutter grid h-[72px] grid-cols-[1fr_auto_1fr] items-center">
           {/* Left: navigation */}
           <div className="flex items-center">
             <button
@@ -156,7 +156,7 @@ export function Navbar() {
               <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
                 {NAV_CATEGORIES.map((c) => (
                   <li key={c.label}>
-                    <Link href={c.href} onClick={() => setDrawerOpen(false)} className="font-accent text-[19px] text-[var(--on-deep)]/80">
+                    <Link href={c.href} onClick={() => setDrawerOpen(false)} className="text-[16px] font-light text-[var(--on-deep)]/80">
                       {c.label}
                     </Link>
                   </li>
@@ -249,7 +249,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                       />
                     </div>
                     <p className="mt-3 font-serif-display text-[16px] leading-snug">{p.name}</p>
-                    <p className="mt-1 font-accent text-[15px] text-[var(--accent)]">Ask price</p>
+                    <p className="mt-1 font-accent text-[13px] text-[var(--accent)]">Ask price</p>
                   </a>
                 </li>
               ))}

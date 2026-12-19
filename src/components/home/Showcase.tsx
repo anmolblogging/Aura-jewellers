@@ -42,21 +42,18 @@ export function Showcase() {
   ];
 
   return (
-    <section id="shop" className="relative scroll-mt-28 bg-[var(--bg-soft)] px-5 py-20 md:px-10 md:py-28">
+    <section id="shop" className="relative scroll-mt-28 bg-[var(--bg-soft)] section">
       {CATEGORY_INDEX.map((c) => (
         <span key={c.id} id={`shop-${c.id}`} className="absolute top-0 scroll-mt-28" aria-hidden="true" />
       ))}
 
-      <div className="mx-auto max-w-[1440px]">
+      <div className="container-site">
         <Reveal>
           <div className="grid items-end gap-6 md:grid-cols-[1fr_auto]">
             <div>
-              <div className="flex items-center gap-4">
-                <span className="h-px w-10 bg-[var(--gold)]" />
-                <p className="eyebrow">In the showroom</p>
-              </div>
-              <h2 className="mt-5 font-serif-display text-[38px] leading-[1.05] md:text-[56px]">
-                Pieces ready to <span className="font-accent text-[var(--gold)]">wear home</span>
+              <p className="eyebrow">In the showroom</p>
+              <h2 className="mt-4 h-section">
+                Pieces ready to <span className="accent-word">wear home</span>
               </h2>
             </div>
             <p className="max-w-[300px] text-[14px] font-light leading-[1.7] text-[var(--muted)] md:text-right">
@@ -79,14 +76,14 @@ export function Showcase() {
                       setFilter(c.id);
                       setLimit(PAGE);
                     }}
-                    className={`group relative flex shrink-0 items-start gap-1 px-4 py-5 transition-colors cursor-pointer md:px-5 ${
+                    className={`group relative flex shrink-0 items-start gap-1.5 px-4 py-5 transition-colors cursor-pointer md:px-5 ${
                       selected ? "text-[var(--ink)]" : "text-[var(--muted-2)] hover:text-[var(--ink)]"
                     }`}
                   >
                     <span className={`font-serif-display text-[17px] md:text-[19px] ${selected ? "" : "transition-transform duration-300 group-hover:-translate-y-0.5"}`}>
                       {c.label}
                     </span>
-                    <sup className={`font-accent text-[13px] ${selected ? "text-[var(--gold)]" : ""}`}>{c.count}</sup>
+                    <span className={`-mt-0.5 font-accent text-[14px] leading-none ${selected ? "text-[var(--gold)]" : "opacity-70"}`}>{c.count}</span>
                     {selected && (
                       <motion.span
                         layoutId="showcase-tab"
@@ -98,7 +95,7 @@ export function Showcase() {
                 );
               })}
             </div>
-            <p className="hidden shrink-0 font-accent text-[16px] text-[var(--muted)] lg:block">
+            <p className="hidden shrink-0 font-accent text-[14px] text-[var(--muted)] lg:block">
               Showing {Math.min(limit, items.length)} of {items.length}
             </p>
           </div>
