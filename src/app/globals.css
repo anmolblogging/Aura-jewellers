@@ -1,40 +1,38 @@
 @import "tailwindcss";
 
+/*
+ * Aura heritage palette: ivory paper, peacock-teal night, sindoor red
+ * and antique gold.
+ */
 :root {
-  --bg: #ffffff;
-  --bg-soft: #f6f4f0;
-  --bg-warm: #ece8e1;
-  --bg-deep: #131211;
-  --ink: #141312;
-  --muted: #5e5a54;
-  --muted-2: #726d65;
-  --border: rgba(20, 19, 18, 0.1);
-  --border-strong: rgba(20, 19, 18, 0.24);
-  --accent: #7a1f2a;
-  --on-deep: #ffffff;
-  --scrim: rgba(10, 9, 8, 0.36);
+  --bg: #f6efe4;
+  --bg-soft: #efe5d4;
+  --bg-warm: #e7d8c0;
+  --bg-deep: #0f2e2c;
+  --bg-deep-2: #163d3a;
+  --ink: #1e1a16;
+  --muted: #5c5148;
+  --muted-2: #8b7d6e;
+  --border: rgba(30, 26, 22, 0.12);
+  --border-strong: rgba(30, 26, 22, 0.28);
+  --accent: #0f2e2c;
+  --accent-ink: #f6efe4;
+  --gold: #b98b4e;
+  --gold-soft: #e2c995;
+  --on-deep: #f2e6cf;
+  --scrim: rgba(10, 24, 23, 0.45);
 }
 
-[data-theme="dark"] {
-  --bg: #0e0d0c;
-  --bg-soft: #171513;
-  --bg-warm: #211f1c;
-  --bg-deep: #080707;
-  --ink: #f2eee7;
-  --muted: #b3ada4;
-  --muted-2: #8b857c;
-  --border: rgba(242, 238, 231, 0.12);
-  --border-strong: rgba(242, 238, 231, 0.3);
-  --accent: #d8968e;
-  --on-deep: #f2eee7;
-  --scrim: rgba(10, 9, 8, 0.45);
+@theme inline {
+  --font-serif: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
   html {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
@@ -43,81 +41,115 @@
   body {
     background-color: var(--bg);
     color: var(--ink);
-    transition: background-color 0.35s ease, color 0.35s ease;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 }
 
 .font-serif-display {
-  font-family: "Zodiak", Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+}
+
+.font-accent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
 }
 
 .font-sans-body {
-  font-family: "Switzer", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Film grain overlay */
-.fx-grain {
-  position: fixed;
-  inset: -60px;
-  pointer-events: none;
-  z-index: 9990;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'180'%20height%3D'180'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.9'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");
+/* Small uppercase label above a heading */
+.eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.24rem;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-/* Custom difference-blend cursor ring */
-.fx-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  border-radius: 50%;
-  border: 1px solid #ffffff;
-  mix-blend-mode: difference;
-  pointer-events-none: none;
-  pointer-events: none;
-  z-index: 9995;
-  opacity: 0;
-  display: flex;
+/* Temple arch: a pointed top, like a mandir doorway */
+.arch {
+  border-radius: 999px 999px 0 0;
+}
+
+.arch-pointed {
+  clip-path: polygon(0 18%, 12% 8%, 30% 2.5%, 50% 0, 70% 2.5%, 88% 8%, 100% 18%, 100% 100%, 0 100%);
+}
+
+/* Hairline with a gold dot in the middle */
+.rule-dot {
+  position: relative;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.rule-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Slow rotation for the mandala ornament */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 120s linear infinite;
+}
+
+/* Primary and outline buttons */
+.btn-solid,
+.btn-outline {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  gap: 8px;
+  padding: 13px 28px;
+  font-size: 12px;
   letter-spacing: 0.18em;
-  color: #141312;
+  text-transform: uppercase;
   transition:
-    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.fx-ring.fx-visible {
-  opacity: 1;
+.btn-solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
 }
 
-.fx-ring.fx-media {
-  width: 88px;
-  height: 88px;
-  margin: -44px 0 0 -44px;
-  background-color: #ffffff;
+.btn-solid:hover {
+  background: var(--bg-deep);
+  border-color: var(--bg-deep);
 }
 
-.fx-ring .fx-ring-label {
-  opacity: 0;
-  transform: scale(0.8);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+.btn-outline {
+  border: 1px solid var(--accent);
+  color: var(--accent);
 }
 
-.fx-ring.fx-media .fx-ring-label {
-  opacity: 1;
-  transform: scale(1);
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
-/* Luxury button light sheen */
+/* Light sheen across buttons on hover */
 .btn-luxury {
   position: relative;
   overflow: hidden;
@@ -130,12 +162,7 @@
   left: -120%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.22) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 244, 228, 0.28) 50%, transparent 100%);
   transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -144,54 +171,17 @@
   left: 140%;
 }
 
-/* Warm radial light sweep for Services section */
-.fx-sweep {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-  border-radius: inherit;
+/* Horizontal scroll rows */
+.no-scrollbar {
+  scrollbar-width: none;
 }
 
-.fx-sweep::before,
-.fx-sweep::after {
-  content: "";
-  position: absolute;
-  width: 80%;
-  height: 160%;
-  top: -30%;
-  left: -40%;
-  background: radial-gradient(closest-side, rgba(255, 244, 228, 0.9), transparent);
-  opacity: 0.55;
-  animation: fx-sweep 16s ease-in-out infinite alternate;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-[data-theme="dark"] .fx-sweep::before,
-[data-theme="dark"] .fx-sweep::after {
-  background: radial-gradient(closest-side, rgba(216, 150, 142, 0.14), transparent);
-}
-
-.fx-sweep::after {
-  width: 60%;
-  left: 50%;
-  top: -10%;
-  opacity: 0.35;
-  animation-duration: 21s;
-  animation-direction: alternate-reverse;
-}
-
-@keyframes fx-sweep {
-  from {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-  to {
-    transform: translate3d(70%, 8%, 0) rotate(18deg);
-  }
-}
-
-/* Press marquee */
-@keyframes aura-marquee {
+/* Scrolling word band */
+@keyframes band {
   from {
     transform: translate3d(0, 0, 0);
   }
@@ -200,17 +190,13 @@
   }
 }
 
-.animate-marquee {
+.animate-band {
   display: flex;
   width: max-content;
-  animation: aura-marquee 32s linear infinite;
+  animation: band 40s linear infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Preloader animations */
+/* Preloader */
 @keyframes pl-in {
   to {
     opacity: 1;
@@ -242,7 +228,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: var(--bg);
+  background-color: var(--bg-deep);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,12 +244,12 @@
 }
 
 .pl-word {
-  font-family: "Zodiak", Georgia, serif;
-  font-size: 46px;
-  font-weight: 400;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 52px;
+  font-weight: 500;
   letter-spacing: 0.34em;
   padding-inline-start: 0.34em;
-  color: var(--ink);
+  color: var(--gold-soft);
 }
 
 .pl-word span {
@@ -276,10 +262,10 @@
 .pl-line {
   position: absolute;
   left: 50%;
-  top: calc(50% + 44px);
+  top: calc(50% + 46px);
   width: min(240px, 50vw);
   height: 1px;
-  background: var(--border-strong);
+  background: var(--gold);
   transform: translateX(-50%) scaleX(0);
   transform-origin: 50% 50%;
   animation: pl-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
@@ -287,15 +273,56 @@
 
 @media (max-width: 809.98px) {
   .pl-word {
-    font-size: 33px;
+    font-size: 36px;
   }
   .pl-line {
-    top: calc(50% + 33px);
+    top: calc(50% + 34px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pl-root {
     display: none;
+  }
+  .animate-spin-slow,
+  .animate-band {
+    animation: none;
+  }
+}
+
+/* Hero entrance: pure CSS so it never waits on JavaScript */
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  display: block;
+  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-fade {
+  animation: hero-fade 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade {
+    animation: none;
   }
 }

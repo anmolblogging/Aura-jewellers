@@ -1,13 +1,35 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Jost, Marcellus } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { Preloader } from "@/components/Preloader";
 import { EffectsLayer } from "@/components/EffectsLayer";
 
+const display = Marcellus({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const accent = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["italic"],
+  variable: "--font-accent",
+  display: "swap",
+});
+
+const body = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-body",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Aura | Fine jewellery and watches, Dubai",
+  title: "Aura | Handcrafted 22K gold jewellery",
   description:
-    "Pearls, diamonds and hand-worked gold from our workshop on Al Wasl Road, and independent watches made for us in the Jura.",
+    "Handcrafted 22K gold jewellery rooted in heritage: antique necklaces and rani haars, temple chokers, jhumkas, bangles, bracelets and cocktail rings.",
 };
 
 export default function RootLayout({
@@ -16,20 +38,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,700,300i,400i,700i&f[]=switzer@400,500,700,400i,500i,700i&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${display.variable} ${accent.variable} ${body.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider>
-          <Preloader />
-          <EffectsLayer />
-          {children}
-        </ThemeProvider>
+        <Preloader />
+        <EffectsLayer />
+        {children}
       </body>
     </html>
   );

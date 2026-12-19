@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "framerusercontent.com",
       },
+      {
+        protocol: "https",
+        hostname: "ambarhouse.com",
+        pathname: "/cdn/shop/files/**",
+      },
     ],
   },
 };

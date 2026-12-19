@@ -1,22 +1,19 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
-import { SALON_INFO } from "@/lib/aura-data";
+import { enquireHref } from "@/lib/aura-data";
 
 export function WhatsAppFloat() {
   return (
     <a
-      href={SALON_INFO.whatsappHref}
+      href={enquireHref()}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-4 py-2.5 text-[12px] tracking-[0.03em] shadow-lg backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5"
-      style={{
-        backgroundColor: "color-mix(in srgb, var(--bg) 90%, transparent)",
-        color: "var(--ink)",
-      }}
+      aria-label="Chat with us on WhatsApp"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25d366] px-4 py-3 text-[12px] font-medium tracking-[0.04em] text-white shadow-[0_10px_30px_-10px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-0.5"
     >
-      <MessageCircle className="h-3.5 w-3.5 text-[var(--accent)]" />
-      <span>WhatsApp the salon</span>
+      <MessageCircle className="h-4 w-4" />
+      <span className="hidden sm:inline">Price on WhatsApp</span>
     </a>
   );
 }

@@ -200,3 +200,116 @@ export const FAQS = [
       "We arrange insured courier delivery worldwide, accompanied by GIA certificates and Dubai hallmark documentation.",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/*  Gold catalogue. Product photography is the client's own.          */
+/* ------------------------------------------------------------------ */
+
+const CDN = "https://ambarhouse.com/cdn/shop/files";
+const img = (file: string) => `${CDN}/${file}`;
+
+const WHATSAPP_NUMBER = "971500000186";
+
+export function enquireHref(subject?: string) {
+  const text = subject
+    ? `Hello Aura, could you share today's price and details for the ${subject}?`
+    : "Hello Aura, I'd like to ask about a piece.";
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+export type Category = "necklaces" | "haars" | "earrings" | "rings" | "bracelets" | "bangles";
+
+export type Product = {
+  name: string;
+  image: string;
+  category: Category;
+  note: string;
+};
+
+export const PRODUCTS: Product[] = [
+  { name: "Royal Statement Masterpiece", image: img("25_RoyalStatementMasterpiece.jpg"), category: "necklaces", note: "Bridal necklace with matching drops" },
+  { name: "Statement Bridal Gold Necklace", image: img("Ambarhouse13.webp"), category: "necklaces", note: "Layered bridal set" },
+  { name: "Wide Deity Necklace", image: img("Ambarhouse10.webp"), category: "necklaces", note: "Temple work, pearl fringe" },
+  { name: "Matte Temple Necklace", image: img("Ambarhouse21.webp"), category: "necklaces", note: "Matte antique finish" },
+  { name: "Scrollwork Emerald Necklace", image: img("Ambarhouse8.webp"), category: "necklaces", note: "Scrolls set with emerald" },
+  { name: "Mesh Teardrop Necklace", image: img("Ambarhouse22.webp"), category: "necklaces", note: "Woven mesh, teardrop pendant" },
+  { name: "Bridal Filigree Necklace", image: img("Ambarhouse23.webp"), category: "necklaces", note: "Open filigree work" },
+  { name: "Circular Motif Choker", image: img("Ambarhouse1.webp"), category: "necklaces", note: "Hasli collar, medallion drop" },
+  { name: "Regal Medallion Haar", image: img("Ambarhouse12.webp"), category: "haars", note: "Long rani haar" },
+  { name: "Antique Deity Haar", image: img("Ambarhouse14.webp"), category: "haars", note: "Carved deity panels" },
+  { name: "Divine Temple Haar", image: img("Ambarhouse15.webp"), category: "haars", note: "Temple motifs, ruby accents" },
+  { name: "Heritage Filigree Haar", image: img("Ambarhouse16.webp"), category: "haars", note: "Fine filigree links" },
+  { name: "Majestic Multi-Layered Haar", image: img("Ambarhouse11.webp"), category: "haars", note: "Three-strand layering" },
+  { name: "Royal Ruby Jhumka", image: img("royal-ruby-jhumka-22k-gold.webp"), category: "earrings", note: "Ruby-set jhumka" },
+  { name: "Evergreen Pearl Drop Chaand Balis", image: img("11_EvergreenPearlDropChaandBalis.jpg"), category: "earrings", note: "Crescent with pearl drops" },
+  { name: "Dazzling Red Chaand Balis", image: img("7_DazzlingRedChaandBalis.jpg"), category: "earrings", note: "Crescent with red stones" },
+  { name: "Majestic Floral Jhumka", image: img("majestic-floral-jhumka-22k-gold.webp"), category: "earrings", note: "Floral dome jhumka" },
+  { name: "Teardrop Ruby Ring", image: img("teardrop-ruby-ring-22k-gold.webp"), category: "rings", note: "Ruby teardrop cocktail ring" },
+  { name: "Emerald Cocktail Ring", image: img("emerald-cocktail-ring-22k-gold.webp"), category: "rings", note: "Emerald centre stone" },
+  { name: "Square Antique Ring", image: img("square-antique-ring-22k-gold.webp"), category: "rings", note: "Square antique face" },
+  { name: "Crimson Filigree Ring", image: img("crimson-filigree-ring-22k-gold.webp"), category: "rings", note: "Filigree with crimson stone" },
+  { name: "Geometric Golden Chain", image: img("Geometric_Golden_Chain_1.webp"), category: "bracelets", note: "Geometric links" },
+  { name: "Emerald Accent Heritage Bracelet", image: img("Emerald_Accent_Heritage_Bracelet_1.webp"), category: "bracelets", note: "Heritage links, emerald accent" },
+  { name: "Shimmering Disc Bracelet", image: img("shimmering-disc-bracelet-22k-gold.webp"), category: "bracelets", note: "Textured discs" },
+  { name: "Antique Gold Bracelet", image: img("antique-gold-bracelet-22k-gold.webp"), category: "bracelets", note: "Antique finish" },
+  { name: "Antique Tapestry Bangles", image: img("Antique_Tapestry_Bangles_1.webp"), category: "bangles", note: "Broad carved pair" },
+  { name: "Vibrant Mesh Gold Bangles", image: img("Vibrant_Mesh_Gold_Bangles_-_22K_Gold_Bangles.webp"), category: "bangles", note: "Woven mesh pair" },
+];
+
+export const productByName = (name: string) => {
+  const p = PRODUCTS.find((x) => x.name === name);
+  if (!p) throw new Error(`Unknown product: ${name}`);
+  return p;
+};
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  necklaces: "Necklaces",
+  haars: "Rani Haars",
+  earrings: "Earrings",
+  rings: "Rings",
+  bracelets: "Bracelets",
+  bangles: "Bangles",
+};
+
+/** Category index on the home page: one lead image per category. */
+export const CATEGORY_INDEX: { id: Category; blurb: string; image: string }[] = [
+  { id: "necklaces", blurb: "Chokers, hasli collars and statement sets", image: img("Ambarhouse8.webp") },
+  { id: "haars", blurb: "Long layered haars for the wedding day", image: img("Ambarhouse15.webp") },
+  { id: "earrings", blurb: "Jhumkas and chaand balis", image: img("royal-ruby-jhumka-22k-gold.webp") },
+  { id: "rings", blurb: "Cocktail rings with ruby and emerald", image: img("emerald-cocktail-ring-22k-gold.webp") },
+  { id: "bracelets", blurb: "Chains and heritage links", image: img("Emerald_Accent_Heritage_Bracelet_1.webp") },
+  { id: "bangles", blurb: "Carved and woven pairs", image: img("Antique_Tapestry_Bangles_1.webp") },
+];
+
+export const NAV_CATEGORIES = CATEGORY_INDEX.map((c) => ({
+  label: CATEGORY_LABELS[c.id],
+  href: `/#shop-${c.id}`,
+}));
+
+export const HOME_FAQS = [
+  {
+    question: "Is all of your jewellery 22 karat?",
+    answer:
+      "Yes. Everything in this collection is 22K gold, roughly 91.6% pure, and every piece is hallmarked. We give you the gross weight, the net gold weight and the purity for each one.",
+  },
+  {
+    question: "Why isn't the price printed on the page?",
+    answer:
+      "Because it would be wrong by tomorrow. Gold moves daily, so we work out each price on the day you ask and send it on WhatsApp with every line of the calculation.",
+  },
+  {
+    question: "Does 'antique' mean the piece is old?",
+    answer:
+      "No. Antique is a finish: the gold is darkened and left matte so the carving stands out. It is new jewellery, in the same hallmarked 22K gold.",
+  },
+  {
+    question: "Can you make something to order?",
+    answer:
+      "Often, yes. Send us a photo or an idea on WhatsApp. Our karigars can adapt weight, length and stones on most designs, and we will give you a timeline before you commit.",
+  },
+  {
+    question: "How do I look after 22K gold?",
+    answer:
+      "Keep each piece in its own soft pouch, put it on after perfume rather than before, and wipe it with a dry cloth when you take it off. Bring it to us any time for cleaning.",
+  },
+];
