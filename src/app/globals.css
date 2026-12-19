@@ -253,7 +253,7 @@
 
 @keyframes line-up {
   from {
-    transform: translateY(110%);
+    transform: translateY(130%);
   }
   to {
     transform: none;
@@ -280,7 +280,10 @@
 .line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /* Room for descenders (g, p, y) so the mask never trims them; the negative
+     margin keeps the line spacing unchanged. */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.16em;
 }
 
 .line-up {
