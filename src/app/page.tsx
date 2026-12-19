@@ -2,29 +2,27 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Hero } from "@/components/home/Hero";
-import { WordBand } from "@/components/home/WordBand";
-import { CategoryIndex } from "@/components/home/CategoryIndex";
-import { Showcase } from "@/components/home/Showcase";
+import { Collection } from "@/components/home/Collection";
 import { BridalEdit } from "@/components/home/BridalEdit";
-import { PriceExplainer } from "@/components/home/PriceExplainer";
-import { CraftJourney } from "@/components/home/CraftJourney";
+import { Showcase } from "@/components/home/Showcase";
+import { Craft } from "@/components/home/Craft";
+import { Valuation } from "@/components/home/Valuation";
 import { FaqSection } from "@/components/home/FaqSection";
-import { ConsultBand } from "@/components/home/ConsultBand";
+import { Closing } from "@/components/home/Closing";
 
 export default function HomePage() {
   return (
     <>
-      <Navbar />
+      <Navbar overlay />
       <main className="flex-1">
         <Hero />
-        <WordBand />
-        <CategoryIndex />
-        <Showcase />
+        <Collection />
         <BridalEdit />
-        <PriceExplainer />
-        <CraftJourney />
+        <Showcase />
+        <Craft />
+        <Valuation />
         <FaqSection />
-        <ConsultBand />
+        <Closing />
       </main>
       <Footer />
       <WhatsAppFloat />

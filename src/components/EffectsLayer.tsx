@@ -21,8 +21,18 @@ export function EffectsLayer() {
     }
     rafId = requestAnimationFrame(raf);
 
+    // <html> is fixed at viewport height (h-full), so Lenis's own resize
+    // watcher never sees the page grow as images load. Watch <body> instead,
+    // otherwise the scroll limit stays short and the footer is cut off.
+    const ro = new ResizeObserver(() => lenis.resize());
+    ro.observe(document.body);
+    const onLoad = () => lenis.resize();
+    window.addEventListener("load", onLoad);
+
     return () => {
       cancelAnimationFrame(rafId);
+      ro.disconnect();
+      window.removeEventListener("load", onLoad);
       lenis.destroy();
     };
   }, []);

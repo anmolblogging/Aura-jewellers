@@ -1,30 +1,39 @@
 @import "tailwindcss";
 
 /*
- * Aura heritage palette: ivory paper, peacock-teal night, sindoor red
- * and antique gold.
+ * Aura: modern heritage editorial.
+ * Ivory leads; burgundy marks the important moments; antique gold is used
+ * only for hairlines and small typographic details.
  */
 :root {
-  --bg: #f6efe4;
-  --bg-soft: #efe5d4;
-  --bg-warm: #e7d8c0;
-  --bg-deep: #0f2e2c;
-  --bg-deep-2: #163d3a;
-  --ink: #1e1a16;
-  --muted: #5c5148;
-  --muted-2: #8b7d6e;
-  --border: rgba(30, 26, 22, 0.12);
-  --border-strong: rgba(30, 26, 22, 0.28);
-  --accent: #0f2e2c;
-  --accent-ink: #f6efe4;
-  --gold: #b98b4e;
-  --gold-soft: #e2c995;
-  --on-deep: #f2e6cf;
-  --scrim: rgba(10, 24, 23, 0.45);
+  --ivory: #f4efe6;
+  --champagne: #d8c8ae;
+  --burgundy: #542d2d;
+  --espresso: #29251f;
+  --gold: #a58a62;
+
+  /* Semantic names used across components */
+  --bg: var(--ivory);
+  --bg-soft: #ece5d8;
+  --bg-warm: var(--champagne);
+  --bg-deep: var(--burgundy);
+  --ink: var(--espresso);
+  --muted: #5f564b;
+  --muted-2: #8b8072;
+  --border: rgba(41, 37, 31, 0.14);
+  --border-strong: rgba(41, 37, 31, 0.3);
+  --accent: var(--burgundy);
+  --accent-ink: var(--ivory);
+  --gold-soft: #c9b48f;
+  --on-deep: #f1e8da;
+  --scrim: rgba(41, 37, 31, 0.5);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slow: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @theme inline {
-  --font-serif: var(--font-display), "Playfair Display", Georgia, serif;
+  --font-serif: var(--font-display), "Bodoni Moda", Georgia, serif;
   --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -35,7 +44,6 @@
     font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
   }
 
   body {
@@ -45,222 +53,176 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--burgundy);
+    color: var(--ivory);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
   }
 }
+
+/* ---------- Type ---------- */
 
 .font-serif-display {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
 }
 
-.font-accent {
-  font-family: var(--font-accent), Georgia, serif;
-  font-style: normal;
-  letter-spacing: 0.02em;
+.font-sans-body {
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---------- Layout and type system ---------- */
+/* Editorial display sizes. Cormorant runs small, so sizes are generous. */
+.t-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(46px, 7.2vw, 112px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
 
-/* Page width shared by header, sections and footer */
+.t-h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.t-h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1.15;
+}
+
+.t-body {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* Uppercase labels and navigation */
+.t-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Kept for the contact page */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* ---------- Layout ---------- */
+
 .container-site {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1440px;
   margin-inline: auto;
 }
 
-/* Standard vertical rhythm for every content section */
-.section {
-  padding: 96px 20px;
-}
-
-@media (min-width: 768px) {
-  .section {
-    padding: 128px 40px;
-  }
-}
-
-/* With its own gutter, widen so content edges line up with sections */
-.container-site.gutter {
-  max-width: 1400px;
-}
-
-/* Horizontal gutter only, for bars and headers */
 .gutter {
   padding-inline: 20px;
 }
 
 @media (min-width: 768px) {
   .gutter {
-    padding-inline: 40px;
+    padding-inline: 48px;
   }
 }
 
-/* Section heading (h2) */
-.h-section {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 38px;
-  line-height: 1.1;
-  letter-spacing: -0.005em;
-}
-
-@media (min-width: 768px) {
-  .h-section {
-    font-size: 52px;
+@media (min-width: 1280px) {
+  .gutter {
+    padding-inline: 72px;
   }
 }
 
-/* Card and item titles (h3) */
-.h-item {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 20px;
-  line-height: 1.3;
-}
+/* ---------- Controls ---------- */
 
-@media (min-width: 768px) {
-  .h-item {
-    font-size: 22px;
-  }
-}
-
-/* Intro paragraph under a section heading */
-.lede {
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 520px;
-}
-
-/* Highlighted words inside a heading */
-.accent-word {
-  font-family: var(--font-display), Georgia, serif;
-  color: var(--gold);
-}
-
-.font-sans-body {
-  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
-}
-
-/* Small uppercase label above a heading */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-body), sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.24rem;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: var(--gold);
-}
-
-/* Temple arch: a pointed top, like a mandir doorway */
-.arch {
-  border-radius: 999px 999px 0 0;
-}
-
-.arch-pointed {
-  clip-path: polygon(0 18%, 12% 8%, 30% 2.5%, 50% 0, 70% 2.5%, 88% 8%, 100% 18%, 100% 100%, 0 100%);
-}
-
-/* Hairline with a gold dot in the middle */
-.rule-dot {
-  position: relative;
-  height: 1px;
-  background: var(--border-strong);
-}
-
-.rule-dot::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  background: var(--gold);
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-/* Slow rotation for the mandala ornament */
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 120s linear infinite;
-}
-
-/* Primary and outline buttons */
 .btn-solid,
-.btn-outline {
+.btn-outline,
+.btn-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 28px;
-  font-size: 12px;
-  letter-spacing: 0.18em;
+  gap: 10px;
+  height: 52px;
+  padding-inline: 30px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
+    background-color 0.5s var(--ease-out),
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out);
 }
 
 .btn-solid {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border: 1px solid var(--accent);
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: 1px solid var(--burgundy);
 }
 
 .btn-solid:hover {
-  background: var(--bg-deep);
-  border-color: var(--bg-deep);
+  background: var(--espresso);
+  border-color: var(--espresso);
 }
 
 .btn-outline {
-  border: 1px solid var(--accent);
-  color: var(--accent);
+  border: 1px solid var(--espresso);
+  color: var(--espresso);
 }
 
 .btn-outline:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--espresso);
+  color: var(--ivory);
 }
 
-/* Light sheen across buttons on hover */
-.btn-luxury {
+/* For use over photographs and burgundy */
+.btn-ghost {
+  border: 1px solid rgba(244, 239, 230, 0.6);
+  color: var(--ivory);
+}
+
+.btn-ghost:hover {
+  background: var(--ivory);
+  color: var(--espresso);
+  border-color: var(--ivory);
+}
+
+/* Text link with a hairline that draws in from the left */
+.link-line {
   position: relative;
-  overflow: hidden;
+  display: inline-block;
+  padding-bottom: 4px;
 }
 
-.btn-luxury::after {
+.link-line::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(110deg, transparent 0%, rgba(255, 244, 228, 0.28) 50%, transparent 100%);
-  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-out);
 }
 
-.btn-luxury:hover::after {
-  left: 140%;
+.link-line:hover::after {
+  transform: scaleX(0);
 }
 
-/* Horizontal scroll rows */
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -269,149 +231,72 @@
   display: none;
 }
 
-/* Scrolling word band */
-@keyframes band {
+/* ---------- Hero entrance (CSS, so it never waits on JavaScript) ---------- */
+
+@keyframes hero-unveil {
   from {
-    transform: translate3d(0, 0, 0);
+    clip-path: inset(100% 0 0 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    clip-path: inset(0 0 0 0);
   }
 }
 
-.animate-band {
-  display: flex;
-  width: max-content;
-  animation: band 40s linear infinite;
-}
-
-/* Preloader */
-@keyframes pl-in {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes pl-draw {
-  to {
-    transform: translateX(-50%) scaleX(1);
-  }
-}
-
-@keyframes pl-fade {
-  to {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes pl-lift {
-  to {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
-}
-
-.pl-root {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background-color: var(--bg-deep);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  clip-path: inset(0 0 0 0);
-  animation: pl-lift 0.85s cubic-bezier(0.77, 0, 0.175, 1) 1.35s forwards;
-}
-
-.pl-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: pl-fade 0.5s ease 1.1s forwards;
-}
-
-.pl-word {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 52px;
-  font-weight: 500;
-  letter-spacing: 0.34em;
-  padding-inline-start: 0.34em;
-  color: var(--gold-soft);
-}
-
-.pl-word span {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(0.35em);
-  animation: pl-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.pl-line {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 46px);
-  width: min(240px, 50vw);
-  height: 1px;
-  background: var(--gold);
-  transform: translateX(-50%) scaleX(0);
-  transform-origin: 50% 50%;
-  animation: pl-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
-}
-
-@media (max-width: 809.98px) {
-  .pl-word {
-    font-size: 36px;
-  }
-  .pl-line {
-    top: calc(50% + 34px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pl-root {
-    display: none;
-  }
-  .animate-spin-slow,
-  .animate-band {
-    animation: none;
-  }
-}
-
-/* Hero entrance: pure CSS so it never waits on JavaScript */
-@keyframes hero-rise {
+@keyframes hero-settle {
   from {
-    transform: translateY(105%);
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
   }
   to {
     transform: none;
   }
 }
 
-@keyframes hero-fade {
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
-.hero-rise {
+.hero-unveil {
+  animation: hero-unveil 1.6s var(--ease-slow) both;
+}
+
+.hero-settle {
+  animation: hero-settle 2.6s var(--ease-out) both;
+}
+
+.line-mask {
   display: block;
-  animation: hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: hidden;
+  padding-bottom: 0.06em;
 }
 
-.hero-fade {
-  animation: hero-fade 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+.line-up {
+  display: block;
+  animation: line-up 1.3s var(--ease-out) both;
+}
+
+.fade-in {
+  animation: fade-in 1.4s var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise,
-  .hero-fade {
+  .hero-unveil,
+  .hero-settle,
+  .line-up,
+  .fade-in {
     animation: none;
   }
 }

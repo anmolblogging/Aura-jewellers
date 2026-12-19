@@ -1,91 +1,78 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight } from "lucide-react";
 import { enquireHref, productByName } from "@/lib/aura-data";
-import { Mandala } from "./Ornaments";
 
-const MAIN = productByName("Royal Statement Masterpiece");
-const SIDE_TOP = productByName("Royal Ruby Jhumka");
-const SIDE_BOTTOM = productByName("Emerald Cocktail Ring");
+const HERO = productByName("Majestic Multi-Layered Haar");
+
+function Actions({ onPhoto }: { onPhoto: boolean }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Link href="/#collection" className={onPhoto ? "btn-ghost" : "btn-solid"}>
+        Explore collection
+      </Link>
+      <a
+        href={enquireHref()}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`link-line t-label ${onPhoto ? "text-[var(--ivory)]" : "text-[var(--ink)]"}`}
+      >
+        Enquire on WhatsApp
+      </a>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[var(--bg-deep)] text-[var(--on-deep)]">
-      <Mandala className="animate-spin-slow pointer-events-none absolute -right-48 -top-40 h-[760px] w-[760px] text-[var(--gold)]/15" />
+    <section className="relative bg-[var(--espresso)]">
+      {/* Photograph */}
+      <div className="hero-unveil relative h-[74svh] overflow-hidden md:h-[100svh] md:min-h-[680px]">
+        <Image
+          src={HERO.image}
+          alt={`${HERO.name} in 22K gold, on burgundy velvet`}
+          fill
+          preload
+          quality={75}
+          sizes="100vw"
+          className="hero-settle object-cover object-[38%_60%] md:object-[50%_62%]"
+        />
+        {/* Shade only where the type sits */}
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(24,14,11,0.86)_0%,rgba(24,14,11,0.7)_35%,rgba(24,14,11,0.3)_58%,rgba(24,14,11,0)_75%)] md:block" />
+        <div className="absolute inset-x-0 bottom-0 hidden h-2/3 bg-[linear-gradient(0deg,rgba(24,14,11,0.6)_0%,rgba(24,14,11,0)_100%)] md:block" />
 
-      <div className="container-site gutter relative grid items-center gap-12 pb-16 pt-12 lg:min-h-[min(calc(100svh-72px),860px)] lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-16">
-        <div className="relative z-10">
-          <p
-            style={{ animationDelay: "1.5s" }}
-            className="hero-fade eyebrow !text-[var(--gold-soft)]"
-          >
-            22 karat · hallmarked · made by hand
-          </p>
-
-          <h1 className="mt-6 font-serif-display text-[46px] leading-[1.02] sm:text-[64px] xl:text-[84px]">
-            {["Gold that", "carries the"].map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-1">
-                <span className="hero-rise" style={{ animationDelay: `${1.55 + i * 0.12}s` }}>
-                  {line}
-                </span>
-              </span>
-            ))}
-            <span className="block overflow-hidden pb-2">
-              <span className="hero-rise text-[var(--gold-soft)]" style={{ animationDelay: "1.8s" }}>
-                family forward.
-              </span>
-            </span>
-          </h1>
-
-          <p
-            style={{ animationDelay: "2s" }}
-            className="hero-fade mt-6 lede !text-[var(--on-deep)]/75"
-          >
-            Temple necklaces, rani haars, jhumkas and bangles, made by karigars who
-            learned the work from their fathers. Ask us on WhatsApp and we will send
-            today&apos;s price, worked out line by line.
-          </p>
-
-          <div
-            style={{ animationDelay: "2.1s" }}
-            className="hero-fade mt-10 flex flex-wrap items-center gap-4"
-          >
-            <Link href="/#shop" className="btn-luxury inline-flex items-center gap-2 bg-[var(--gold-soft)] px-7 py-3.5 text-[12px] uppercase tracking-[0.18em] text-[var(--bg-deep)] transition-colors hover:bg-[var(--on-deep)]">
-              Browse the collection <ArrowDownRight className="h-4 w-4" />
-            </Link>
-            <a
-              href={enquireHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center border-b border-[var(--gold-soft)]/50 pb-1 text-[12px] uppercase tracking-[0.18em] text-[var(--gold-soft)] transition-colors hover:border-[var(--gold-soft)]"
-            >
-              Ask for today&apos;s price
-            </a>
+        {/* Desktop type, over the photograph */}
+        <div className="absolute inset-0 hidden md:block">
+          <div className="container-site gutter flex h-full flex-col justify-end pb-16 lg:pb-20">
+            <p className="fade-in t-label text-[var(--gold-soft)]" style={{ animationDelay: "1.1s" }}>
+              22 Karat <span className="mx-3 opacity-50">|</span> Handcrafted <span className="mx-3 opacity-50">|</span> Hallmarked
+            </p>
+            <h1 className="t-display mt-6 max-w-[11ch] text-[var(--ivory)] [text-shadow:0_2px_24px_rgba(20,12,9,0.45)]">
+              <span className="line-mask"><span className="line-up" style={{ animationDelay: "1.15s" }}>Antique gold,</span></span>
+              <span className="line-mask"><span className="line-up" style={{ animationDelay: "1.3s" }}>made by hand</span></span>
+            </h1>
+            <div className="fade-in mt-10" style={{ animationDelay: "1.7s" }}>
+              <Actions onPhoto />
+            </div>
           </div>
         </div>
 
-        {/* Arch collage */}
-        <div className="relative mx-auto grid w-full max-w-[640px] grid-cols-[1.45fr_1fr] gap-4 md:gap-5">
-          <figure
-            style={{ animationDelay: "1.6s" }}
-            className="hero-fade arch-pointed relative row-span-2 aspect-[3/4.4] overflow-hidden"
-          >
-            <Image src={MAIN.image} alt={`${MAIN.name} in 22K gold`} fill preload sizes="(min-width: 1024px) 34vw, 58vw" className="object-cover" />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-5 pt-16 text-[13px] tracking-[0.04em]">
-              {MAIN.name}
-            </figcaption>
-          </figure>
-          {[SIDE_TOP, SIDE_BOTTOM].map((p, i) => (
-            <figure
-              key={p.name}
-              style={{ animationDelay: `${1.75 + i * 0.12}s` }}
-              className={`hero-fade relative aspect-square overflow-hidden ${i === 0 ? "arch self-end" : "self-start"}`}
-            >
-              <Image src={p.image} alt={`${p.name} in 22K gold`} fill sizes="(min-width: 1024px) 22vw, 40vw" className="object-cover" />
-            </figure>
-          ))}
-          <div className="pointer-events-none absolute -bottom-5 -left-5 hidden md:block h-24 w-24 border-b border-l border-[var(--gold)]/60" />
-          <div className="pointer-events-none absolute -right-5 -top-5 hidden md:block h-24 w-24 border-r border-t border-[var(--gold)]/60" />
+        {/* Caption, as in a printed campaign */}
+        <p className="fade-in absolute bottom-6 right-5 hidden text-right text-[12px] font-light leading-relaxed text-[var(--ivory)]/75 md:right-12 md:block lg:right-[72px] lg:bottom-20" style={{ animationDelay: "2s" }}>
+          {HERO.name}
+          <br />
+          <span className="text-[var(--ivory)]/50">22K gold</span>
+        </p>
+      </div>
+
+      {/* Mobile type, below the photograph */}
+      <div className="bg-[var(--ivory)] px-5 pb-14 pt-9 md:hidden">
+        <p className="t-label text-[var(--gold)]">22 Karat · Handcrafted · Hallmarked</p>
+        <h1 className="t-display mt-5">Antique gold, made by hand</h1>
+        <p className="t-body mt-5 max-w-[34ch]">
+          Temple necklaces, rani haars, jhumkas and bangles in 22 karat gold.
+        </p>
+        <div className="mt-8">
+          <Actions onPhoto={false} />
         </div>
       </div>
     </section>

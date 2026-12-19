@@ -1,68 +1,67 @@
 import Image from "next/image";
 import { enquireHref, productByName } from "@/lib/aura-data";
-import { Reveal } from "./Reveal";
-import { Mandala } from "./Ornaments";
+import { MaskReveal, Parallax } from "./Motion";
+import { SectionHeader } from "./SectionHeader";
 
 const LEAD = productByName("Statement Bridal Gold Necklace");
-const SET = ["Majestic Multi-Layered Haar", "Majestic Floral Jhumka", "Antique Tapestry Bangles"].map(productByName);
+const INSET = productByName("Majestic Floral Jhumka");
+const SET = ["Regal Medallion Haar", "Dazzling Red Chaand Balis", "Antique Tapestry Bangles"].map(productByName);
 
 export function BridalEdit() {
   return (
-    <section className="relative overflow-hidden section">
-      <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <Reveal className="relative order-2 lg:order-1">
-          <Mandala className="animate-spin-slow absolute -left-16 -top-16 h-56 w-56 text-[var(--gold)]/40" />
-          <div className="relative aspect-[4/5] overflow-hidden">
-            <Image src={LEAD.image} alt={`${LEAD.name} in 22K gold`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
-          <div className="absolute -bottom-6 right-6 max-w-[240px] bg-[var(--accent)] px-6 py-5 text-[var(--accent-ink)] shadow-xl md:right-10">
-            <p className="font-serif-display text-[20px] leading-tight">{LEAD.name}</p>
-            <p className="mt-1 text-[12px] font-light opacity-80">{LEAD.note}</p>
-          </div>
-        </Reveal>
+    <section id="bridal" className="scroll-mt-16 bg-[var(--burgundy)] text-[var(--on-deep)]">
+      <div className="container-site gutter py-16 md:py-20">
+        <SectionHeader
+          tone="dark"
+          title={<>The bridal edit</>}
+          description="A bridal set starts with one statement necklace. We help you pair it with a haar to layer below, earrings that balance the neckline, and bangles in the same finish."
+        />
 
-        <div className="order-1 lg:order-2">
-          <Reveal>
-            <p className="eyebrow">The bridal edit</p>
-            <h2 className="mt-4 h-section">
-              Dressed for the <span className="accent-word">pheras</span>, kept for the next generation
-            </h2>
-            <p className="mt-6 lede">
-              A bridal set is built around one statement necklace. We help you pair it with a
-              haar to layer below, earrings that balance the neckline and bangles that match the
-              finish, so every piece is chosen to be worn together.
-            </p>
-          </Reveal>
+        <div className="mt-12 grid gap-20 md:mt-16 md:grid-cols-12 md:gap-8">
+          {/* Photographs */}
+          <div className="relative md:col-span-6">
+            <Parallax className="relative aspect-[4/5] md:aspect-[5/6]" distance={50}>
+              <Image src={LEAD.image} alt={`${LEAD.name} in 22K gold`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+            </Parallax>
+            <MaskReveal
+              delay={0.2}
+              className="absolute -bottom-10 -right-4 w-[42%] border-[6px] border-[var(--burgundy)] md:-bottom-16 md:-right-24 md:w-[44%]"
+            >
+              <div className="relative aspect-[3/4]">
+                <Image src={INSET.image} alt={`${INSET.name} in 22K gold`} fill sizes="(min-width: 768px) 22vw, 42vw" className="object-cover" />
+              </div>
+            </MaskReveal>
+          </div>
 
-          <ul className="mt-10 space-y-3">
-            {SET.map((p, i) => (
-              <li key={p.name}>
-                <Reveal delay={0.08 * i}>
+          {/* The set */}
+          <div className="md:col-span-4 md:col-start-9 md:sticky md:top-28 md:self-start">
+            <p className="text-[13px] font-light text-[var(--on-deep)]/60">Pieces to wear with it</p>
+            <ul className="mt-5 border-t border-[var(--on-deep)]/20">
+              {SET.map((p) => (
+                <li key={p.name} className="border-b border-[var(--on-deep)]/20">
                   <a
                     href={enquireHref(p.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-5 border border-[var(--border)] bg-[var(--bg-soft)] p-3 transition-colors hover:border-[var(--gold)]"
+                    className="group -mx-3 flex items-center gap-5 px-3 py-4 transition-colors duration-500 hover:bg-[var(--on-deep)]/[0.06] focus-visible:bg-[var(--on-deep)]/[0.06] focus-visible:outline-none"
                   >
-                    <div className="relative h-20 w-20 shrink-0 overflow-hidden">
-                      <Image src={p.image} alt={p.name} fill sizes="80px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-serif-display text-[18px]">{p.name}</p>
-                      <p className="text-[13px] font-light text-[var(--muted)]">{p.note}</p>
-                    </div>
-                    <span className="pr-3 font-accent text-[13px] text-[var(--accent)]">Ask price</span>
+                    <span className="relative h-16 w-14 shrink-0 overflow-hidden">
+                      <Image src={p.image} alt="" fill sizes="56px" className="object-cover transition-transform duration-1000 group-hover:scale-110" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-serif-display text-[19px] leading-snug transition-colors duration-500 group-hover:text-[var(--gold-soft)]">{p.name}</span>
+                      <span className="mt-1 block text-[11px] uppercase tracking-[0.18em] text-[var(--on-deep)]/55">Ask on WhatsApp</span>
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--on-deep)]/25 text-[var(--gold-soft)] transition-colors duration-500 group-hover:border-[var(--gold-soft)] group-hover:bg-[var(--gold-soft)] group-hover:text-[var(--burgundy)]" aria-hidden="true">→</span>
                   </a>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
 
-          <Reveal delay={0.3}>
-            <a href={enquireHref("bridal set")} target="_blank" rel="noopener noreferrer" className="btn-solid btn-luxury mt-10">
-              Plan a bridal set with us
+            <a href={enquireHref("bridal set consultation")} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-10 w-full">
+              Book a bridal consultation
             </a>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

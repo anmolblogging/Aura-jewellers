@@ -1,24 +1,16 @@
 import type { Metadata } from "next";
-import { Jost, Marcellus, Marcellus_SC } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
-import { Preloader } from "@/components/Preloader";
 import { EffectsLayer } from "@/components/EffectsLayer";
 
-const display = Marcellus({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600"],
   variable: "--font-display",
   display: "swap",
 });
 
-const accent = Marcellus_SC({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-accent",
-  display: "swap",
-});
-
-const body = Jost({
+const body = Manrope({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   variable: "--font-body",
@@ -28,7 +20,7 @@ const body = Jost({
 export const metadata: Metadata = {
   title: "Aura | Handcrafted 22K gold jewellery",
   description:
-    "Handcrafted 22K gold jewellery rooted in heritage: antique necklaces and rani haars, temple chokers, jhumkas, bangles, bracelets and cocktail rings.",
+    "Antique temple jewellery in 22 karat gold: necklaces, rani haars, jhumkas, rings, bracelets and bangles, made by hand and hallmarked.",
 };
 
 export default function RootLayout({
@@ -37,9 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${accent.variable} ${body.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Preloader />
         <EffectsLayer />
         {children}
       </body>
