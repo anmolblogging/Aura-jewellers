@@ -8,6 +8,9 @@ import { SectionHeader } from "./SectionHeader";
 type Filter = "all" | Category;
 const PAGE = 12;
 
+/* "All pieces" is a sampler: just one piece from each category */
+const MIXED = CATEGORY_INDEX.flatMap((c) => PRODUCTS.find((p) => p.category === c.id) ?? []);
+
 export function Showcase() {
   const [filter, setFilter] = useState<Filter>("all");
   const [limit, setLimit] = useState(PAGE);
@@ -26,10 +29,7 @@ export function Showcase() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
 
-  const items = useMemo(
-    () => (filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter)),
-    [filter],
-  );
+  const items = useMemo(() => (filter === "all" ? MIXED : PRODUCTS.filter((p) => p.category === filter)), [filter]);
 
   const tabs: { id: Filter; label: string }[] = [
     { id: "all", label: "All pieces" },
@@ -37,7 +37,7 @@ export function Showcase() {
   ];
 
   return (
-    <section id="shop" className="relative scroll-mt-16 border-t border-[var(--border)] py-16 md:py-20">
+    <section id="shop" className="relative scroll-mt-16 bg-[var(--bg-soft)] pt-[var(--head-gap)] pb-[var(--section)]">
       {CATEGORY_INDEX.map((c) => (
         <span key={c.id} id={`shop-${c.id}`} className="absolute top-0 scroll-mt-16" aria-hidden="true" />
       ))}
@@ -45,13 +45,13 @@ export function Showcase() {
       <div className="container-site gutter">
         <SectionHeader
           title="The showroom"
-          description="Every piece below is available to order. Tap one to ask for today's price on WhatsApp."
+          description="Every piece below is available to order. Open one to see it closer and ask for today's price."
         />
 
         <div
           role="tablist"
           aria-label="Filter by category"
-          className="no-scrollbar -mx-5 mt-12 flex gap-8 overflow-x-auto md:mt-16 border-b border-[var(--border)] px-5 md:mx-0 md:gap-10 md:px-0"
+          className="no-scrollbar -mx-[var(--gutter)] mt-head flex gap-8 overflow-x-auto border-b border-[var(--gold)]/50 px-[var(--gutter)] md:mx-0 md:px-0"
         >
           {tabs.map((t) => {
             const selected = filter === t.id;
@@ -65,22 +65,19 @@ export function Showcase() {
                   setFilter(t.id);
                   setLimit(PAGE);
                 }}
-                className={`t-label relative shrink-0 pb-4 transition-colors duration-500 cursor-pointer ${
-                  selected ? "text-[var(--ink)]" : "text-[var(--muted-2)] hover:text-[var(--ink)]"
+                className={`-mb-px shrink-0 cursor-pointer whitespace-nowrap border-b pb-3 font-serif-display text-[18px] italic transition-colors duration-300 md:text-[20px] ${
+                  selected
+                    ? "border-[var(--terracotta)] text-[var(--terracotta)]"
+                    : "border-transparent text-[var(--muted)] hover:text-[var(--ink)]"
                 }`}
               >
                 {t.label}
-                <span
-                  className={`absolute inset-x-0 -bottom-px h-px origin-left bg-[var(--ink)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    selected ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
               </button>
             );
           })}
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:mt-16 md:grid-cols-3 md:gap-x-8 md:gap-y-16 xl:grid-cols-4">
+        <ul className={`mt-head grid grid-cols-2 gap-grid md:grid-cols-3 ${filter === "all" ? "" : "xl:grid-cols-4"}`}>
           {items.slice(0, limit).map((p) => (
             <li key={p.name}>
               <ProductCard product={p} sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw" />
@@ -89,7 +86,7 @@ export function Showcase() {
         </ul>
 
         {limit < items.length && (
-          <div className="mt-16 flex items-center justify-center gap-6">
+          <div className="mt-head flex items-center justify-center gap-6">
             <span className="h-px w-16 bg-[var(--border-strong)]" />
             <button type="button" onClick={() => setLimit((l) => l + PAGE)} className="t-label link-line cursor-pointer">
               Show {Math.min(PAGE, items.length - limit)} more

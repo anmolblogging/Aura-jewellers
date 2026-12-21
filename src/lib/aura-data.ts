@@ -205,8 +205,18 @@ export const FAQS = [
 /*  Gold catalogue. Product photography is the client's own.          */
 /* ------------------------------------------------------------------ */
 
-const CDN = "https://ambarhouse.com/cdn/shop/files";
-const img = (file: string) => `${CDN}/${file}`;
+/*
+ * Copies of the client's photographs, served from public/products/catalogue
+ * so the catalogue never depends on a third-party CDN. Filenames are the
+ * originals, slugged.
+ */
+const img = (file: string) =>
+  `/products/catalogue/${file
+    .replace(/\.[a-z]+$/i, "")
+    .toLowerCase()
+    .replace(/_/g, "-")
+    .replace(/^[0-9]+-/, "")
+    .replace(/---22k-gold-bangles$/, "")}.jpg`;
 
 const WHATSAPP_NUMBER = "971500000186";
 
@@ -224,7 +234,14 @@ export type Product = {
   image: string;
   category: Category;
   note: string;
+  /** The piece's own page */
+  href: string;
 };
+
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const setSlug = (name: string) => `${slugify(name)}-set`;
 
 /*
  * Necklace and earring sets photographed for the client, one card per
@@ -269,12 +286,14 @@ const SET_PRODUCTS: Product[] = Array.from({ length: 9 }, (_, i) =>
       image: `/products/sets/set-${si + 1}/${String(i + 1).padStart(2, "0")}.jpg`,
       category: VIEW[v].category,
       note: VIEW[v].note,
+      href: `/pieces/${setSlug(s.name)}#view-${i + 1}`,
     }];
   }),
 ).flat();
 
-export const PRODUCTS: Product[] = [
-  ...SET_PRODUCTS,
+type CatalogueItem = Omit<Product, "href">;
+
+const CATALOGUE: CatalogueItem[] = [
   { name: "Royal Statement Masterpiece", image: img("25_RoyalStatementMasterpiece.jpg"), category: "necklaces", note: "Bridal necklace with matching drops" },
   { name: "Statement Bridal Gold Necklace", image: img("Ambarhouse13.webp"), category: "necklaces", note: "Layered bridal set" },
   { name: "Wide Deity Necklace", image: img("Ambarhouse10.webp"), category: "necklaces", note: "Temple work, pearl fringe" },
@@ -303,6 +322,88 @@ export const PRODUCTS: Product[] = [
   { name: "Antique Tapestry Bangles", image: img("Antique_Tapestry_Bangles_1.webp"), category: "bangles", note: "Broad carved pair" },
   { name: "Vibrant Mesh Gold Bangles", image: img("Vibrant_Mesh_Gold_Bangles_-_22K_Gold_Bangles.webp"), category: "bangles", note: "Woven mesh pair" },
 ];
+
+export const PRODUCTS: Product[] = [
+  ...SET_PRODUCTS,
+  ...CATALOGUE.map((p) => ({ ...p, href: `/pieces/${slugify(p.name)}` })),
+];
+
+/* ------------------------------------------------------------------ */
+/*  Pieces: one page each. A set's photographs share one page.        */
+/* ------------------------------------------------------------------ */
+
+export type Piece = {
+  slug: string;
+  name: string;
+  category: Category;
+  note: string;
+  isSet: boolean;
+  images: { src: string; caption: string }[];
+};
+
+export const PIECES: Piece[] = [
+  ...SETS.map((s, si) => ({
+    slug: setSlug(s.name),
+    name: `${s.name} Necklace Set`,
+    category: "necklaces" as const,
+    note: "Necklace with matching earrings",
+    isSet: true,
+    images: s.views.map((v, i) => ({
+      src: `/products/sets/set-${si + 1}/${String(i + 1).padStart(2, "0")}.jpg`,
+      caption: VIEW[v].note,
+    })),
+  })),
+  ...CATALOGUE.map((p) => ({
+    slug: slugify(p.name),
+    name: p.name,
+    category: p.category,
+    note: p.note,
+    isSet: false,
+    images: [{ src: p.image, caption: p.note }],
+  })),
+];
+
+export const pieceBySlug = (slug: string) => PIECES.find((p) => p.slug === slug);
+
+/** What we can say of every piece in a category, true of each one. */
+export const CATEGORY_NOTES: Record<Category, { story: string; wear: string; fit: string }> = {
+  necklaces: {
+    story:
+      "Made by hand in 22K gold and hallmarked. Our karigars can adapt the length, weight and stones on most designs before it is made for you.",
+    wear: "Alone for a reception, or with a long haar beneath it on the wedding day.",
+    fit: "The length can be adjusted at the salon",
+  },
+  haars: {
+    story:
+      "The long haar is the piece most families keep and pass on. Made by hand in 22K gold and hallmarked, with the length adapted to you.",
+    wear: "Under a choker or hasli, with jhumkas or chaand balis.",
+    fit: "Length adjusted to your height",
+  },
+  earrings: {
+    story:
+      "Made by hand in 22K gold and hallmarked. Ask us to weigh the pair on a video call if you want to feel how they will sit before you order.",
+    wear: "With any temple necklace, or on their own.",
+    fit: "Ask us about adjustments",
+  },
+  rings: {
+    story:
+      "Made by hand in 22K gold and hallmarked. If it does not fit, our goldsmiths resize it, usually within three days.",
+    wear: "On the right hand with a set, or every day on its own.",
+    fit: "Resized free of charge",
+  },
+  bracelets: {
+    story:
+      "Made by hand in 22K gold and hallmarked, with each link joined in the workshop.",
+    wear: "Alongside bangles, or alone with a watch.",
+    fit: "Length adjusted for your wrist",
+  },
+  bangles: {
+    story:
+      "Made by hand in 22K gold and hallmarked, as a pair.",
+    wear: "Between plain kadas, or as a pair on their own.",
+    fit: "Ask for your bangle size",
+  },
+};
 
 export const productByName = (name: string) => {
   const p = PRODUCTS.find((x) => x.name === name);

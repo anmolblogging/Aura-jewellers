@@ -14,23 +14,27 @@ const TERMS = [
 
 export function Valuation() {
   return (
-    <section id="price-guide" className="scroll-mt-16 border-t border-[var(--border)] py-16 md:py-20">
+    <section id="price-guide" className="scroll-mt-16 py-16 md:py-24">
       <div className="container-site gutter">
         <SectionHeader
+          kicker="Price on request"
+          deva="मूल्य"
           title={<span className="md:whitespace-nowrap">How a piece is valued</span>}
           description="Gold is priced every day, so we don't print prices on the site. Ask about any piece and we reply with today's price, with each line of the sum shown."
         />
 
         <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:items-stretch md:gap-8">
           {/* A piece, for scale. Stretches to the height of the slip beside it */}
-          <div className="relative aspect-[4/5] overflow-hidden md:col-span-6 md:aspect-auto">
+          <div className="frame-gold arch md:col-span-6">
+            <div className="arch relative aspect-[4/5]">
               <Image src={PHOTO.image} alt={`${PHOTO.name} in 22K gold`} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
-            <p className="absolute bottom-5 left-5 text-[12px] font-light text-[var(--ivory)]/85 [text-shadow:0_1px_12px_rgba(20,12,9,0.6)]">{PHOTO.name}</p>
+            </div>
+            <p className="mt-3 text-center font-serif-display text-[14px] italic text-[var(--muted)]">{PHOTO.name}</p>
           </div>
 
           {/* The valuation, written out like the slip you receive */}
-          <div className="flex flex-col bg-[var(--bg-soft)] px-6 py-8 md:col-span-6 md:col-start-7 md:px-12 md:py-12">
-            <p className="t-label text-[var(--gold)]">The valuation</p>
+          <div className="panel flex flex-col px-7 py-9 md:col-span-6 md:col-start-7 md:px-12 md:py-12">
+            <p className="t-kicker">The valuation</p>
 
             <ol className="mt-8 flex-1">
               {TERMS.map((t) => (

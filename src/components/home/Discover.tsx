@@ -2,9 +2,10 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { CircleLink } from "../CircleLink";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { CATEGORY_INDEX, CATEGORY_LABELS } from "@/lib/aura-data";
+import { Lotus } from "./Ornament";
 
 const N = CATEGORY_INDEX.length;
 const TURN = 45; // degrees between neighbouring cards on the tower
@@ -52,7 +53,7 @@ function TowerCard({ index, at }: { index: number; at: MotionValue<number> }) {
       style={{ transform }}
       className="absolute left-1/2 top-1/2 ml-[calc(var(--card-w)/-2)] mt-[calc(var(--card-w)/-3)] w-(--card-w)"
     >
-      <Link href={`/#shop-${c.id}`} className="group relative block aspect-[3/2] overflow-hidden bg-[var(--champagne)]">
+      <CircleLink href={`/#shop-${c.id}`} className="group relative block aspect-[3/2] overflow-hidden bg-[var(--champagne)]">
         <Image
           src={c.image}
           alt={`${CATEGORY_LABELS[c.id]} in 22K gold`}
@@ -67,7 +68,7 @@ function TowerCard({ index, at }: { index: number; at: MotionValue<number> }) {
         <span className="absolute bottom-[8%] left-[6%] right-[6%] font-serif-display text-[clamp(22px,2.9vw,44px)] leading-[0.95] text-[var(--ivory)]">
           {CATEGORY_LABELS[c.id]}
         </span>
-      </Link>
+      </CircleLink>
     </motion.div>
   );
 }
@@ -95,7 +96,7 @@ function Tower() {
       <div className="sticky top-[72px] z-0 md:top-[96px]">
         <motion.h2
           style={{ scale: titleScale, opacity: titleOpacity }}
-          className="gutter mx-auto max-w-[1040px] origin-top pb-16 pt-6 text-center font-serif-display text-[clamp(32px,4.6vw,68px)] leading-[1.1] text-[var(--ink)]/85 md:pb-24"
+          className="gutter mx-auto max-w-[1040px] origin-top pb-16 pt-6 text-center font-serif-display text-[clamp(32px,4.6vw,68px)] leading-[1.1] italic font-light tracking-[-0.02em] text-[var(--ink)]/85 md:pb-24"
         >
           {HEADLINE.map((w, i) => (
             <Word key={i} word={w} i={i} />
@@ -127,7 +128,7 @@ function StillIndex() {
       <ol>
         {CATEGORY_INDEX.map((c, i) => (
           <li key={c.id} className="border-b border-[var(--border)]">
-            <Link href={`/#shop-${c.id}`} className="grid grid-cols-[56px_1fr_auto] items-center gap-4 py-5">
+            <CircleLink href={`/#shop-${c.id}`} className="grid grid-cols-[56px_1fr_auto] items-center gap-4 py-5">
               <span className="relative h-[70px] w-[56px] overflow-hidden bg-[var(--champagne)]">
                 <Image src={c.image} alt="" fill sizes="56px" className="object-cover" />
               </span>
@@ -139,7 +140,7 @@ function StillIndex() {
                 <span className="block text-[13px] font-light text-[var(--muted)]">{c.blurb}</span>
               </span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </CircleLink>
           </li>
         ))}
       </ol>
@@ -149,7 +150,15 @@ function StillIndex() {
 
 export function Discover() {
   return (
-    <section id="collection" className="scroll-mt-16">
+    <section id="collection" className="scroll-mt-16 bg-[var(--bg-soft)]">
+      {/* Chapter opening, so the page clearly moves on from the hero */}
+      <div className="container-site gutter pt-10 md:pt-14">
+        <div className="flex items-center justify-between gap-6 border-t-[3px] border-double border-[var(--gold)]/60 pt-4">
+          <span className="t-kicker">Discover</span>
+          <Lotus className="h-5 w-8 text-[var(--gold)]" />
+          <span className="t-label text-[var(--muted-2)]">Six forms, 01–06</span>
+        </div>
+      </div>
       <div className="motion-reduce:hidden">
         <Tower />
       </div>

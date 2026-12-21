@@ -3,16 +3,18 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HOME_FAQS, enquireHref } from "@/lib/aura-data";
+import { Kicker } from "./Ornament";
 
 export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="border-t border-[var(--border)] py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="container-site gutter grid gap-10 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-28">
-            <h2 className="t-h2">Questions we hear most</h2>
+            <Kicker deva="सवाल">Before you visit</Kicker>
+            <h2 className="t-h2 mt-4">Questions we hear most</h2>
             <p className="mt-5 max-w-[32ch] text-[14px] font-light leading-[1.8] text-[var(--muted)]">
               Something else on your mind?{" "}
               <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="text-[var(--ink)] underline decoration-[var(--gold)] underline-offset-4 hover:text-[var(--burgundy)]">
@@ -28,7 +30,7 @@ export function FaqSection() {
             const isOpen = open === i;
             const id = `faq-${i}`;
             return (
-              <li key={f.question} className="border-b border-[var(--border)] first:border-t">
+              <li key={f.question} className="border-b border-dashed border-[var(--gold)]/50 first:border-t first:border-solid">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
@@ -43,7 +45,7 @@ export function FaqSection() {
                   >
                     {f.question}
                   </span>
-                  <span className="w-4 shrink-0 text-center font-serif-display text-[24px] leading-none text-[var(--gold)]" aria-hidden="true">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--gold)]/60 font-serif-display text-[18px] leading-none text-[var(--terracotta)]" aria-hidden="true">
                     {isOpen ? "–" : "+"}
                   </span>
                 </button>

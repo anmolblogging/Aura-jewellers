@@ -1,39 +1,43 @@
 @import "tailwindcss";
 
 /*
- * Ambar House: modern heritage editorial.
- * Ivory leads; burgundy marks the important moments; antique gold is used
- * only for hairlines and small typographic details.
+ * Ambar House: an old jewellery house, set like a printed folio.
+ * Aged parchment leads. Chocolate brown carries the buttons, terracotta
+ * marks small headings and ornaments, ochre gold draws the frames and rules.
  */
 :root {
-  --ivory: #f4efe6;
-  --champagne: #d8c8ae;
-  --burgundy: #542d2d;
-  --espresso: #29251f;
-  --gold: #a58a62;
+  --ivory: #f2e8d5; /* parchment */
+  --champagne: #e3cfa8; /* deeper parchment, for photo mats */
+  --burgundy: #6a2a12; /* chocolate, as on the Ambar House shop */
+  --espresso: #2a1f1a; /* ink */
+  --gold: #a97e2f; /* ochre gold */
+  --terracotta: #b4432b;
+  --slate: #353f43; /* night-blue of old miniature paintings */
+  --sage: #7c8c5e;
+  --rose: #dda9a2;
 
   /* Semantic names used across components */
   --bg: var(--ivory);
-  --bg-soft: #ece5d8;
+  --bg-soft: #e8d9bd;
   --bg-warm: var(--champagne);
   --bg-deep: var(--burgundy);
   --ink: var(--espresso);
-  --muted: #5f564b;
-  --muted-2: #8b8072;
-  --border: rgba(41, 37, 31, 0.14);
-  --border-strong: rgba(41, 37, 31, 0.3);
-  --accent: var(--burgundy);
+  --muted: #6b5a4c;
+  --muted-2: #8f7a63;
+  --border: rgba(42, 31, 26, 0.16);
+  --border-strong: rgba(42, 31, 26, 0.32);
+  --accent: var(--terracotta);
   --accent-ink: var(--ivory);
-  --gold-soft: #c9b48f;
-  --on-deep: #f1e8da;
-  --scrim: rgba(41, 37, 31, 0.5);
+  --gold-soft: #d9b878;
+  --on-deep: #f2e8d5;
+  --scrim: rgba(42, 31, 26, 0.5);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-slow: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @theme inline {
-  --font-serif: var(--font-display), "Bodoni Moda", Georgia, serif;
+  --font-serif: var(--font-display), Georgia, serif;
   --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -46,6 +50,7 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Parchment: one flat colour */
   body {
     background-color: var(--bg);
     color: var(--ink);
@@ -53,7 +58,7 @@
   }
 
   ::selection {
-    background: var(--burgundy);
+    background: var(--terracotta);
     color: var(--ivory);
   }
 
@@ -63,87 +68,206 @@
   }
 }
 
-/* ---------- Type ---------- */
+/* ---------- Type ----------
+ * Measured from Ruhani Sethia's site (Fraunces, Geist, Tiro Devanagari):
+ *   intro heading   Fraunces 84px upright, wght 300, SOFT 100, WONK 1, opsz 144, -0.02em, lh 0.98
+ *   section heading Fraunces 64px italic, same axes, -0.015em, lh 1.02
+ *   small titles    Fraunces 23px, wght 400, SOFT 50, WONK 0, opsz 36, lh 1.2
+ *   labels          Geist 11px, 500, 0.14em, uppercase, lh 1.3
+ *   body            Geist 17px / 1.6, small body 14px / 1.5, colour #6b5a4c
+ */
 
 .font-serif-display {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+  font-optical-sizing: auto;
 }
 
 .font-sans-body {
   font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Editorial display sizes. Cormorant runs small, so sizes are generous. */
-.t-display {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(46px, 7.2vw, 112px);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+.font-deva {
+  font-family: var(--font-deva), serif;
 }
 
+/* The large upright heading that opens a page or a story */
+.t-display,
+.t-intro {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: normal;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.t-display {
+  font-size: clamp(46px, 7.2vw, 112px);
+}
+
+.t-intro {
+  font-size: clamp(48px, 5.85vw, 84px);
+}
+
+/* Section titles are set in italic, like captions in an old catalogue */
 .t-h2 {
   font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(38px, 4.6vw, 68px);
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
+  font-size: clamp(38px, 4.4vw, 64px);
   line-height: 1.02;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .t-h3 {
   font-family: var(--font-display), Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(24px, 2vw, 30px);
-  line-height: 1.15;
+  font-weight: 400;
+  font-variation-settings: "opsz" 36, "wght" 400, "SOFT" 50, "WONK" 0;
+  font-size: 23px;
+  line-height: 1.2;
 }
 
 .t-body {
-  font-size: 15px;
-  font-weight: 300;
-  line-height: 1.8;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--muted);
 }
 
-/* Uppercase labels and navigation */
+.t-small {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Small capitals for labels and navigation */
 .t-label {
+  font-family: var(--font-body), sans-serif;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
   text-transform: uppercase;
+}
+
+/* A small heading above a title, in terracotta */
+.t-kicker {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--terracotta);
 }
 
 /* Kept for the contact page */
 .eyebrow {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted-2);
+  color: var(--terracotta);
 }
 
 /* ---------- Layout ---------- */
 
 .container-site {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1200px;
   margin-inline: auto;
 }
 
+/*
+ * One spacing scale for every page, after the reference folio's own steps
+ * (mobile < 810px, tablet 810-1199px, desktop >= 1200px).
+ *   --gutter     side padding
+ *   --section    padding above and below each section
+ *   --head-gap   a section title to what it introduces
+ *   --block-gap  one large block to the next inside a section
+ *   --grid-x/y   between cards in a grid
+ */
+:root {
+  --gutter: 20px;
+  --section: 80px;
+  --head-gap: 40px;
+  --block-gap: 56px;
+  --grid-x: 16px;
+  --grid-y: 40px;
+}
+
+@media (min-width: 810px) {
+  :root {
+    --gutter: 32px;
+    --section: 96px;
+    --head-gap: 48px;
+    --block-gap: 72px;
+    --grid-x: 24px;
+    --grid-y: 48px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 48px;
+    --section: 128px;
+    --head-gap: 64px;
+    --block-gap: 96px;
+    --grid-x: 32px;
+    --grid-y: 56px;
+  }
+}
+
 .gutter {
-  padding-inline: 20px;
+  padding-inline: var(--gutter);
 }
 
-@media (min-width: 768px) {
-  .gutter {
-    padding-inline: 48px;
-  }
+@utility section-y {
+  padding-block: var(--section);
 }
 
-@media (min-width: 1280px) {
-  .gutter {
-    padding-inline: 72px;
-  }
+@utility mt-head {
+  margin-top: var(--head-gap);
+}
+
+@utility mt-block {
+  margin-top: var(--block-gap);
+}
+
+@utility gap-grid {
+  column-gap: var(--grid-x);
+  row-gap: var(--grid-y);
+}
+
+/* ---------- Frames and ornaments ---------- */
+
+/* An arched window, as in Mughal and Rajput miniatures */
+.arch {
+  border-radius: 9999px 9999px 0 0; /* uniform radii scale down to a true semicircle */
+  overflow: hidden;
+}
+
+/* Photograph on a parchment mat inside a thin gold line */
+.frame-gold {
+  padding: 7px;
+  background: var(--bg-soft);
+  border: 1px solid rgba(169, 126, 47, 0.55);
+}
+
+.frame-gold.arch {
+  border-radius: 9999px 9999px 0 0;
+}
+
+/* A card with a double ruled border, like an old trade card */
+.panel {
+  background: var(--bg-soft);
+  border: 1px solid rgba(169, 126, 47, 0.5);
+  box-shadow:
+    inset 0 0 0 5px var(--bg-soft),
+    inset 0 0 0 6px rgba(169, 126, 47, 0.35);
 }
 
 /* ---------- Controls ---------- */
@@ -155,27 +279,35 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 52px;
-  padding-inline: 30px;
-  font-size: 11px;
+  height: 50px;
+  padding-inline: 28px;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   transition:
     background-color 0.5s var(--ease-out),
     color 0.5s var(--ease-out),
-    border-color 0.5s var(--ease-out);
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
 }
 
+/* Chocolate, with a fine inner rule like a printed stamp */
 .btn-solid {
   background: var(--burgundy);
   color: var(--ivory);
   border: 1px solid var(--burgundy);
+  box-shadow:
+    inset 0 0 0 3px var(--burgundy),
+    inset 0 0 0 4px rgba(242, 232, 213, 0.35);
 }
 
 .btn-solid:hover {
-  background: var(--espresso);
-  border-color: var(--espresso);
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  box-shadow:
+    inset 0 0 0 3px var(--terracotta),
+    inset 0 0 0 4px rgba(242, 232, 213, 0.45);
 }
 
 .btn-outline {
@@ -188,16 +320,35 @@
   color: var(--ivory);
 }
 
-/* For use over photographs and burgundy */
+/* For use over photographs and dark grounds */
 .btn-ghost {
-  border: 1px solid rgba(244, 239, 230, 0.6);
+  border: 1px solid rgba(242, 232, 213, 0.55);
   color: var(--ivory);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(242, 232, 213, 0.2);
 }
 
 .btn-ghost:hover {
   background: var(--ivory);
   color: var(--espresso);
   border-color: var(--ivory);
+}
+
+/* ---------- Ticker band ---------- */
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  animation: ticker 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
 }
 
 /* Text link with a hairline that draws in from the left */
@@ -302,4 +453,187 @@
   .fade-in {
     animation: none;
   }
+}
+
+/* ---------- Preloader: the name, signed in brush on terracotta ---------- */
+
+.preloader {
+  transition: opacity 0.6s var(--ease-slow);
+}
+
+.preloader[data-state="leaving"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader-grain {
+  background: url("/textures/paper-grain.jpg") center / cover;
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.preloader-stroke,
+.preloader-swash {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: preloader-draw 0.5s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+}
+
+.preloader-stroke {
+  stroke: var(--on-deep);
+  stroke-width: 1.6;
+}
+
+.preloader-swash {
+  stroke: #e9cb82;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  animation-duration: 0.55s;
+}
+
+.preloader-ink {
+  fill: var(--on-deep);
+  opacity: 0;
+  animation: preloader-ink 0.4s ease-out forwards;
+}
+
+.preloader-sub {
+  fill: #f3d9a0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: preloader-ink 0.45s ease-out forwards;
+}
+
+@keyframes preloader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes preloader-ink {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hold the hero's entrance until the loader starts to leave */
+html:has(.preloader[data-state="loading"]) :is(.hero-unveil, .hero-settle, .line-up, .fade-in) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-stroke,
+  .preloader-swash,
+  .preloader-ink,
+  .preloader-sub {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Nothing (glows, the ticker) may widen the page on phones */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Customer letters: the line under the open letter runs out, then the next is laid down */
+.letter-timer {
+  animation-name: letter-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes letter-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The same soft, wonky display italic as .t-h2, for one-off large italics */
+.ital-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Page turns, as on Ruhani Sethia's site ---------- */
+
+/* The next page opens inside a circle growing from the bottom centre: slow at
+   first, then all at once, about half a second. The old page stays still. */
+html[data-vt]::view-transition-old(root),
+html[data-vt]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-vt]::view-transition-new(root) {
+  animation: vt-circle 0.55s cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+@keyframes vt-circle {
+  from {
+    clip-path: circle(0 at 50% 100%);
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at 50% 100%);
+  }
+}
+
+/* ---------- View cursor ----------
+ * The terracotta seal (ViewCursor.tsx) grows in over cards marked
+ * data-cursor="view" and takes the place of the arrow there.
+ */
+.view-cursor {
+  transform: scale(0);
+  opacity: 0;
+  transition:
+    transform 0.5s var(--ease-out),
+    opacity 0.3s var(--ease-out);
+}
+
+.view-cursor.is-on {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.has-view-cursor [data-cursor="view"],
+.has-view-cursor [data-cursor="view"] * {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-cursor {
+    transition: opacity 0.2s linear;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Paper, as on the folio site: a cream sheet with a photo of
+   paper fixed to the screen and multiplied in at 60% ---------- */
+.framer-paper {
+  position: relative;
+  isolation: isolate;
+  background-color: #f2e8d5;
+}
+
+.framer-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/textures/framer-paper.jpg") center / cover no-repeat fixed;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
 }

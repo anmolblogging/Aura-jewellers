@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Fraunces, Geist, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 import { EffectsLayer } from "@/components/EffectsLayer";
+import { PageRail } from "@/components/PageRail";
+import { RouteSignal } from "@/components/CircleLink";
+import { ViewCursor } from "@/components/ViewCursor";
 
-const display = Cormorant_Garamond({
+const display = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Manrope({
+const body = Geist({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
   variable: "--font-body",
+  display: "swap",
+});
+
+// For the odd word in Devanagari, as on old shop signs
+const deva = Tiro_Devanagari_Hindi({
+  subsets: ["devanagari"],
+  weight: "400",
+  variable: "--font-deva",
   display: "swap",
 });
 
@@ -29,9 +40,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${deva.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
+        <noscript>
+          <style>{".preloader{display:none!important}"}</style>
+        </noscript>
+        <RouteSignal />
         <EffectsLayer />
+        <PageRail />
+        <ViewCursor />
         {children}
       </body>
     </html>

@@ -1,33 +1,31 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { Hero } from "@/components/home/Hero";
-import { Discover } from "@/components/home/Discover";
-import { BridalEdit } from "@/components/home/BridalEdit";
+import { Marquee } from "@/components/home/Marquee";
 import { Showcase } from "@/components/home/Showcase";
-import { Craft } from "@/components/home/Craft";
-import { LovedBy } from "@/components/home/LovedBy";
-import { Valuation } from "@/components/home/Valuation";
-import { FaqSection } from "@/components/home/FaqSection";
-import { Closing } from "@/components/home/Closing";
+import { Hero } from "@/components/vintage/Hero";
+import { About } from "@/components/vintage/About";
+import { Vault } from "@/components/vintage/Vault";
+import { PriceStamp } from "@/components/vintage/PriceStamp";
+import { Notes } from "@/components/vintage/Notes";
+import { Faq } from "@/components/vintage/Faq";
+import { Preloader } from "@/components/Preloader";
 
 export default function HomePage() {
   return (
     <>
-      <Navbar overlay />
+      <Preloader />
+      <Navbar />
       <main className="flex-1">
         <Hero />
-        <Discover />
-        <BridalEdit />
+        <Marquee />
+        <About />
+        <Vault />
         <Showcase />
-        <Craft />
-        <LovedBy />
-        <Valuation />
-        <FaqSection />
-        <Closing />
+        <PriceStamp />
+        <Notes />
+        <Faq />
       </main>
       <Footer />
-      <WhatsAppFloat />
     </>
   );
 }

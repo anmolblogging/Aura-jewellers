@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, ChevronDown } from "lucide-react";
 import { RevealText } from "./RevealText";
 import { IMAGES, SALON_INFO, FAQS } from "@/lib/aura-data";
 
@@ -16,9 +16,37 @@ const INTEREST_OPTIONS = [
   "Care and repairs",
 ];
 
+const FIELD_BASE =
+  "block w-full rounded-none border-0 border-b border-[var(--ink)]/30 bg-transparent px-0 text-[16px] text-[var(--ink)] placeholder:text-[var(--muted-2)] transition-colors duration-300 hover:border-[var(--ink)]/45 focus:border-[var(--ink)] focus:outline-none";
+
+const FIELD = `${FIELD_BASE} h-[46px]`;
+
+function Field({
+  label,
+  htmlFor,
+  optional,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  optional?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={htmlFor} className="t-label mb-1 flex items-baseline justify-between text-[10.5px] text-[var(--muted)]">
+        <span>{label}</span>
+        {optional && <span className="normal-case tracking-normal text-[var(--muted-2)]">Optional</span>}
+      </label>
+      {children}
+    </div>
+  );
+}
+
 export function ContactClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
+  const today = new Date().toISOString().slice(0, 10);
   const [formState, setFormState] = useState({
     fullName: "",
     email: "",
@@ -38,257 +66,199 @@ export function ContactClient() {
 
   return (
     <main className="flex-1 bg-[var(--bg)]">
-      {/* Head Section */}
-      <section className="border-b border-[var(--border)] pt-10 pb-7 md:pt-14 md:pb-10">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
+      {/* Say hello: a note on the left, the booking form on the right */}
+      <section className="section-y">
+        <div className="container-site gutter">
+          <div className="grid grid-cols-1 gap-y-[var(--block-gap)] md:grid-cols-12 md:gap-x-[var(--grid-x)]">
+            {/* Left: the note */}
+            <div className="md:col-span-5">
               <RevealText
                 as="h1"
-                text="Visit the salon"
+                text="Say hello"
                 immediate
                 delay={0.15}
-                className="font-serif-display text-5xl sm:text-6xl md:text-[64px] leading-[1.05] text-[var(--ink)]"
+                className="ital-display text-[clamp(64px,9vw,128px)] leading-[0.92] text-[var(--ink)]"
               />
-            </div>
-            <div className="lg:col-span-5">
-              <p className="max-w-md text-[15px] leading-relaxed text-[var(--muted)]">
-                Walk in, call or send a message. We reply to every enquiry within
-                the day.
+              <p className="t-body mt-8 max-w-[440px]">
+                Tell us the occasion, the date it needs to be ready by, and the piece you
+                can&apos;t stop thinking about. We read every note ourselves and reply within
+                the day, usually with a question or two.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Visit Section: Salon Photo & Details + Booking Form */}
-      <section className="border-b border-[var(--border)] py-10 md:py-14">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-            {/* Left: Salon Image + Details */}
-            <div className="lg:col-span-6 space-y-10">
-              <div
-                data-cursor="media"
-                className="group relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-soft)]"
-              >
-                <img
-                  src={IMAGES.salonClosing}
-                  alt="The Ambar House salon on Al Wasl Road"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              </div>
-
-              <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
-                <div className="grid grid-cols-12 gap-4 py-5">
-                  <span className="col-span-4 text-[12px] uppercase tracking-[0.12em] text-[var(--muted-2)]">
-                    Salon
-                  </span>
-                  <a
-                    href={SALON_INFO.mapsHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="col-span-8 text-[14px] text-[var(--ink)] hover:text-[var(--muted)] transition-colors"
-                  >
-                    {SALON_INFO.address}
-                  </a>
+              <dl className="mt-12 space-y-8 md:mt-14">
+                <div>
+                  <dt className="t-kicker">Write directly</dt>
+                  <dd className="mt-2 space-y-1 font-serif-display text-[20px] leading-snug">
+                    <a href={SALON_INFO.emailHref} className="link-line block w-fit">
+                      {SALON_INFO.email}
+                    </a>
+                    <a href={SALON_INFO.phoneHref} className="link-line block w-fit">
+                      {SALON_INFO.phone}
+                    </a>
+                  </dd>
                 </div>
-
-                <div className="grid grid-cols-12 gap-4 py-5">
-                  <span className="col-span-4 text-[12px] uppercase tracking-[0.12em] text-[var(--muted-2)]">
-                    Opening hours
-                  </span>
-                  <span className="col-span-8 text-[14px] text-[var(--ink)]">
-                    {SALON_INFO.hours}
-                  </span>
+                <div>
+                  <dt className="t-kicker">The salon</dt>
+                  <dd className="mt-2 max-w-[400px] text-[15px] leading-relaxed text-[var(--muted)]">
+                    <a
+                      href={SALON_INFO.mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--ink)] underline decoration-[var(--ink)]/30 underline-offset-4 transition-colors hover:decoration-[var(--ink)]"
+                    >
+                      {SALON_INFO.address}
+                    </a>
+                    . Viewings by appointment, Arabic coffee included.
+                  </dd>
                 </div>
-
-                <div className="grid grid-cols-12 gap-4 py-5">
-                  <span className="col-span-4 text-[12px] uppercase tracking-[0.12em] text-[var(--muted-2)]">
-                    Call
-                  </span>
-                  <a
-                    href={SALON_INFO.phoneHref}
-                    className="col-span-8 text-[14px] text-[var(--ink)] hover:text-[var(--muted)] transition-colors"
-                  >
-                    {SALON_INFO.phone}
-                  </a>
+                <div>
+                  <dt className="t-kicker">Opening hours</dt>
+                  <dd className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{SALON_INFO.hours}</dd>
                 </div>
-
-                <div className="grid grid-cols-12 gap-4 py-5">
-                  <span className="col-span-4 text-[12px] uppercase tracking-[0.12em] text-[var(--muted-2)]">
-                    Write
-                  </span>
-                  <a
-                    href={SALON_INFO.emailHref}
-                    className="col-span-8 text-[14px] text-[var(--ink)] hover:text-[var(--muted)] transition-colors"
-                  >
-                    {SALON_INFO.email}
-                  </a>
+                <div>
+                  <dt className="t-kicker">What happens next</dt>
+                  <dd className="mt-2 max-w-[400px] text-[15px] leading-relaxed text-[var(--muted)]">
+                    We reply the same day to confirm a time. The pieces you asked about are laid
+                    out before you arrive, with today&apos;s gold rate.
+                  </dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
-            {/* Right: Book a private viewing form */}
-            <div className="lg:col-span-6">
-              <div className="border border-[var(--border)] bg-[var(--bg-soft)] p-7 sm:p-10">
-                <h2 className="font-serif-display text-2xl sm:text-3xl text-[var(--ink)]">
-                  Book a private viewing
-                </h2>
-
+            {/* Right: the booking form, written like a letter */}
+            <div className="md:col-span-6 md:col-start-7 md:pt-3">
+              <div className="panel p-8 md:p-12">
                 {submitted ? (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: EASE }}
-                    className="mt-8 space-y-4 border-t border-[var(--border)] pt-6"
+                    className="space-y-5"
                   >
-                    <p className="font-serif-display text-xl text-[var(--ink)]">
+                    <p className="t-kicker">Received</p>
+                    <p className="ital-display text-[44px] leading-[1.05]">
                       Thank you, {formState.fullName}.
                     </p>
-                    <p className="text-[14px] leading-relaxed text-[var(--muted)]">
-                      We have received your viewing request for{" "}
-                      <span className="text-[var(--ink)]">{formState.interest}</span>
-                      . Our salon team on Al Wasl Road will confirm your
-                      appointment within the day.
+                    <p className="t-body">
+                      We have your request for{" "}
+                      <span className="text-[var(--ink)]">{formState.interest.toLowerCase()}</span>.
+                      Our salon team on Al Wasl Road will confirm your viewing within the day.
                     </p>
                     <button
                       type="button"
                       onClick={() => {
                         setSubmitted(false);
-                        setFormState({
-                          fullName: "",
-                          email: "",
-                          phone: "",
-                          interest: "",
-                          date: "",
-                          notes: "",
-                        });
+                        setFormState({ fullName: "", email: "", phone: "", interest: "", date: "", notes: "" });
                       }}
-                      className="mt-2 inline-block border border-[var(--border-strong)] px-5 py-2.5 text-[12px] tracking-[0.04em] text-[var(--ink)] hover:bg-[var(--bg)] cursor-pointer"
+                      className="btn-outline mt-4 cursor-pointer"
                     >
-                      Send another request
+                      Send another note
                     </button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-                    <div>
-                      <label className="sr-only" htmlFor="full-name">
-                        Full name
-                      </label>
-                      <input
-                        id="full-name"
-                        type="text"
-                        required
-                        placeholder="Full name"
-                        value={formState.fullName}
-                        onChange={(e) =>
-                          setFormState({ ...formState, fullName: e.target.value })
-                        }
-                        className="w-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3.5 text-[14px] text-[var(--ink)] placeholder:text-[var(--muted-2)] focus:border-[var(--ink)] focus:outline-none"
-                      />
-                    </div>
+                  <form onSubmit={handleSubmit}>
+                    <p className="t-kicker">Book a private viewing</p>
+                    <p className="t-h3 mt-4">A few lines is plenty.</p>
 
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div>
-                        <label className="sr-only" htmlFor="email">
-                          Email
-                        </label>
+                    <div className="mt-8 space-y-7">
+                      <Field label="Your name" htmlFor="full-name">
                         <input
-                          id="email"
-                          type="email"
+                          id="full-name"
+                          type="text"
                           required
-                          placeholder="Email"
-                          value={formState.email}
-                          onChange={(e) =>
-                            setFormState({ ...formState, email: e.target.value })
-                          }
-                          className="w-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3.5 text-[14px] text-[var(--ink)] placeholder:text-[var(--muted-2)] focus:border-[var(--ink)] focus:outline-none"
+                          autoComplete="name"
+                          placeholder="Full name"
+                          value={formState.fullName}
+                          onChange={(e) => setFormState({ ...formState, fullName: e.target.value })}
+                          className={FIELD}
                         />
+                      </Field>
+
+                      <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8">
+                        <Field label="Email" htmlFor="email">
+                          <input
+                            id="email"
+                            type="email"
+                            required
+                            autoComplete="email"
+                            placeholder="you@example.com"
+                            value={formState.email}
+                            onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                            className={FIELD}
+                          />
+                        </Field>
+                        <Field label="Phone or WhatsApp" htmlFor="phone">
+                          <input
+                            id="phone"
+                            type="tel"
+                            required
+                            autoComplete="tel"
+                            placeholder="+971"
+                            value={formState.phone}
+                            onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                            className={FIELD}
+                          />
+                        </Field>
                       </div>
 
-                      <div>
-                        <label className="sr-only" htmlFor="phone">
-                          Phone or WhatsApp
-                        </label>
-                        <input
-                          id="phone"
-                          type="tel"
-                          required
-                          placeholder="+971"
-                          value={formState.phone}
-                          onChange={(e) =>
-                            setFormState({ ...formState, phone: e.target.value })
-                          }
-                          className="w-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3.5 text-[14px] text-[var(--ink)] placeholder:text-[var(--muted-2)] focus:border-[var(--ink)] focus:outline-none"
-                        />
+                      <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 sm:gap-8">
+                        <Field label="Interested in" htmlFor="interest">
+                          <div className="relative">
+                            <select
+                              id="interest"
+                              required
+                              value={formState.interest}
+                              onChange={(e) => setFormState({ ...formState, interest: e.target.value })}
+                              className={`${FIELD} cursor-pointer appearance-none pr-8 ${
+                                formState.interest ? "" : "text-[var(--muted-2)]!"
+                              }`}
+                            >
+                              <option value="" disabled>
+                                Choose one
+                              </option>
+                              {INTEREST_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt} className="text-[var(--ink)]">
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown
+                              aria-hidden="true"
+                              strokeWidth={1.5}
+                              className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]"
+                            />
+                          </div>
+                        </Field>
+                        <Field label="Preferred date" htmlFor="preferred-date" optional>
+                          <input
+                            id="preferred-date"
+                            type="date"
+                            min={today}
+                            value={formState.date}
+                            onChange={(e) => setFormState({ ...formState, date: e.target.value })}
+                            className={`${FIELD} cursor-pointer ${formState.date ? "" : "text-[var(--muted-2)]!"}`}
+                          />
+                        </Field>
                       </div>
+
+                      <Field label="Anything we should prepare" htmlFor="notes" optional>
+                        <textarea
+                          id="notes"
+                          rows={3}
+                          placeholder="A piece you saw, a budget, an occasion"
+                          value={formState.notes}
+                          onChange={(e) => setFormState({ ...formState, notes: e.target.value })}
+                          className={`${FIELD_BASE} resize-none py-3 leading-relaxed`}
+                        />
+                      </Field>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                      <div>
-                        <label className="sr-only" htmlFor="interest">
-                          Interested in
-                        </label>
-                        <select
-                          id="interest"
-                          required
-                          value={formState.interest}
-                          onChange={(e) =>
-                            setFormState({ ...formState, interest: e.target.value })
-                          }
-                          className="w-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3.5 text-[14px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
-                        >
-                          <option value="">I&apos;m interested in</option>
-                          {INTEREST_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="sr-only" htmlFor="preferred-date">
-                          Preferred date
-                        </label>
-                        <input
-                          id="preferred-date"
-                          type="date"
-                          value={formState.date}
-                          onChange={(e) =>
-                            setFormState({ ...formState, date: e.target.value })
-                          }
-                          className="w-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3.5 text-[14px] text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
-                        />
-                      </div>
+                    <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <button type="submit" className="btn-solid cursor-pointer sm:px-10">
+                        Send the note
+                      </button>
+                      <p className="text-[13px] text-[var(--muted-2)]">We reply within the day.</p>
                     </div>
-
-                    <div>
-                      <label className="sr-only" htmlFor="notes">
-                        Anything we should prepare
-                      </label>
-                      <textarea
-                        id="notes"
-                        rows={4}
-                        placeholder="Anything we should prepare"
-                        value={formState.notes}
-                        onChange={(e) =>
-                          setFormState({ ...formState, notes: e.target.value })
-                        }
-                        className="w-full resize-none border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-3.5 text-[14px] text-[var(--ink)] placeholder:text-[var(--muted-2)] focus:border-[var(--ink)] focus:outline-none"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full py-4 text-[13px] tracking-[0.04em] transition-opacity hover:opacity-85 cursor-pointer"
-                      style={{
-                        backgroundColor: "var(--ink)",
-                        color: "var(--bg)",
-                      }}
-                    >
-                      Request a viewing
-                    </button>
                   </form>
                 )}
               </div>
@@ -297,15 +267,39 @@ export function ContactClient() {
         </div>
       </section>
 
+      {/* The salon itself, wide, before the questions */}
+      <section className="pb-[var(--section)]">
+        <div className="container-site gutter">
+          <figure>
+            <div className="frame-gold">
+              <div
+                data-cursor="media"
+                className="group relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-soft)] md:aspect-[21/9]"
+              >
+                <img
+                  src={IMAGES.salonClosing}
+                  alt="The Ambar House salon on Al Wasl Road"
+                  className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+            <figcaption className="mt-3 flex justify-between gap-4 font-serif-display text-[14px] italic text-[var(--muted)]">
+              <span>The viewing room, Villa 21</span>
+              <span className="hidden sm:inline">Al Wasl Road, Jumeirah 1</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       {/* FAQ Section */}
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <section className="framer-paper section-y">
+        <div className="container-site gutter">
+          <div className="grid grid-cols-1 gap-y-[var(--head-gap)] lg:grid-cols-12 lg:gap-x-[var(--grid-x)]">
             <div className="lg:col-span-5">
               <RevealText
                 as="h2"
                 text="Before you visit"
-                className="font-serif-display text-3xl sm:text-4xl md:text-[42px] leading-[1.15] text-[var(--ink)]"
+                className="t-h2"
               />
             </div>
 

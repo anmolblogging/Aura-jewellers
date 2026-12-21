@@ -9,21 +9,21 @@ import { SectionHeader } from "./SectionHeader";
  */
 const STAGES = [
   {
-    no: "01",
+    no: "०१",
     title: "Drawn",
     copy: "Each design starts on paper, drawn to size so it sits right on the collarbone or the wrist.",
     image: productByName("Bridal Filigree Necklace").image,
     crop: "object-[55%_72%] scale-[1.7]",
   },
   {
-    no: "02",
+    no: "०२",
     title: "Carved",
     copy: "Karigars chase and carve the gold by hand, panel by panel, over days rather than hours.",
     image: productByName("Antique Deity Haar").image,
     crop: "object-[48%_58%] scale-[1.9]",
   },
   {
-    no: "03",
+    no: "०३",
     title: "Finished",
     copy: "Stones are set, the antique finish is brought up, and each piece is weighed and hallmarked.",
     image: productByName("Teardrop Ruby Ring").image,
@@ -33,8 +33,10 @@ const STAGES = [
 
 function Photo({ image, crop, ratio, sizes }: { image: string; crop: string; ratio: string; sizes: string }) {
   return (
-    <div className={`relative overflow-hidden ${ratio}`}>
-      <Image src={image} alt="" fill sizes={sizes} className={`object-cover ${crop}`} />
+    <div className="frame-gold border-[var(--gold)]/60 bg-[var(--slate)] p-1.5">
+      <div className={`relative overflow-hidden ${ratio}`}>
+        <Image src={image} alt="" fill sizes={sizes} className={`object-cover ${crop}`} />
+      </div>
     </div>
   );
 }
@@ -42,10 +44,10 @@ function Photo({ image, crop, ratio, sizes }: { image: string; crop: string; rat
 function StageText({ no, title, copy }: { no: string; title: string; copy: string }) {
   return (
     <TextRise>
-      <p className="text-[11px] tabular-nums tracking-[0.2em] text-[var(--gold)]">
-        {no} <span className="mx-2 inline-block h-px w-8 translate-y-[-3px] bg-[var(--gold)]/60" />
+      <p className="flex items-center gap-3 font-deva text-[30px] leading-none text-[var(--gold-soft)]">
+        {no} <span className="inline-block h-px w-10 bg-[var(--gold-soft)]/50" />
       </p>
-      <h3 className="t-h2 mt-4 text-[var(--ivory)]">{title}</h3>
+      <h3 className="t-h2 mt-5 text-[var(--ivory)]">{title}</h3>
       <p className="mt-5 max-w-[34ch] text-[15px] font-light leading-[1.85] text-[var(--ivory)]/70">{copy}</p>
     </TextRise>
   );
@@ -54,10 +56,12 @@ function StageText({ no, title, copy }: { no: string; title: string; copy: strin
 export function Craft() {
   const [a, b, c] = STAGES;
   return (
-    <section id="craft" className="scroll-mt-16 bg-[var(--espresso)] text-[var(--ivory)]">
+    <section id="craft" className="scroll-mt-16 bg-[var(--slate)] text-[var(--ivory)]">
       <div className="container-site gutter py-16 md:py-20">
         <SectionHeader
           tone="dark"
+          kicker="At the bench"
+          deva="कारीगरी"
           title={<>From the drawing<br />to the finished piece</>}
           description="Every piece passes through the same three stages at the bench before it reaches you."
         />

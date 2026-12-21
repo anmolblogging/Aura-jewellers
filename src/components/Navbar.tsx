@@ -1,115 +1,112 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { CircleLink } from "./CircleLink";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { CATEGORY_LABELS, NAV_CATEGORIES, PRODUCTS, SALON_INFO, enquireHref } from "@/lib/aura-data";
 
 const LEFT = [
-  { label: "Collection", href: "/#collection" },
-  { label: "Bridal", href: "/#bridal" },
+  { label: "About", href: "/#about" },
+  { label: "Favourites", href: "/#vault" },
   { label: "Showroom", href: "/#shop" },
 ];
 
 const RIGHT = [
-  { label: "Craft", href: "/#craft" },
   { label: "Pricing", href: "/#price-guide" },
   { label: "Visit", href: "/contact" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/* Small spaced capitals; on hover they turn terracotta over a wavy gold
+   underline, and the page you are on keeps a straight one. */
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const pathname = usePathname();
+  const current = !href.includes("#") && pathname === href;
   return (
-    <Link href={href} className="group relative py-2">
+    <CircleLink
+      href={href}
+      aria-current={current ? "page" : undefined}
+      className={`py-2 text-[11px] font-medium uppercase leading-[1.3] tracking-[0.14em] underline-offset-[7px] transition-colors duration-300 hover:text-[var(--terracotta)] hover:underline hover:decoration-[var(--gold)] hover:decoration-wavy hover:decoration-[1.5px] ${
+        current ? "text-[var(--terracotta)] underline decoration-[var(--gold)] decoration-1" : "text-[var(--ink)]"
+      }`}
+    >
       {children}
-      <span className="absolute inset-x-0 bottom-0 h-px origin-right scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:origin-left group-hover:scale-x-100" />
-    </Link>
+    </CircleLink>
   );
 }
 
 /**
- * Site header. With `overlay`, it sits transparent over the hero photograph
- * and settles onto ivory once the page scrolls.
+ * Site header, as on Ruhani Sethia's site: a sticky band of cream paper with a
+ * slight blur, an arched terracotta seal and the house name on the left, small
+ * spaced capitals on the right, and a double gold rule underneath.
  */
-export function Navbar({ overlay = false }: { overlay?: boolean }) {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen || searchOpen ? "hidden" : "";
   }, [menuOpen, searchOpen]);
 
-  const clear = overlay && !scrolled && !menuOpen;
-
   return (
     <>
-      <header
-        className={`${overlay ? "fixed" : "sticky"} inset-x-0 top-0 z-50 transition-[background-color,color,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          clear
-            ? "border-b border-transparent bg-transparent text-[var(--ivory)]"
-            : "border-b border-[var(--border)] bg-[var(--ivory)] text-[var(--ink)]"
-        }`}
-      >
-        <div className="container-site gutter grid h-[72px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center md:h-[84px]">
-          <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="t-label flex gap-9">
-              {LEFT.map((l) => (
-                <li key={l.label}>
-                  <NavLink href={l.href}>{l.label}</NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search"
-            className="justify-self-start p-1 lg:hidden cursor-pointer"
-          >
-            <Search className="h-[17px] w-[17px]" strokeWidth={1.5} />
-          </button>
+      <header className="sticky inset-x-0 top-0 z-50 flex flex-col items-center bg-[#f2e8d5]/[0.86] text-[var(--ink)] backdrop-blur-[10px]">
+        <div className="flex w-full max-w-[1200px] items-center justify-between gap-6 px-5 py-5 md:px-8 md:py-6 xl:px-12 xl:py-7">
+          {/* Seal and name, as on a letterhead */}
+          <CircleLink href="/" aria-label="Ambar House, home" className="flex items-center gap-3 whitespace-nowrap">
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 items-center justify-center rounded-[20px_20px_4px_4px] bg-[var(--terracotta)] pt-1 font-deva text-[26px] leading-none text-[#f2e8d5]"
+            >
+              अ
+            </span>
+            <span className="font-serif-display text-[20px] leading-[1.2] sm:text-[23px]">Ambar House</span>
+          </CircleLink>
 
-          <Link
-            href="/"
-            aria-label="Ambar House, home"
-            className="whitespace-nowrap font-serif-display text-[19px] font-medium leading-none tracking-[0.24em] pl-[0.24em] sm:text-[24px] md:text-[28px]"
-          >
-            AMBAR HOUSE
-          </Link>
-
-          <div className="flex items-center justify-end gap-9">
-            <nav aria-label="Secondary" className="hidden lg:block">
-              <ul className="t-label flex gap-9">
-                {RIGHT.map((l) => (
+          <div className="flex items-center gap-5 md:gap-6 xl:gap-9">
+            <nav aria-label="Primary" className="hidden lg:block">
+              <ul className="flex items-center gap-6 xl:gap-9">
+                {[...LEFT, ...RIGHT].map((l) => (
                   <li key={l.label}>
                     <NavLink href={l.href}>{l.label}</NavLink>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={enquireHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2 text-[11px] font-medium uppercase leading-[1.3] tracking-[0.14em] text-[var(--terracotta)] underline-offset-[7px] hover:underline hover:decoration-[var(--gold)] hover:decoration-wavy hover:decoration-[1.5px]"
+                  >
+                    Say hello
+                  </a>
+                </li>
               </ul>
             </nav>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search"
-              className="hidden p-1 lg:block cursor-pointer"
+              className="cursor-pointer p-1 transition-colors duration-300 hover:text-[var(--terracotta)]"
             >
-              <Search className="h-[17px] w-[17px]" strokeWidth={1.5} />
+              <Search className="h-4 w-4" strokeWidth={1.5} />
             </button>
-            <button type="button" onClick={() => setMenuOpen(true)} className="t-label lg:hidden cursor-pointer">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="cursor-pointer text-[11px] font-medium uppercase tracking-[0.14em] lg:hidden"
+            >
               Menu
             </button>
           </div>
+        </div>
+        {/* Double gold rule */}
+        <div className="w-full max-w-[1200px] px-5 md:px-8 xl:px-12">
+          <div className="h-[5px] border-b-[3px] border-double border-[var(--gold)]" />
         </div>
       </header>
 
@@ -142,13 +139,13 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
                   transition={{ duration: 0.7, delay: 0.25 + i * 0.05, ease: EASE }}
                   className="border-b border-[var(--border)]"
                 >
-                  <Link
+                  <CircleLink
                     href={l.href}
-                    onClick={() => setMenuOpen(false)}
+                    onTurn={() => setMenuOpen(false)}
                     className="block py-4 font-serif-display text-[36px] leading-tight"
                   >
                     {l.label}
-                  </Link>
+                  </CircleLink>
                 </motion.li>
               ))}
             </ul>
@@ -158,9 +155,9 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
               <ul className="mt-4 grid grid-cols-2 gap-y-3 text-[15px]">
                 {NAV_CATEGORIES.map((c) => (
                   <li key={c.label}>
-                    <Link href={c.href} onClick={() => setMenuOpen(false)}>
+                    <CircleLink href={c.href} onTurn={() => setMenuOpen(false)}>
                       {c.label}
-                    </Link>
+                    </CircleLink>
                   </li>
                 ))}
               </ul>
@@ -235,7 +232,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
             <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4 md:gap-x-8">
               {results.map((p) => (
                 <li key={p.name}>
-                  <a href={enquireHref(p.name)} target="_blank" rel="noopener noreferrer" className="group block">
+                  <CircleLink href={p.href} onTurn={onClose} className="group block">
                     <div className="relative aspect-[4/5] overflow-hidden bg-[var(--champagne)]">
                       <Image
                         src={p.image}
@@ -247,7 +244,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                     </div>
                     <p className="mt-3 font-serif-display text-[19px] leading-snug">{p.name}</p>
                     <p className="mt-1 text-[13px] text-[var(--muted-2)]">Price on request</p>
-                  </a>
+                  </CircleLink>
                 </li>
               ))}
             </ul>

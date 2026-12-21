@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
+/** The live Lenis instance, so page changes can reset its scroll target. */
+export let smoothScroll: Lenis | null = null;
+
 /** Smooth wheel scrolling across the site. */
 export function EffectsLayer() {
   useEffect(() => {
@@ -20,6 +23,7 @@ export function EffectsLayer() {
       rafId = requestAnimationFrame(raf);
     }
     rafId = requestAnimationFrame(raf);
+    smoothScroll = lenis;
 
     // <html> is fixed at viewport height (h-full), so Lenis's own resize
     // watcher never sees the page grow as images load. Watch <body> instead,
@@ -34,6 +38,7 @@ export function EffectsLayer() {
       ro.disconnect();
       window.removeEventListener("load", onLoad);
       lenis.destroy();
+      if (smoothScroll === lenis) smoothScroll = null;
     };
   }, []);
 
