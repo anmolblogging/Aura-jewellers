@@ -174,7 +174,7 @@ export const SALON_INFO = {
   email: "salon@aura.ae",
   emailHref: "mailto:salon@aura.ae",
   whatsappHref:
-    "https://wa.me/971500000186?text=Hello%20Aura%2C%20I%27d%20like%20to%20ask%20about%20a%20piece.",
+    "https://wa.me/971500000186?text=Hello%20Ambar%20House%2C%20I%27d%20like%20to%20ask%20about%20a%20piece.",
   mapsHref: "https://maps.google.com/?q=Al+Wasl+Road+Jumeirah+1+Dubai",
 };
 
@@ -192,7 +192,7 @@ export const FAQS = [
   {
     question: "What if the ring does not fit?",
     answer:
-      "Complimentary resizing is included for every ring made by Aura. Most adjustments are completed in our workshop within three days.",
+      "Complimentary resizing is included for every ring made by Ambar House. Most adjustments are completed in our workshop within three days.",
   },
   {
     question: "Do you ship outside the UAE?",
@@ -212,8 +212,8 @@ const WHATSAPP_NUMBER = "971500000186";
 
 export function enquireHref(subject?: string) {
   const text = subject
-    ? `Hello Aura, could you share today's price and details for the ${subject}?`
-    : "Hello Aura, I'd like to ask about a piece.";
+    ? `Hello Ambar House, could you share today's price and details for the ${subject}?`
+    : "Hello Ambar House, I'd like to ask about a piece.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
@@ -226,7 +226,55 @@ export type Product = {
   note: string;
 };
 
+/*
+ * Necklace and earring sets photographed for the client, one card per
+ * photograph. Files live in public/products/sets/set-N/NN.jpg.
+ */
+type View =
+  | "set" | "set-white"
+  | "necklace" | "necklace-side" | "necklace-close" | "necklace-white" | "necklace-angled"
+  | "earrings" | "earrings-close";
+
+const VIEW: Record<View, { label: (n: string) => string; category: Category; note: string }> = {
+  "set":             { label: (n) => `${n} Necklace Set`,         category: "necklaces", note: "Necklace with matching earrings" },
+  "set-white":       { label: (n) => `${n} Necklace & Earrings`,  category: "necklaces", note: "The full set, laid flat" },
+  "necklace":        { label: (n) => `${n} Necklace`,             category: "necklaces", note: "Shown on the bust" },
+  "necklace-side":   { label: (n) => `${n} Necklace, Side View`,  category: "necklaces", note: "Seen from the side" },
+  "necklace-close":  { label: (n) => `${n} Necklace, Close View`, category: "necklaces", note: "A closer look on the bust" },
+  "necklace-white":  { label: (n) => `${n} Necklace Detail`,      category: "necklaces", note: "Every stone, up close" },
+  "necklace-angled": { label: (n) => `${n} Necklace, Angled`,     category: "necklaces", note: "The drape, from an angle" },
+  "earrings":        { label: (n) => `${n} Earrings`,             category: "earrings",  note: "The matching pair" },
+  "earrings-close":  { label: (n) => `${n} Earrings Detail`,      category: "earrings",  note: "The pair, up close" },
+};
+
+/* What each photograph in a set's folder shows, in file order */
+const SETS: { name: string; views: View[] }[] = [
+  { name: "Cascade Drop",    views: ["set", "set-white", "necklace", "earrings", "necklace-white"] },
+  { name: "Petal Halo",      views: ["set", "set-white", "necklace", "necklace-side", "necklace-white", "necklace-angled"] },
+  { name: "Geometric Drop",  views: ["set", "set-white", "necklace", "earrings", "necklace-white", "earrings-close"] },
+  { name: "Twin Drop",       views: ["set", "set-white", "necklace", "necklace-side", "necklace-angled", "necklace-white"] },
+  { name: "Leaf Garland",    views: ["set", "set-white", "necklace", "necklace-side", "earrings", "necklace-white"] },
+  { name: "Chandelier Drop", views: ["set", "set-white", "earrings", "necklace", "necklace-side", "necklace-close", "necklace-angled", "necklace-white", "earrings-close"] },
+  { name: "Blue Bloom",      views: ["set", "set-white", "necklace-side", "earrings", "necklace-white", "earrings-close", "necklace-angled"] },
+  { name: "Ribbon Swirl",    views: ["set", "set-white", "earrings", "necklace", "necklace-angled", "necklace-white", "earrings-close"] },
+];
+
+/* Ordered photo by photo across the sets, so two shots of one piece never sit side by side */
+const SET_PRODUCTS: Product[] = Array.from({ length: 9 }, (_, i) =>
+  SETS.flatMap((s, si) => {
+    const v = s.views[i];
+    if (!v) return [];
+    return [{
+      name: VIEW[v].label(s.name),
+      image: `/products/sets/set-${si + 1}/${String(i + 1).padStart(2, "0")}.jpg`,
+      category: VIEW[v].category,
+      note: VIEW[v].note,
+    }];
+  }),
+).flat();
+
 export const PRODUCTS: Product[] = [
+  ...SET_PRODUCTS,
   { name: "Royal Statement Masterpiece", image: img("25_RoyalStatementMasterpiece.jpg"), category: "necklaces", note: "Bridal necklace with matching drops" },
   { name: "Statement Bridal Gold Necklace", image: img("Ambarhouse13.webp"), category: "necklaces", note: "Layered bridal set" },
   { name: "Wide Deity Necklace", image: img("Ambarhouse10.webp"), category: "necklaces", note: "Temple work, pearl fringe" },
@@ -285,6 +333,67 @@ export const NAV_CATEGORIES = CATEGORY_INDEX.map((c) => ({
   label: CATEGORY_LABELS[c.id],
   href: `/#shop-${c.id}`,
 }));
+
+/*
+ * PLACEHOLDER testimonials, written to show the layout. Replace every entry
+ * with a real customer's words (and their permission) before going live.
+ */
+export const TESTIMONIALS: {
+  quote: string;
+  name: string;
+  detail: string;
+  piece: string;
+}[] = [
+  {
+    quote:
+      "My mother wore a temple haar at her wedding in 1989 and I wanted mine to feel like hers. They took her photo, kept the old carving, and made it lighter on the neck. I cried at the fitting, which I'm told is normal.",
+    name: "Priya R.",
+    detail: "Bride, Sharjah",
+    piece: "Antique Deity Haar",
+  },
+  {
+    quote:
+      "I asked for the price on a Tuesday evening and got the whole breakdown, weight and making charge, before I'd finished dinner. No pressure to come in. We came in anyway.",
+    name: "Faisal and Noor",
+    detail: "Anniversary gift",
+    piece: "Royal Ruby Jhumka",
+  },
+  {
+    quote:
+      "Bought the bangles for my daughter's nikah. One had a small dent from my own clumsiness a year later and they fixed it while I had tea. Didn't charge me.",
+    name: "Shabana K.",
+    detail: "Mother of the bride, Dubai",
+    piece: "Antique Tapestry Bangles",
+  },
+  {
+    quote:
+      "I live in Toronto and was nervous ordering gold over WhatsApp. They did a video call, weighed it on camera, and it arrived insured in nine days.",
+    name: "Anjali M.",
+    detail: "Ordered from Canada",
+    piece: "Emerald Cocktail Ring",
+  },
+  {
+    quote:
+      "Three generations of us went in together and nobody rushed us. My grandmother checked the hallmark with her own loupe and approved.",
+    name: "The Menon family",
+    detail: "Wedding set, Abu Dhabi",
+    piece: "Majestic Multi-Layered Haar",
+  },
+  {
+    quote:
+      "Light enough that I forgot I was wearing them by the second hour of the sangeet. That has never happened with gold earrings before.",
+    name: "Ritika S.",
+    detail: "Bride, Dubai",
+    piece: "Evergreen Pearl Drop Chaand Balis",
+  },
+  {
+    quote:
+      "I bought it for myself after a promotion. They engraved the date inside the clasp at no charge and wrapped it like it was for someone else.",
+    name: "Hina A.",
+    detail: "A gift to herself",
+    piece: "Geometric Golden Chain",
+  },
+];
 
 export const HOME_FAQS = [
   {

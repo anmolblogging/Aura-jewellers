@@ -18,7 +18,7 @@ const body = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Aura | Handcrafted 22K gold jewellery",
+  title: "Ambar House | Handcrafted 22K gold jewellery",
   description:
     "Antique temple jewellery in 22 karat gold: necklaces, rani haars, jhumkas, rings, bracelets and bangles, made by hand and hallmarked.",
 };

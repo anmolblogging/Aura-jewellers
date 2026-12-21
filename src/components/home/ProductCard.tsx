@@ -13,7 +13,7 @@ export function ProductCard({ product, sizes }: { product: Product; sizes: strin
       <div className="relative aspect-[4/5] overflow-hidden bg-[var(--champagne)]">
         <Image
           src={product.image}
-          alt={`${product.name} in 22K gold`}
+          alt={product.name}
           fill
           sizes={sizes}
           className="object-cover transition-[transform,filter] duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] group-hover:brightness-[0.92]"

@@ -73,7 +73,7 @@ export function ContactClient() {
               >
                 <img
                   src={IMAGES.salonClosing}
-                  alt="The Aura salon on Al Wasl Road"
+                  alt="The Ambar House salon on Al Wasl Road"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </div>

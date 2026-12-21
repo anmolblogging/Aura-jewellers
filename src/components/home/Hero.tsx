@@ -44,7 +44,7 @@ export function Hero() {
         <div className="absolute inset-0 hidden md:block">
           <div className="container-site gutter flex h-full flex-col justify-end pb-16 lg:pb-20">
             <p className="fade-in t-label text-[var(--gold-soft)]" style={{ animationDelay: "1.1s" }}>
-              22 Karat <span className="mx-3 opacity-50">|</span> Handcrafted <span className="mx-3 opacity-50">|</span> Hallmarked
+              Temple jewellery in 22K gold
             </p>
             <h1 className="t-display mt-6 max-w-[11ch] text-[var(--ivory)] [text-shadow:0_2px_24px_rgba(20,12,9,0.45)]">
               <span className="line-mask"><span className="line-up" style={{ animationDelay: "1.15s" }}>Antique gold,</span></span>
@@ -66,8 +66,7 @@ export function Hero() {
 
       {/* Mobile type, below the photograph */}
       <div className="bg-[var(--ivory)] px-5 pb-14 pt-9 md:hidden">
-        <p className="t-label text-[var(--gold)]">22 Karat · Handcrafted · Hallmarked</p>
-        <h1 className="t-display mt-5">Antique gold, made by hand</h1>
+        <h1 className="t-display">Antique gold, made by hand</h1>
         <p className="t-body mt-5 max-w-[34ch]">
           Temple necklaces, rani haars, jhumkas and bangles in 22 karat gold.
         </p>

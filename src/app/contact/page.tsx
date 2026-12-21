@@ -5,9 +5,9 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 export const metadata: Metadata = {
-  title: "Visit the salon | Aura",
+  title: "Visit the salon | Ambar House",
   description:
-    "Visit Aura at Villa 21, Al Wasl Road, Jumeirah 1, Dubai. Book a private viewing or enquire about fine jewellery and independent watches.",
+    "Visit Ambar House at Villa 21, Al Wasl Road, Jumeirah 1, Dubai. Book a private viewing or enquire about fine jewellery and independent watches.",
 };
 
 export default function ContactPage() {

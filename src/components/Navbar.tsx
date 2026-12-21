@@ -82,10 +82,10 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
 
           <Link
             href="/"
-            aria-label="Aura, home"
-            className="font-serif-display text-[28px] font-medium leading-none tracking-[0.32em] pl-[0.32em] md:text-[32px]"
+            aria-label="Ambar House, home"
+            className="whitespace-nowrap font-serif-display text-[19px] font-medium leading-none tracking-[0.24em] pl-[0.24em] sm:text-[24px] md:text-[28px]"
           >
-            AURA
+            AMBAR HOUSE
           </Link>
 
           <div className="flex items-center justify-end gap-9">
@@ -127,7 +127,7 @@ export function Navbar({ overlay = false }: { overlay?: boolean }) {
             aria-label="Menu"
           >
             <div className="gutter flex h-[72px] shrink-0 items-center justify-between">
-              <span className="font-serif-display text-[28px] font-medium tracking-[0.32em]">AURA</span>
+              <span className="whitespace-nowrap font-serif-display text-[19px] font-medium tracking-[0.24em] sm:text-[24px]">AMBAR HOUSE</span>
               <button type="button" onClick={() => setMenuOpen(false)} className="t-label cursor-pointer">
                 Close
               </button>

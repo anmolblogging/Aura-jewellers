@@ -103,8 +103,8 @@ export function Footer() {
 
         <div className="mt-20 border-t border-[var(--ivory)]/15 pt-8 md:mt-28">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <p className="font-serif-display text-[56px] font-medium leading-none tracking-[0.32em] text-[var(--gold)] md:text-[84px]">
-              AURA
+            <p className="font-serif-display text-[34px] font-medium leading-none tracking-[0.22em] text-[var(--gold)] sm:text-[48px] md:text-[64px] lg:text-[76px]">
+              AMBAR HOUSE
             </p>
             <div className="flex flex-col gap-4 text-[12px] text-[var(--ivory)]/50 md:items-end">
               <ul className="t-label flex gap-6 text-[var(--ivory)]/70">
@@ -116,7 +116,7 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-              <p>© 2026 Aura Fine Jewellery · 22K gold, hallmarked</p>
+              <p>© 2026 Ambar House · 22K gold, hallmarked</p>
             </div>
           </div>
         </div>

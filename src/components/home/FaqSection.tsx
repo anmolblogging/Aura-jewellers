@@ -2,55 +2,49 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { HOME_FAQS } from "@/lib/aura-data";
-import { SectionHeader } from "./SectionHeader";
+import { HOME_FAQS, enquireHref } from "@/lib/aura-data";
 
 export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="border-t border-[var(--border)] py-16 md:py-20">
-      <div className="container-site gutter">
-        <SectionHeader
-          title="FAQ"
-          description="On purity, pricing and ordering. If yours is not answered here, send it to us on WhatsApp."
-        />
+    <section className="border-t border-[var(--border)] py-16 md:py-24">
+      <div className="container-site gutter grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-4">
+          <div className="md:sticky md:top-28">
+            <h2 className="t-h2">Questions we hear most</h2>
+            <p className="mt-5 max-w-[32ch] text-[14px] font-light leading-[1.8] text-[var(--muted)]">
+              Something else on your mind?{" "}
+              <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="text-[var(--ink)] underline decoration-[var(--gold)] underline-offset-4 hover:text-[var(--burgundy)]">
+                Ask us on WhatsApp
+              </a>
+              .
+            </p>
+          </div>
+        </div>
 
-        <ul className="mt-10 border-t border-[var(--ink)] md:mt-12">
+        <ul className="md:col-span-7 md:col-start-6">
           {HOME_FAQS.map((f, i) => {
             const isOpen = open === i;
             const id = `faq-${i}`;
             return (
-              <li key={f.question} className="border-b border-[var(--border)]">
+              <li key={f.question} className="border-b border-[var(--border)] first:border-t">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
                   aria-expanded={isOpen}
                   aria-controls={id}
-                  className="group grid w-full cursor-pointer grid-cols-[40px_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-12 md:gap-8 md:py-7"
+                  className="group flex w-full cursor-pointer items-baseline justify-between gap-6 py-6 text-left"
                 >
-                  <span className="font-serif-display text-[18px] text-[var(--gold)] md:col-span-1 md:text-[22px]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span
-                    className={`font-serif-display text-[21px] leading-snug transition-colors duration-500 md:col-span-9 md:col-start-2 md:text-[28px] ${
+                    className={`font-serif-display text-[22px] leading-snug transition-colors duration-500 md:text-[26px] ${
                       isOpen ? "text-[var(--burgundy)]" : "group-hover:text-[var(--burgundy)]"
                     }`}
                   >
                     {f.question}
                   </span>
-                  <span
-                    className={`flex h-10 w-10 items-center justify-center justify-self-end border transition-colors duration-500 md:col-span-2 md:col-start-11 ${
-                      isOpen
-                        ? "border-[var(--burgundy)] bg-[var(--burgundy)] text-[var(--ivory)]"
-                        : "border-[var(--ink)]/20 group-hover:border-[var(--burgundy)]"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <span className={`relative h-3 w-3 transition-transform duration-500 ${isOpen ? "rotate-45" : ""}`}>
-                      <span className="absolute left-0 top-1/2 h-px w-3 bg-current" />
-                      <span className="absolute left-1/2 top-0 h-3 w-px bg-current" />
-                    </span>
+                  <span className="w-4 shrink-0 text-center font-serif-display text-[24px] leading-none text-[var(--gold)]" aria-hidden="true">
+                    {isOpen ? "–" : "+"}
                   </span>
                 </button>
                 <AnimatePresence initial={false}>
@@ -63,11 +57,7 @@ export function FaqSection() {
                       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="grid grid-cols-[40px_1fr] gap-4 pb-8 md:grid-cols-12 md:gap-8">
-                        <p className="col-start-2 max-w-[62ch] text-[15px] font-light leading-[1.8] text-[var(--muted)] md:col-span-7 md:col-start-2">
-                          {f.answer}
-                        </p>
-                      </div>
+                      <p className="max-w-[60ch] pb-7 text-[15px] font-light leading-[1.8] text-[var(--muted)]">{f.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
