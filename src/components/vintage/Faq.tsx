@@ -13,7 +13,8 @@ export function Faq() {
       <div className="container-site gutter grid gap-y-[var(--head-gap)] md:grid-cols-12 md:gap-x-[var(--grid-x)]">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-28">
-            <h2 className="t-h2">Frequently asked questions</h2>
+            <p className="t-kicker">Good to know</p>
+            <h2 className="t-h2 mt-4">Frequently asked questions</h2>
             <p className="mt-5 max-w-[32ch] text-[16px] leading-[1.6] text-[var(--muted)]">
               Can&apos;t find your answer?{" "}
               <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="font-serif-display text-[16px] text-[var(--terracotta)] hover:underline">

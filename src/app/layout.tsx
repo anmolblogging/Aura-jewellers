@@ -29,9 +29,9 @@ const deva = Tiro_Devanagari_Hindi({
 });
 
 export const metadata: Metadata = {
-  title: "Ambar House | Handcrafted 22K gold jewellery",
+  title: "Ambar House | Diamonds & Gemstones, Dubai",
   description:
-    "Antique temple jewellery in 22 karat gold: necklaces, rani haars, jhumkas, rings, bracelets and bangles, made by hand and hallmarked.",
+    "Diamond jewellery set by hand in 18 karat gold: diamond necklace sets, studs and drop earrings, halo and cocktail rings, with certified natural diamonds.",
 };
 
 export default function RootLayout({

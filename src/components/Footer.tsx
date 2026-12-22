@@ -6,7 +6,7 @@ import { NAV_CATEGORIES, SALON_INFO, enquireHref } from "@/lib/aura-data";
 
 const HOUSE = [
   { label: "About the house", href: "/#about" },
-  { label: "The showroom", href: "/#shop" },
+  { label: "The showroom", href: "/showroom" },
   { label: "Favourites", href: "/#vault" },
   { label: "How pricing works", href: "/#price-guide" },
   { label: "Visit us", href: "/contact" },
@@ -128,7 +128,7 @@ export function Footer() {
       <div className="container-site gutter">
         <div className="flex flex-col gap-4 border-t border-[var(--ivory)]/25 py-6 text-[13px] text-[var(--ivory)]/70 md:flex-row md:items-center md:justify-between">
           <p>
-            © 2026 Ambar House. 22K gold, BIS hallmarked.
+            © 2026 Ambar House · Diamonds &amp; Gemstones.
           </p>
           <ul className="t-label flex gap-6 text-[var(--ivory)]/85">
             {SOCIAL.map((s) => (

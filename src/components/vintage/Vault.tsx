@@ -5,38 +5,39 @@ import { TextRise } from "../home/Motion";
 
 const PIECES = [
   {
-    product: productByName("Statement Bridal Gold Necklace"),
-    meta: "Bridal · Necklace · 22K",
-    title: "Statement Bridal Necklace",
+    product: productByName("Chandelier Drop Diamond Set"),
+    meta: "Set · Necklace and earrings · Diamonds",
+    title: "Chandelier Drop Set",
     story:
-      "The piece a bridal set is built around. Layered rows of carved gold that sit from the collarbone down, heavy enough to feel like an heirloom and balanced so it can be worn through a long ceremony.",
-    pairs: "A long haar beneath, chaand balis, carved bangles",
+      "The piece a wedding look is built around. Pear-cut green stones and diamonds along a fine chain, gathering into a small chandelier drop, with earrings to match.",
+    pairs: "A diamond bangle, a halo ring",
   },
   {
-    product: productByName("Antique Deity Haar"),
-    meta: "Temple · Rani haar · 22K",
-    title: "Antique Deity Haar",
+    product: productByName("Oval Halo Ring"),
+    meta: "Ring · Halo · Diamonds and emerald",
+    title: "Oval Halo Ring",
     story:
-      "Carved panels of temple deities strung into a long haar, finished in the dark antique gold of old family pieces. Worn alone, or layered under a choker for the wedding day.",
-    pairs: "A hasli choker, temple jhumkas",
+      "A green centre stone held in a crown of small diamonds, on a split band paved on both rows. Bright enough for an evening, quiet enough to wear every day.",
+    pairs: "Diamond studs, a fine tennis bracelet",
   },
   {
-    product: productByName("Royal Ruby Jhumka"),
-    meta: "Earrings · Jhumka · 22K",
-    title: "Royal Ruby Jhumka",
+    product: productByName("Round Halo Studs"),
+    meta: "Earrings · Studs · Diamonds",
+    title: "Round Halo Studs",
     story:
-      "A carved stud set with a single ruby, a domed jhumka below and a fringe of gold beads that moves as you do. The pair most often asked for, alone or with a set.",
-    pairs: "Any temple necklace, a ruby ring",
+      "A round diamond ringed by a halo of smaller ones, so the pair looks larger than its carat weight. The studs most often asked for, alone or with a set.",
+    pairs: "Any diamond pendant, a pavé band",
   },
   {
-    product: { ...productByName("Blue Bloom Necklace Set"), image: "/products/sets/set-7/01.jpg" },
+    product: productByName("Blue Bloom Diamond Set"),
     meta: "Set · Necklace and earrings",
     title: "Blue Bloom Set",
     story:
-      "A floral pendant of deep blue stones on a fine chain, with the earrings to match. Lighter than temple work, for receptions, festivals and the days after the wedding.",
-    pairs: "Slim bangles, a single ring",
+      "A floral pendant of deep blue stones framed in diamonds, on a fine chain, with the earrings to match. For receptions, festivals and the days after the wedding.",
+    pairs: "Slim diamond bangles, a single ring",
   },
 ];
+
 
 const num = (n: number) => String(n).padStart(2, "0");
 
@@ -46,7 +47,8 @@ export function Vault() {
     <section id="vault" className="framer-paper scroll-mt-20 section-y">
       <div className="container-site gutter">
         <TextRise>
-          <h2 className="t-h2">Favourites from the house</h2>
+          <p className="t-kicker">Signature pieces</p>
+          <h2 className="t-h2 mt-4">Favourites from the house</h2>
         </TextRise>
 
         <ol className="mt-head">

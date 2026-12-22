@@ -11,6 +11,7 @@ import {
   CATEGORY_NOTES,
   PIECES,
   PRODUCTS,
+  collectionHref,
   enquireHref,
   pieceBySlug,
 } from "@/lib/aura-data";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!piece) return {};
   return {
     title: `${piece.name} | Ambar House`,
-    description: `${piece.name}: ${piece.note.toLowerCase()}. Handmade in 22K gold and hallmarked. Ask for today's price on WhatsApp.`,
+    description: `${piece.name}: ${piece.note.toLowerCase()}. Natural diamonds, set by hand in 18K gold. Ask for the price on WhatsApp.`,
     openGraph: { images: [piece.images[0].src] },
   };
 }
@@ -87,7 +88,7 @@ export default async function PiecePage({ params }: Props) {
               </li>
               <li aria-hidden="true" className="text-[var(--gold)]">·</li>
               <li>
-                <CircleLink href={`/#shop-${piece.category}`} className="hover:text-[var(--ink)]">{category}</CircleLink>
+                <CircleLink href={collectionHref(piece.category)} className="hover:text-[var(--ink)]">{category}</CircleLink>
               </li>
               <li aria-hidden="true" className="text-[var(--gold)]">·</li>
               <li aria-current="page" className="text-[var(--ink)]">{piece.name}</li>
@@ -104,7 +105,7 @@ export default async function PiecePage({ params }: Props) {
 
             {/* The description, kept in view while the photographs scroll */}
             <div className="lg:sticky lg:top-[110px] lg:self-start">
-              <Kicker deva="सोना">{piece.isSet ? "Necklace set" : category} · 22K gold</Kicker>
+              <Kicker deva="हीरा">{piece.isSet ? "Necklace set" : category} · Diamonds</Kicker>
               <h1 className="ital-display mt-4 text-[44px] leading-[1] md:text-[60px]">
                 <span className="line-mask">
                   <span className="line-up" style={{ animationDelay: "0.45s" }}>{piece.name}</span>
@@ -121,9 +122,9 @@ export default async function PiecePage({ params }: Props) {
               </p>
 
               <dl className="mt-7 border-y border-[var(--gold)]/50">
-                <Row label="Metal">22 karat gold, 91.6% pure</Row>
-                <Row label="Hallmark">Stamped on the piece</Row>
-                <Row label="Weight">Weighed for you on request</Row>
+                <Row label="Diamonds">Natural, certified, details on request</Row>
+                <Row label="Metal">18 karat gold, yellow, white or rose</Row>
+                {piece.code && <Row label="Reference">{piece.code}</Row>}
                 <Row label="Fit">{notes.fit}</Row>
                 <Row label="Delivery">Insured, UAE and worldwide</Row>
               </dl>
@@ -132,14 +133,14 @@ export default async function PiecePage({ params }: Props) {
               <div className="panel mt-8 p-6 md:p-7">
                 <div className="flex items-baseline justify-between gap-4">
                   <p className="ital-display text-[30px] leading-none text-[var(--burgundy)]">Price on request</p>
-                  <p className="t-label text-[9px] text-[var(--muted-2)]">Worked out daily</p>
+                  <p className="t-label text-[9px] text-[var(--muted-2)]">Certificate included</p>
                 </div>
                 <p className="mt-3 text-[14px] leading-[1.6] text-[var(--muted)]">
-                  Gold moves every day, so we work out the price on the day you ask and send it on WhatsApp, with the weight and every line of the sum.
+                  Every diamond is priced on its own, so we send the price on WhatsApp the day you ask, with the four C&rsquo;s of every stone and each line of the sum.
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a href={ask} target="_blank" rel="noopener noreferrer" className="btn-solid flex-1">
-                    Ask today&rsquo;s price
+                    Ask for the price
                   </a>
                   <CircleLink href="/contact" className="btn-outline flex-1">
                     See it at the salon
@@ -160,10 +161,10 @@ export default async function PiecePage({ params }: Props) {
         <section className="bg-[var(--bg-soft)] section-y">
           <div className="container-site gutter grid grid-cols-1 gap-[var(--block-gap)] md:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
             <div>
-              <Kicker>No printed prices</Kicker>
+              <Kicker>Priced by the stone</Kicker>
               <h2 className="t-h2 mt-4">How we work out your price</h2>
               <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.65] text-[var(--muted)]">
-                A price printed today would be wrong tomorrow. When you ask, we weigh the piece, take that morning&rsquo;s rate for 22K gold and write the bill out for you, line by line, before you decide anything.
+                No two diamonds are alike. When you ask, we list every stone in the piece with its grade and certificate, and write the bill out for you, line by line, before you decide anything.
               </p>
               <CircleLink href="/#price-guide" className="mt-6 inline-block font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
                 Read the price guide →
@@ -180,11 +181,12 @@ export default async function PiecePage({ params }: Props) {
                 <p className="t-label text-[9px] text-[var(--muted-2)]">Estimate · {piece.name}</p>
               </div>
               <ol>
-                <BillLine n="i." label="Net weight of gold" value="in grams" />
-                <BillLine n="ii." label="Today's rate for 22K gold" value="per gram" />
-                <BillLine n="iii." label="Making charge" value="for the work" />
-                <BillLine n="iv." label="Stones, where set" value="if any" />
-                <BillLine n="v." label="VAT" value="as applicable" />
+                <BillLine n="i." label="Centre diamond" value="by its four C's" />
+                <BillLine n="ii." label="Accent diamonds" value="total carat weight" />
+                <BillLine n="iii." label="Coloured gemstones" value="if any" />
+                <BillLine n="iv." label="Hand-set 18K mount" value="claws & pavé" />
+                <BillLine n="v." label="Diamond certificate" value="included" />
+                <BillLine n="vi." label="VAT" value="as applicable" />
               </ol>
               <div className="mt-5 flex items-baseline justify-between">
                 <p className="t-label text-[10px]">Your price</p>
@@ -201,7 +203,7 @@ export default async function PiecePage({ params }: Props) {
             <div className="container-site gutter">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <h2 className="t-h2">More {category.toLowerCase()}</h2>
-                <CircleLink href={`/#shop-${piece.category}`} className="font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
+                <CircleLink href={collectionHref(piece.category)} className="font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
                   See them all →
                 </CircleLink>
               </div>

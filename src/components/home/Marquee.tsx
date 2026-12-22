@@ -2,13 +2,14 @@ import { Lotus } from "./Ornament";
 
 /* What the house makes, in English and in Devanagari, as on an old shop board */
 const WORDS = [
-  { en: "Temple Necklaces", hi: "हार" },
-  { en: "Rani Haars", hi: "रानी हार" },
-  { en: "Jhumkas", hi: "झुमके" },
-  { en: "Bangles", hi: "कंगन" },
-  { en: "Rings", hi: "अंगूठी" },
-  { en: "Bridal Sets", hi: "दुल्हन" },
+  { en: "Diamond Sets", hi: "हीरे का हार" },
+  { en: "Solitaires", hi: "हीरा" },
+  { en: "Halo Rings", hi: "अंगूठी" },
+  { en: "Diamond Studs", hi: "टॉप्स" },
+  { en: "Drop Earrings", hi: "झुमके" },
+  { en: "Cocktail Rings", hi: "चमक" },
 ];
+
 
 function Row() {
   return (
@@ -24,15 +25,20 @@ function Row() {
   );
 }
 
-/** A terracotta band of words that drifts sideways between the hero and the collection. */
+/** A terracotta band of words that drifts sideways between the hero and the collection,
+    held to the same width as the content above it. */
 export function Marquee() {
   return (
-    <div className="relative z-10 overflow-hidden border-y-[3px] border-double border-[var(--gold)] bg-[var(--terracotta)] py-4 text-[var(--ivory)] md:py-5">
-      <div className="ticker flex w-max" aria-hidden="true">
-        <Row />
-        <Row />
+    <div className="framer-paper relative z-10">
+      <div className="container-site gutter">
+        <div className="overflow-hidden border-y-[3px] border-double border-[var(--gold)] bg-[var(--terracotta)] py-4 text-[var(--ivory)] md:py-5">
+          <div className="ticker flex w-max" aria-hidden="true">
+            <Row />
+            <Row />
+          </div>
+          <p className="sr-only">Diamond sets, solitaires, halo rings, diamond studs, drop earrings and cocktail rings</p>
+        </div>
       </div>
-      <p className="sr-only">Temple necklaces, rani haars, jhumkas, bangles, rings and bridal sets</p>
     </div>
   );
 }

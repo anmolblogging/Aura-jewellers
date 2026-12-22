@@ -11,7 +11,7 @@ import { CATEGORY_LABELS, NAV_CATEGORIES, PRODUCTS, SALON_INFO, enquireHref } fr
 const LEFT = [
   { label: "About", href: "/#about" },
   { label: "Favourites", href: "/#vault" },
-  { label: "Showroom", href: "/#shop" },
+  { label: "Showroom", href: "/showroom" },
 ];
 
 const RIGHT = [
@@ -64,7 +64,10 @@ export function Navbar() {
             >
               अ
             </span>
-            <span className="font-serif-display text-[20px] leading-[1.2] sm:text-[23px]">Ambar House</span>
+            <span className="flex flex-col">
+              <span className="font-serif-display text-[20px] leading-[1.2] sm:text-[23px]">Ambar House</span>
+              <span className="t-label mt-0.5 text-[9px] tracking-[0.22em] text-[var(--terracotta)]">Diamonds &amp; Gemstones</span>
+            </span>
           </CircleLink>
 
           <div className="flex items-center gap-5 md:gap-6 xl:gap-9">
@@ -105,9 +108,7 @@ export function Navbar() {
           </div>
         </div>
         {/* Double gold rule */}
-        <div className="container-site gutter">
-          <div className="h-[5px] border-b-[3px] border-double border-[var(--gold)]" />
-        </div>
+        <div className="h-[5px] w-full border-b-[3px] border-double border-[var(--gold)]" />
       </header>
 
       {/* Mobile menu */}
@@ -224,7 +225,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Jhumka, emerald, haar…"
+                placeholder="Studs, halo ring, necklace set…"
                 className="mt-3 block w-full bg-transparent font-serif-display text-[40px] leading-tight placeholder:text-[var(--muted-2)]/60 focus:outline-none md:text-[56px]"
               />
             </label>

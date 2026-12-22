@@ -76,33 +76,35 @@ function Seal() {
 
 const PARTS = [
   {
-    art: Scales,
-    title: "Gold",
-    text: "The day's 22 karat rate, times the weight of the gold alone. Stones and beads are never weighed as gold.",
-    lines: ["22K · 916 purity", "Net weight, in grams", "Today's rate"],
+    art: Kundan,
+    title: "Centre diamond",
+    text: "The main stone, priced on its own four C's: carat, cut, colour and clarity. The finer the grade, the rarer the stone.",
+    lines: ["Carat & cut", "Colour & clarity", "Graded one by one"],
   },
   {
     art: Paisley,
-    title: "Making",
-    text: "The karigar's hours: carving, setting and finishing. Finer work takes longer, and it shows.",
-    lines: ["Per gram or per piece", "Hand carving", "Polish & finish"],
+    title: "Accent diamonds",
+    text: "The small diamonds of the halo and the pavé, counted stone by stone and matched so they sparkle as one.",
+    lines: ["Total carat weight", "Matched for sparkle", "Counted stone by stone"],
   },
   {
-    art: Kundan,
-    title: "Stones",
-    text: "Rubies, emeralds and pearls, priced on their own and listed line by line, only if the piece has them.",
-    lines: ["Rubies & emeralds", "Pearls & beads", "Listed separately"],
+    art: Scales,
+    title: "Gemstones & setting",
+    text: "Emeralds, rubies or sapphires where the design has them, and the hand-set mount that holds every stone in place.",
+    lines: ["Coloured stones, if any", "Claws & pavé, set by hand", "18K yellow, white or rose"],
   },
   {
     art: Seal,
-    title: "Tax & total",
-    text: "Tax as set by law, added at the end. Then one total, sent to you on WhatsApp the same day.",
-    lines: ["Applicable tax", "Gross & net weight shown", "Same-day reply"],
+    title: "Certificate & total",
+    text: "The diamond certificate comes with the piece. Tax as set by law, then one total, sent to you on WhatsApp the same day.",
+    lines: ["Diamond certificate", "Applicable tax", "Same-day reply"],
   },
 ];
 
+
+
 /**
- * How a piece is priced, as a dark catalogue page: four parts of the sum, each
+ * How a diamond is priced, as a dark catalogue page: four parts of the sum, each
  * with its own small line drawing, ruled off like columns in a ledger.
  */
 export function PriceStamp() {
@@ -110,12 +112,15 @@ export function PriceStamp() {
     <section id="price-guide" className="scroll-mt-20 bg-[var(--slate)] section-y text-[var(--ivory)]">
       <div className="container-site gutter">
         <div className="grid gap-5 md:grid-cols-12 md:items-end md:gap-x-[var(--grid-x)]">
-          <h2 className="ital-display text-[clamp(40px,5.4vw,76px)] leading-[1] md:col-span-8">
-            How a piece is priced
-          </h2>
+          <div className="md:col-span-8">
+            <p className="t-kicker text-[var(--rose)]">The price guide</p>
+            <h2 className="ital-display mt-4 text-[clamp(40px,5.4vw,76px)] leading-[1]">
+              How a diamond is priced
+            </h2>
+          </div>
           <p className="max-w-[44ch] text-[16px] leading-[1.6] text-[var(--ivory)]/70 md:col-span-4 md:pb-2">
-            Gold moves every day, so prices aren&apos;t printed here. Ask about any piece and we reply with
-            today&apos;s price, every part of the sum written out.
+            No two diamonds are alike, so prices aren&apos;t printed here. Ask about any piece and we
+            reply with its price, every stone listed with its grade.
           </p>
         </div>
 
@@ -138,10 +143,10 @@ export function PriceStamp() {
 
         <div className="mt-block flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--ivory)]/20 pt-8">
           <p className="font-serif-display text-[22px] font-[300] text-[var(--ivory)]/85">
-            Gold + making + stones + tax <span className="text-[var(--rose)]">= your price</span>
+            Diamonds + gemstones + setting + certificate <span className="text-[var(--rose)]">= your price</span>
           </p>
           <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="font-serif-display text-[20px] text-[var(--rose)] hover:underline">
-            Ask for today&apos;s price →
+            Ask for a price →
           </a>
         </div>
       </div>

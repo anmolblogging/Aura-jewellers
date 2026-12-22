@@ -3,12 +3,12 @@ import { CircleLink } from "../CircleLink";
 import { productByName } from "@/lib/aura-data";
 import { TextRise } from "../home/Motion";
 
-const PHOTO = productByName("Antique Deity Haar");
+const PHOTO = productByName("Oval Halo Ring");
 
 const PROMISES = [
-  { n: "१", title: "Made by hand", copy: "By our karigars, in 22 karat gold, and hallmarked before it leaves the workshop." },
-  { n: "२", title: "Priced in the open", copy: "The weight, the day's rate and the making charge, written out for you on WhatsApp." },
-  { n: "३", title: "Looked after", copy: "Bring any piece back to the salon for cleaning, whenever you like." },
+  { n: "१", title: "Made by hand", copy: "Every diamond set by hand by our setters, in 18 karat gold, and checked under the loupe before it leaves." },
+  { n: "२", title: "Priced in the open", copy: "Carat, colour, clarity, the gold and the making charge, written out for you on WhatsApp." },
+  { n: "३", title: "Looked after", copy: "Bring any piece back to the salon for cleaning and a check of every setting, whenever you like." },
 ];
 
 /** A gold chain of loops strung with small beads, drawn as one line */
@@ -35,24 +35,19 @@ function Chain() {
 /** Who the house is: a plain heading, a short letter, one photograph in an arch. */
 export function About() {
   return (
-    <section id="about" className="scroll-mt-20 bg-[var(--bg-soft)] section-y">
+    <section id="about" className="framer-paper scroll-mt-20 section-y">
       <div className="container-site gutter">
         <div className="grid items-center gap-[var(--block-gap)] md:grid-cols-[1.1fr_0.9fr]">
           <TextRise>
-            <h2 className="t-intro">
-              A small house
-              <br />
-              for 22 karat
-              <br />
-              gold.
-            </h2>
+            <p className="t-kicker">Craftsmanship</p>
+            <h2 className="t-h2 mt-4">Crafted with intention.</h2>
 
             <div className="t-body mt-6 max-w-[600px] space-y-5">
               <p>
-                Ambar House makes temple and antique jewellery in 22 karat gold: the necklaces, haars, jhumkas and bangles a family buys for a wedding and keeps long after it.
+                Every piece begins with an appreciation for detail. From the placement of every stone to the balance of colour, proportion and form, each element is carefully considered.
               </p>
               <p>
-                Every piece is made by hand by our karigars. Most designs can be changed for you, a little lighter, a little longer or with a different stone, and we tell you how long it will take before you decide. Come and see them at the salon on Al Wasl Road, or{" "}
+                Each one is set by hand by our jewellers. Most designs can be changed for you, a larger centre stone, white gold instead of yellow, or a coloured stone among the diamonds, and we tell you how long it will take before you decide. Come and see them at the salon on Al Wasl Road, or{" "}
                 <CircleLink href="/contact" className="text-[var(--terracotta)] underline decoration-[var(--terracotta)]/40 underline-offset-4 hover:decoration-[var(--terracotta)]">
                   ask us anything
                 </CircleLink>

@@ -5,6 +5,7 @@ import { Showcase } from "@/components/home/Showcase";
 import { Hero } from "@/components/vintage/Hero";
 import { About } from "@/components/vintage/About";
 import { Vault } from "@/components/vintage/Vault";
+import { FourCs } from "@/components/vintage/FourCs";
 import { PriceStamp } from "@/components/vintage/PriceStamp";
 import { Notes } from "@/components/vintage/Notes";
 import { Faq } from "@/components/vintage/Faq";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <Hero />
         <Marquee />
         <About />
+        <FourCs />
         <Vault />
         <Showcase />
         <PriceStamp />

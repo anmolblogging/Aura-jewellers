@@ -3,12 +3,12 @@ import { CircleLink } from "../CircleLink";
 import { enquireHref, productByName } from "@/lib/aura-data";
 import { Lotus } from "../home/Ornament";
 
-const PIECE = productByName("Majestic Multi-Layered Haar");
+const PIECE = productByName("Cascade Drop Diamond Set");
 
 const NOTES = [
-  { label: "Purity", text: "22 karat gold, BIS hallmarked, with gross and net weight on every tag." },
-  { label: "Focus", text: "Temple necklaces, rani haars, jhumkas, bangles and bridal sets." },
-  { label: "Now", text: "Today's gold rate and prices, on WhatsApp.", link: "Ask us" },
+  { label: "Stones", text: "Natural diamonds, certified, with carat, colour and clarity on every tag." },
+  { label: "Focus", text: "Diamond necklace sets, studs and drops, halo and cocktail rings." },
+  { label: "Now", text: "Prices and certificates for any piece, on WhatsApp.", link: "Ask us" },
 ];
 
 /* Thin, high-contrast Fraunces at its largest optical size, as on a title page */
@@ -19,10 +19,10 @@ export function Hero() {
     <section className="framer-paper relative overflow-hidden">
       <div className="container-site gutter">
         {/* Folio line */}
-        <div className="t-label fade-in flex items-center justify-between gap-4 pt-5 text-[var(--muted)]" style={{ animationDelay: "0.2s" }}>
+        <div className="t-label fade-in flex items-center justify-between gap-4 pt-[30px] text-[var(--muted)]" style={{ animationDelay: "0.2s" }}>
           <span className="text-[var(--terracotta)]">Al Wasl Road · Dubai</span>
-          <span className="hidden md:inline">Temple jewellery &amp; bridal gold</span>
-          <span>22K · Hallmarked</span>
+          <span className="hidden md:inline">Diamonds &amp; Gemstones</span>
+          <span>Certified diamonds</span>
         </div>
 
         <div className="relative pb-10 pt-6 md:h-[clamp(520px,42vw,590px)] md:pb-0 md:pt-4">
@@ -43,12 +43,13 @@ export function Hero() {
 
           <div className="fade-in relative z-10 mt-4 max-w-[330px] md:mt-3" style={{ animationDelay: "0.85s" }}>
             <p className="font-deva text-[28px] leading-none text-[var(--gold)] md:text-[32px]">अंबर हाउस</p>
-            <p className="mt-7 text-[16px] leading-[1.6] text-[var(--muted)]">
-              Antique temple jewellery in 22 karat gold. Necklaces and rani haars carved by hand,
-              jhumkas, bangles and the full bridal set, made the way our grandmothers wore them.
+            <p className="mt-6 font-serif-display text-[26px] leading-[1.15] text-[var(--ink)]">A new expression of Ambar</p>
+            <p className="mt-3 text-[16px] leading-[1.6] text-[var(--muted)]">
+              Where the brilliance of diamonds meets the character of colour. Rings, earrings and necklaces,
+              set by hand with natural diamonds, emeralds, rubies and sapphires.
             </p>
             <CircleLink href="/#shop" className="mt-5 inline-flex items-center gap-2 font-serif-display text-[19px] text-[var(--terracotta)] hover:underline">
-              Take a look <span aria-hidden="true" className="text-[15px]">+</span>
+              Explore the collection <span aria-hidden="true" className="text-[15px]">+</span>
             </CircleLink>
           </div>
 
@@ -62,7 +63,7 @@ export function Hero() {
             >
               <div className="rounded-t-full bg-[#f6ecd7] p-[3px]">
                 <div className="arch relative aspect-[3/4.3]">
-                  <Image src={PIECE.image} alt={`${PIECE.name}, in 22K gold`} fill preload sizes="(min-width: 768px) 20vw, 64vw" className="hero-settle object-cover" />
+                  <Image src={PIECE.image} alt={`${PIECE.name}, set with diamonds`} fill preload sizes="(min-width: 768px) 20vw, 64vw" className="hero-settle object-cover" />
                 </div>
               </div>
             </div>

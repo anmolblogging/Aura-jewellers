@@ -187,7 +187,7 @@ export const FAQS = [
   {
     question: "Can I order online and collect at the salon?",
     answer:
-      "Yes. Any piece can be reserved for private collection on Al Wasl Road, where our goldsmiths can also adjust sizing on the spot.",
+      "Yes. Any piece can be reserved for private collection on Al Wasl Road, where our jewellers can also adjust sizing on the spot.",
   },
   {
     question: "What if the ring does not fit?",
@@ -202,32 +202,19 @@ export const FAQS = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  Gold catalogue. Product photography is the client's own.          */
+/*  Diamond catalogue. Product photography is the client's own.       */
 /* ------------------------------------------------------------------ */
-
-/*
- * Copies of the client's photographs, served from public/products/catalogue
- * so the catalogue never depends on a third-party CDN. Filenames are the
- * originals, slugged.
- */
-const img = (file: string) =>
-  `/products/catalogue/${file
-    .replace(/\.[a-z]+$/i, "")
-    .toLowerCase()
-    .replace(/_/g, "-")
-    .replace(/^[0-9]+-/, "")
-    .replace(/---22k-gold-bangles$/, "")}.jpg`;
 
 const WHATSAPP_NUMBER = "971500000186";
 
 export function enquireHref(subject?: string) {
   const text = subject
-    ? `Hello Ambar House, could you share today's price and details for the ${subject}?`
-    : "Hello Ambar House, I'd like to ask about a piece.";
+    ? `Hello Ambar House, could you share the diamond details and price for the ${subject}?`
+    : "Hello Ambar House, I'd like to ask about a diamond piece.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-export type Category = "necklaces" | "haars" | "earrings" | "rings" | "bracelets" | "bangles";
+export type Category = "necklaces" | "earrings" | "rings";
 
 export type Product = {
   name: string;
@@ -244,7 +231,7 @@ export const slugify = (s: string) =>
 const setSlug = (name: string) => `${slugify(name)}-set`;
 
 /*
- * Necklace and earring sets photographed for the client, one card per
+ * Diamond necklace and earring sets photographed on the bust, one card per
  * photograph. Files live in public/products/sets/set-N/NN.jpg.
  */
 type View =
@@ -253,14 +240,14 @@ type View =
   | "earrings" | "earrings-close";
 
 const VIEW: Record<View, { label: (n: string) => string; category: Category; note: string }> = {
-  "set":             { label: (n) => `${n} Necklace Set`,         category: "necklaces", note: "Necklace with matching earrings" },
+  "set":             { label: (n) => `${n} Diamond Set`,          category: "necklaces", note: "Diamond necklace with matching earrings" },
   "set-white":       { label: (n) => `${n} Necklace & Earrings`,  category: "necklaces", note: "The full set, laid flat" },
-  "necklace":        { label: (n) => `${n} Necklace`,             category: "necklaces", note: "Shown on the bust" },
+  "necklace":        { label: (n) => `${n} Diamond Necklace`,     category: "necklaces", note: "Shown on the bust" },
   "necklace-side":   { label: (n) => `${n} Necklace, Side View`,  category: "necklaces", note: "Seen from the side" },
   "necklace-close":  { label: (n) => `${n} Necklace, Close View`, category: "necklaces", note: "A closer look on the bust" },
-  "necklace-white":  { label: (n) => `${n} Necklace Detail`,      category: "necklaces", note: "Every stone, up close" },
+  "necklace-white":  { label: (n) => `${n} Necklace Detail`,      category: "necklaces", note: "Every diamond, up close" },
   "necklace-angled": { label: (n) => `${n} Necklace, Angled`,     category: "necklaces", note: "The drape, from an angle" },
-  "earrings":        { label: (n) => `${n} Earrings`,             category: "earrings",  note: "The matching pair" },
+  "earrings":        { label: (n) => `${n} Diamond Earrings`,     category: "earrings",  note: "The matching pair" },
   "earrings-close":  { label: (n) => `${n} Earrings Detail`,      category: "earrings",  note: "The pair, up close" },
 };
 
@@ -276,57 +263,148 @@ const SETS: { name: string; views: View[] }[] = [
   { name: "Ribbon Swirl",    views: ["set", "set-white", "earrings", "necklace", "necklace-angled", "necklace-white", "earrings-close"] },
 ];
 
-/* Ordered photo by photo across the sets, so two shots of one piece never sit side by side */
-const SET_PRODUCTS: Product[] = Array.from({ length: 9 }, (_, i) =>
-  SETS.flatMap((s, si) => {
-    const v = s.views[i];
-    if (!v) return [];
-    return [{
-      name: VIEW[v].label(s.name),
-      image: `/products/sets/set-${si + 1}/${String(i + 1).padStart(2, "0")}.jpg`,
-      category: VIEW[v].category,
-      note: VIEW[v].note,
-      href: `/pieces/${setSlug(s.name)}#view-${i + 1}`,
-    }];
-  }),
-).flat();
+/* Only the opening shot of each set goes in the showroom; the rest are on the set's own page */
+const SET_PRODUCTS: Product[] = SETS.map((s, si) => ({
+  name: VIEW.set.label(s.name),
+  image: `/products/sets/set-${si + 1}/01.jpg`,
+  category: "necklaces",
+  note: VIEW.set.note,
+  href: `/pieces/${setSlug(s.name)}`,
+}));
 
-type CatalogueItem = Omit<Product, "href">;
+/*
+ * The diamond shoot ("Ambar Daimond Photos"), served from public/products/diamonds.
+ * Each piece keeps its photo code (1H2A…) so these descriptive names can be
+ * replaced with the house's own names or style numbers. `colour` marks pieces
+ * set with coloured stones alongside the diamonds.
+ */
+type CatalogueItem = Omit<Product, "href"> & { code: string };
+
+const D = (category: Category) => (code: string, name: string, colour?: boolean): CatalogueItem => ({
+  code,
+  name,
+  category,
+  image: `/products/diamonds/${code}.jpg`,
+  note: colour ? "Diamonds with coloured stones" : "Diamonds",
+});
+const E = D("earrings");
+const N = D("necklaces");
+const R = D("rings");
 
 const CATALOGUE: CatalogueItem[] = [
-  { name: "Royal Statement Masterpiece", image: img("25_RoyalStatementMasterpiece.jpg"), category: "necklaces", note: "Bridal necklace with matching drops" },
-  { name: "Statement Bridal Gold Necklace", image: img("Ambarhouse13.webp"), category: "necklaces", note: "Layered bridal set" },
-  { name: "Wide Deity Necklace", image: img("Ambarhouse10.webp"), category: "necklaces", note: "Temple work, pearl fringe" },
-  { name: "Matte Temple Necklace", image: img("Ambarhouse21.webp"), category: "necklaces", note: "Matte antique finish" },
-  { name: "Scrollwork Emerald Necklace", image: img("Ambarhouse8.webp"), category: "necklaces", note: "Scrolls set with emerald" },
-  { name: "Mesh Teardrop Necklace", image: img("Ambarhouse22.webp"), category: "necklaces", note: "Woven mesh, teardrop pendant" },
-  { name: "Bridal Filigree Necklace", image: img("Ambarhouse23.webp"), category: "necklaces", note: "Open filigree work" },
-  { name: "Circular Motif Choker", image: img("Ambarhouse1.webp"), category: "necklaces", note: "Hasli collar, medallion drop" },
-  { name: "Regal Medallion Haar", image: img("Ambarhouse12.webp"), category: "haars", note: "Long rani haar" },
-  { name: "Antique Deity Haar", image: img("Ambarhouse14.webp"), category: "haars", note: "Carved deity panels" },
-  { name: "Divine Temple Haar", image: img("Ambarhouse15.webp"), category: "haars", note: "Temple motifs, ruby accents" },
-  { name: "Heritage Filigree Haar", image: img("Ambarhouse16.webp"), category: "haars", note: "Fine filigree links" },
-  { name: "Majestic Multi-Layered Haar", image: img("Ambarhouse11.webp"), category: "haars", note: "Three-strand layering" },
-  { name: "Royal Ruby Jhumka", image: img("royal-ruby-jhumka-22k-gold.webp"), category: "earrings", note: "Ruby-set jhumka" },
-  { name: "Evergreen Pearl Drop Chaand Balis", image: img("11_EvergreenPearlDropChaandBalis.jpg"), category: "earrings", note: "Crescent with pearl drops" },
-  { name: "Dazzling Red Chaand Balis", image: img("7_DazzlingRedChaandBalis.jpg"), category: "earrings", note: "Crescent with red stones" },
-  { name: "Majestic Floral Jhumka", image: img("majestic-floral-jhumka-22k-gold.webp"), category: "earrings", note: "Floral dome jhumka" },
-  { name: "Teardrop Ruby Ring", image: img("teardrop-ruby-ring-22k-gold.webp"), category: "rings", note: "Ruby teardrop cocktail ring" },
-  { name: "Emerald Cocktail Ring", image: img("emerald-cocktail-ring-22k-gold.webp"), category: "rings", note: "Emerald centre stone" },
-  { name: "Square Antique Ring", image: img("square-antique-ring-22k-gold.webp"), category: "rings", note: "Square antique face" },
-  { name: "Crimson Filigree Ring", image: img("crimson-filigree-ring-22k-gold.webp"), category: "rings", note: "Filigree with crimson stone" },
-  { name: "Geometric Golden Chain", image: img("Geometric_Golden_Chain_1.webp"), category: "bracelets", note: "Geometric links" },
-  { name: "Emerald Accent Heritage Bracelet", image: img("Emerald_Accent_Heritage_Bracelet_1.webp"), category: "bracelets", note: "Heritage links, emerald accent" },
-  { name: "Shimmering Disc Bracelet", image: img("shimmering-disc-bracelet-22k-gold.webp"), category: "bracelets", note: "Textured discs" },
-  { name: "Antique Gold Bracelet", image: img("antique-gold-bracelet-22k-gold.webp"), category: "bracelets", note: "Antique finish" },
-  { name: "Antique Tapestry Bangles", image: img("Antique_Tapestry_Bangles_1.webp"), category: "bangles", note: "Broad carved pair" },
-  { name: "Vibrant Mesh Gold Bangles", image: img("Vibrant_Mesh_Gold_Bangles_-_22K_Gold_Bangles.webp"), category: "bangles", note: "Woven mesh pair" },
+  // Earrings
+  E("1H2A0264", "Floral Cluster Studs"),
+  E("1H2A0270", "Openwork Bloom Studs"),
+  E("1H2A0275", "Geometric Drop Earrings"),
+  E("1H2A0279", "Petal Cluster Studs"),
+  E("1H2A0280", "Fan Studs"),
+  E("1H2A0284", "Butterfly Studs"),
+  E("1H2A0287", "Triangle Studs"),
+  E("1H2A0294", "Leaf Vine Studs"),
+  E("1H2A0296", "Twin Flower Studs"),
+  E("1H2A0301", "Square Huggies"),
+  E("1H2A0303", "Flower Drop Earrings"),
+  E("1H2A0363", "Rose Petal Studs", true),
+  E("1H2A0370", "Emerald-Cut Halo Studs", true),
+  E("1H2A0374", "Square Cluster Studs"),
+  E("1H2A0386", "Clover Studs", true),
+  E("1H2A0401", "Spray Cluster Earrings"),
+  E("1H2A0410", "Round Halo Studs"),
+  E("1H2A0424", "Pear Drop Studs", true),
+  E("1H2A0429", "Swirl Studs", true),
+  E("1H2A0438", "Heart Studs", true),
+  E("1H2A0466", "Pavé Huggie Hoops"),
+  E("1H2A0471", "Sunray Studs"),
+  E("1H2A0477", "Rectangle Drop Earrings"),
+  E("1H2A0719", "Leaf Climber Earrings"),
+  E("1H2A0726", "Triangle Drop Earrings"),
+  E("1H2A0730", "Scroll Drop Earrings"),
+
+  // Pendants and pendant sets
+  N("1H2A0308", "Ribbon Pendant Set"),
+  N("1H2A0310", "Heart Station Necklace"),
+  N("1H2A0316", "Swan Pendant Set"),
+
+  // Rings
+  R("1H2A0324", "Halo Cocktail Ring", true),
+  R("1H2A0342", "Marquise Leaf Ring"),
+  R("1H2A0343", "Bow Cocktail Ring", true),
+  R("1H2A0347", "Starburst Bar Ring", true),
+  R("1H2A0354", "Sunburst Cocktail Ring", true),
+  R("1H2A0461", "Blossom Cocktail Ring", true),
+  R("1H2A0472", "Cage Ring"),
+  R("1H2A0475", "Bouquet Ring", true),
+  R("1H2A0492", "Open Petal Ring"),
+  R("1H2A0501", "Crossover Pavé Ring"),
+  R("1H2A0503", "Braided Band"),
+  R("1H2A0507", "Twisted Band"),
+  R("1H2A0510", "Leaf Crest Ring"),
+  R("1H2A0516", "Petite Leaf Ring"),
+  R("1H2A0520", "Wrap Ring"),
+  R("1H2A0528", "Vine Ring", true),
+  R("1H2A0530", "Fern Ring", true),
+  R("1H2A0533", "Marquise Pavé Ring"),
+  R("1H2A0551", "Arrow Ring"),
+  R("1H2A0554", "Flower Swirl Ring"),
+  R("1H2A0559", "Pear Halo Ring", true),
+  R("1H2A0574", "Twin Pear Ring"),
+  R("1H2A0585", "Open Cuff Ring", true),
+  R("1H2A0587", "Leaf Accent Ring", true),
+  R("1H2A0594", "Cluster Bloom Ring"),
+  R("1H2A0600", "Star Wave Ring"),
+  R("1H2A0609", "Pear Cluster Ring"),
+  R("1H2A0616", "Baguette Bar Ring"),
+  R("1H2A0618", "Pavé Chevron Ring"),
+  R("1H2A0625", "Geometric Open Ring"),
+  R("1H2A0637", "Bypass Ring"),
+  R("1H2A0644", "Feather Ring"),
+  R("1H2A0652", "Butterfly Ring"),
+  R("1H2A0657", "Bubble Band"),
+  R("1H2A0668", "Spiral Ring"),
+  R("1H2A0669", "Twin Heart Ring", true),
+  R("1H2A0678", "Petal Twist Ring", true),
+  R("1H2A0681", "Knot Ring"),
+  R("1H2A0687", "Bow Ring"),
+  R("1H2A0689", "Chevron Halo Ring"),
+  R("1H2A0696", "Double-Row Band"),
+  R("1H2A0699", "Pavé Band"),
+  R("1H2A0706", "Leaf Bypass Ring", true),
+  R("1H2A0707", "Single Leaf Ring", true),
+  R("1H2A0715", "Star Bypass Ring"),
+  R("1H2A0782", "Oval Cluster Ring"),
+  R("1H2A0784", "Oval Pavé Ring"),
+  R("1H2A0790", "Starburst Ring"),
+  R("1H2A0793", "Heart Knot Ring"),
+  R("1H2A0799", "Oval Halo Ring", true),
+  R("1H2A0801", "Three-Row Oval Ring", true),
+  R("1H2A0805", "Swirl Bypass Ring"),
+  R("1H2A0808", "Triple-Row Pavé Band"),
+  R("1H2A0813", "Station Band"),
+  R("1H2A0823", "Pear Bypass Ring", true),
+  R("1H2A0829", "Rose Cluster Ring", true),
+  R("1H2A0832", "Cushion Cocktail Ring", true),
+  R("1H2A0838", "Forget-me-not Ring", true),
+  R("1H2A0843", "Twin Flower Bypass Ring", true),
+  R("1H2A0846", "Garden Cluster Ring", true),
+  R("1H2A0852", "Garden Cocktail Ring", true),
+  R("1H2A0853", "Blossom Spray Ring", true),
+  R("1H2A0859", "Wild Garden Ring", true),
+  R("1H2A0867", "Cascade Ring", true),
 ];
 
-export const PRODUCTS: Product[] = [
+/* Necklaces, earrings and rings taken in turn, so the showroom opens on variety */
+function interleave<T extends { category: Category }>(items: T[]) {
+  const order: Category[] = ["necklaces", "earrings", "rings"];
+  const groups = order.map((c) => items.filter((p) => p.category === c));
+  const out: T[] = [];
+  for (let i = 0; out.length < items.length; i++) groups.forEach((g) => g[i] && out.push(g[i]));
+  return out;
+}
+
+export const PRODUCTS: Product[] = interleave([
   ...SET_PRODUCTS,
-  ...CATALOGUE.map((p) => ({ ...p, href: `/pieces/${slugify(p.name)}` })),
-];
+  ...CATALOGUE.map(({ code: _code, ...p }) => ({ ...p, href: `/pieces/${slugify(p.name)}` })),
+]);
 
 /* ------------------------------------------------------------------ */
 /*  Pieces: one page each. A set's photographs share one page.        */
@@ -338,15 +416,17 @@ export type Piece = {
   category: Category;
   note: string;
   isSet: boolean;
+  /** The photo code from the shoot, for pieces from it */
+  code?: string;
   images: { src: string; caption: string }[];
 };
 
 export const PIECES: Piece[] = [
   ...SETS.map((s, si) => ({
     slug: setSlug(s.name),
-    name: `${s.name} Necklace Set`,
+    name: `${s.name} Diamond Set`,
     category: "necklaces" as const,
-    note: "Necklace with matching earrings",
+    note: "Diamond necklace with matching earrings",
     isSet: true,
     images: s.views.map((v, i) => ({
       src: `/products/sets/set-${si + 1}/${String(i + 1).padStart(2, "0")}.jpg`,
@@ -359,6 +439,7 @@ export const PIECES: Piece[] = [
     category: p.category,
     note: p.note,
     isSet: false,
+    code: p.code,
     images: [{ src: p.image, caption: p.note }],
   })),
 ];
@@ -369,39 +450,21 @@ export const pieceBySlug = (slug: string) => PIECES.find((p) => p.slug === slug)
 export const CATEGORY_NOTES: Record<Category, { story: string; wear: string; fit: string }> = {
   necklaces: {
     story:
-      "Made by hand in 22K gold and hallmarked. Our karigars can adapt the length, weight and stones on most designs before it is made for you.",
-    wear: "Alone for a reception, or with a long haar beneath it on the wedding day.",
-    fit: "The length can be adjusted at the salon",
-  },
-  haars: {
-    story:
-      "The long haar is the piece most families keep and pass on. Made by hand in 22K gold and hallmarked, with the length adapted to you.",
-    wear: "Under a choker or hasli, with jhumkas or chaand balis.",
-    fit: "Length adjusted to your height",
+      "Diamonds set by hand, each one chosen for its sparkle before it is placed. Ask us for the carat weight, colour and clarity of the stones in this piece.",
+    wear: "On its own for an evening, or with the matching earrings for a wedding or reception.",
+    fit: "The chain length can be adjusted at the salon",
   },
   earrings: {
     story:
-      "Made by hand in 22K gold and hallmarked. Ask us to weigh the pair on a video call if you want to feel how they will sit before you order.",
-    wear: "With any temple necklace, or on their own.",
-    fit: "Ask us about adjustments",
+      "Diamonds set by hand and matched as a pair, so both catch the light the same way. Ask us for the carat weight and grading of the stones.",
+    wear: "Every day on their own, or with a pendant from the same line.",
+    fit: "Ask us about backs and adjustments",
   },
   rings: {
     story:
-      "Made by hand in 22K gold and hallmarked. If it does not fit, our goldsmiths resize it, usually within three days.",
-    wear: "On the right hand with a set, or every day on its own.",
-    fit: "Resized free of charge",
-  },
-  bracelets: {
-    story:
-      "Made by hand in 22K gold and hallmarked, with each link joined in the workshop.",
-    wear: "Alongside bangles, or alone with a watch.",
-    fit: "Length adjusted for your wrist",
-  },
-  bangles: {
-    story:
-      "Made by hand in 22K gold and hallmarked, as a pair.",
-    wear: "Between plain kadas, or as a pair on their own.",
-    fit: "Ask for your bangle size",
+      "Diamonds set by hand, the claws and pavé checked under a loupe before the ring leaves the workshop. Ask us for the details of every stone.",
+    wear: "On its own, or stacked with a slim diamond band.",
+    fit: "Resized at the salon if it does not fit",
   },
 };
 
@@ -412,27 +475,31 @@ export const productByName = (name: string) => {
 };
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  necklaces: "Necklaces",
-  haars: "Rani Haars",
+  necklaces: "Necklaces & Sets",
   earrings: "Earrings",
   rings: "Rings",
-  bracelets: "Bracelets",
-  bangles: "Bangles",
 };
+
+/** A line for each category, shown under the showroom tabs and on its collection page */
+export const CATEGORY_BLURBS: Record<Category, string> = {
+  rings: "Elegant forms designed to bring together brilliance, colour and individuality.",
+  earrings: "From refined silhouettes to intricate designs, created to add a touch of brilliance to every occasion.",
+  necklaces: "Delicate compositions where diamonds and gemstones take centre stage.",
+};
+
+/** The showroom page: every piece, or one category */
+export const collectionHref = (c: Category | "all") => (c === "all" ? "/showroom" : `/showroom/${c}`);
 
 /** Category index on the home page: one lead image per category. */
 export const CATEGORY_INDEX: { id: Category; blurb: string; image: string }[] = [
-  { id: "necklaces", blurb: "Chokers, hasli collars and statement sets", image: img("Ambarhouse8.webp") },
-  { id: "haars", blurb: "Long layered haars for the wedding day", image: img("Ambarhouse15.webp") },
-  { id: "earrings", blurb: "Jhumkas and chaand balis", image: img("royal-ruby-jhumka-22k-gold.webp") },
-  { id: "rings", blurb: "Cocktail rings with ruby and emerald", image: img("emerald-cocktail-ring-22k-gold.webp") },
-  { id: "bracelets", blurb: "Chains and heritage links", image: img("Emerald_Accent_Heritage_Bracelet_1.webp") },
-  { id: "bangles", blurb: "Carved and woven pairs", image: img("Antique_Tapestry_Bangles_1.webp") },
+  { id: "necklaces", blurb: "Diamond necklaces, pendants and matching sets", image: "/products/sets/set-1/01.jpg" },
+  { id: "earrings", blurb: "Diamond studs, huggies and drops", image: "/products/diamonds/1H2A0370.jpg" },
+  { id: "rings", blurb: "Solitaire-style, halo, cocktail rings and bands", image: "/products/diamonds/1H2A0799.jpg" },
 ];
 
 export const NAV_CATEGORIES = CATEGORY_INDEX.map((c) => ({
   label: CATEGORY_LABELS[c.id],
-  href: `/#shop-${c.id}`,
+  href: collectionHref(c.id),
 }));
 
 /*
@@ -447,79 +514,79 @@ export const TESTIMONIALS: {
 }[] = [
   {
     quote:
-      "My mother wore a temple haar at her wedding in 1989 and I wanted mine to feel like hers. They took her photo, kept the old carving, and made it lighter on the neck. I cried at the fitting, which I'm told is normal.",
+      "I wanted a ring that felt like mine, not one from a window. They laid out three oval stones side by side and let me choose the one that caught the light best. I still look at it on the train.",
     name: "Priya R.",
-    detail: "Bride, Sharjah",
-    piece: "Antique Deity Haar",
+    detail: "Engagement, Sharjah",
+    piece: "Oval Halo Ring",
   },
   {
     quote:
-      "I asked for the price on a Tuesday evening and got the whole breakdown, weight and making charge, before I'd finished dinner. No pressure to come in. We came in anyway.",
+      "I asked about the earrings on a Tuesday evening and had the diamond details and the price before I'd finished dinner. No pressure to come in. We came in anyway.",
     name: "Faisal and Noor",
     detail: "Anniversary gift",
-    piece: "Royal Ruby Jhumka",
+    piece: "Round Halo Studs",
   },
   {
     quote:
-      "Bought the bangles for my daughter's nikah. One had a small dent from my own clumsiness a year later and they fixed it while I had tea. Didn't charge me.",
+      "Bought the set for my daughter's nikah. A year later one stone needed tightening after my own clumsiness, and they did it while I had tea.",
     name: "Shabana K.",
     detail: "Mother of the bride, Dubai",
-    piece: "Antique Tapestry Bangles",
+    piece: "Cascade Drop Diamond Set",
   },
   {
     quote:
-      "I live in Toronto and was nervous ordering gold over WhatsApp. They did a video call, weighed it on camera, and it arrived insured in nine days.",
+      "I live in Toronto and was nervous buying diamonds over WhatsApp. They did a video call, showed every stone under the loupe, and it arrived insured in nine days.",
     name: "Anjali M.",
     detail: "Ordered from Canada",
-    piece: "Emerald Cocktail Ring",
+    piece: "Garden Cluster Ring",
   },
   {
     quote:
-      "Three generations of us went in together and nobody rushed us. My grandmother checked the hallmark with her own loupe and approved.",
+      "Three generations of us went in together and nobody rushed us. My grandmother checked every claw with her own loupe and approved.",
     name: "The Menon family",
     detail: "Wedding set, Abu Dhabi",
-    piece: "Majestic Multi-Layered Haar",
+    piece: "Chandelier Drop Diamond Set",
   },
   {
     quote:
-      "Light enough that I forgot I was wearing them by the second hour of the sangeet. That has never happened with gold earrings before.",
+      "Light enough that I forgot I was wearing them by the second hour of the sangeet, and they sparkled in every photo.",
     name: "Ritika S.",
     detail: "Bride, Dubai",
-    piece: "Evergreen Pearl Drop Chaand Balis",
+    piece: "Spray Cluster Earrings",
   },
   {
     quote:
-      "I bought it for myself after a promotion. They engraved the date inside the clasp at no charge and wrapped it like it was for someone else.",
+      "I bought it for myself after a promotion. They wrapped it like it was for someone else, which made me laugh.",
     name: "Hina A.",
     detail: "A gift to herself",
-    piece: "Geometric Golden Chain",
+    piece: "Swan Pendant Set",
   },
 ];
 
 export const HOME_FAQS = [
   {
-    question: "Is all of your jewellery 22 karat?",
+    question: "How do I know the quality of a diamond?",
     answer:
-      "Yes. Everything in this collection is 22K gold, roughly 91.6% pure, and every piece is hallmarked. We give you the gross weight, the net gold weight and the purity for each one.",
+      "By the four Cs: carat, cut, colour and clarity. Ask us about any piece and we will give you the details of its stones, and show them to you under the loupe at the salon or on a video call.",
   },
   {
     question: "Why isn't the price printed on the page?",
     answer:
-      "Because it would be wrong by tomorrow. Gold moves daily, so we work out each price on the day you ask and send it on WhatsApp with every line of the calculation.",
+      "Because each piece is priced on its own stones and metal. Ask on WhatsApp and we send the price with every line of the calculation: the diamonds, the gold, the making and VAT.",
   },
   {
-    question: "Does 'antique' mean the piece is old?",
+    question: "Can I choose my own diamond?",
     answer:
-      "No. Antique is a finish: the gold is darkened and left matte so the carving stands out. It is new jewellery, in the same hallmarked 22K gold.",
+      "Yes. Tell us the shape, size and setting you have in mind, and we will show you stones to choose from before your ring is made.",
   },
   {
     question: "Can you make something to order?",
     answer:
-      "Often, yes. Send us a photo or an idea on WhatsApp. Our karigars can adapt weight, length and stones on most designs, and we will give you a timeline before you commit.",
+      "Often, yes. Send us a photo or an idea on WhatsApp. Most designs can be adapted in size, stones and metal colour, and we will give you a timeline before you commit.",
   },
   {
-    question: "How do I look after 22K gold?",
+    question: "How do I look after diamond jewellery?",
     answer:
-      "Keep each piece in its own soft pouch, put it on after perfume rather than before, and wipe it with a dry cloth when you take it off. Bring it to us any time for cleaning.",
+      "Keep each piece in its own soft pouch so diamonds do not scratch other jewellery, put it on after perfume and lotion, and clean it gently with warm soapy water and a soft brush. Bring it to us any time to have the claws checked.",
   },
 ];
