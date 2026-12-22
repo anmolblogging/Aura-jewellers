@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Cormorant_Garamond, Jost, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
 import { EffectsLayer } from "@/components/EffectsLayer";
 import { PageRail } from "@/components/PageRail";
 import { RouteSignal } from "@/components/CircleLink";
 import { ViewCursor } from "@/components/ViewCursor";
 
-const display = Fraunces({
+// Classical serif for headings, as in the diamonds mockup
+const display = Cormorant_Garamond({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  axes: ["SOFT", "WONK", "opsz"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Geist({
+const body = Jost({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -29,9 +30,9 @@ const deva = Tiro_Devanagari_Hindi({
 });
 
 export const metadata: Metadata = {
-  title: "Ambar House | Handcrafted 22K gold jewellery",
+  title: "Ambar House | Diamonds & Gemstones",
   description:
-    "Antique temple jewellery in 22 karat gold: necklaces, rani haars, jhumkas, rings, bracelets and bangles, made by hand and hallmarked.",
+    "Ambar House Diamonds & Gemstones: rings, earrings and necklaces where the brilliance of diamonds meets the character of colour.",
 };
 
 export default function RootLayout({

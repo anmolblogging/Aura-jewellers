@@ -69,15 +69,17 @@ export function TextRise({
   className?: string;
   delay?: number;
 }) {
+  // Same markup on the server and in the browser either way (a plain <div> for
+  // reduced motion caused a hydration mismatch that left the text hidden):
+  // with reduced motion the text simply appears without the lift.
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

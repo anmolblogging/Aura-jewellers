@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // 90 for the hero photograph, 75 (the default) everywhere else
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

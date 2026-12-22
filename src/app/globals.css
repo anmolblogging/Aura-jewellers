@@ -1,35 +1,38 @@
 @import "tailwindcss";
 
 /*
- * Ambar House: an old jewellery house, set like a printed folio.
- * Aged parchment leads. Chocolate brown carries the buttons, terracotta
- * marks small headings and ornaments, ochre gold draws the frames and rules.
+ * Ambar House Diamonds & Gemstones: warm cream, deep emerald and soft gold.
+ * Emerald carries the buttons, panels and footer; gold draws the rules,
+ * ornaments and small capitals. (--terracotta and --burgundy keep their old
+ * names so every component picks up the emerald without a rename.)
  */
 :root {
-  --ivory: #f2e8d5; /* parchment */
-  --champagne: #e3cfa8; /* deeper parchment, for photo mats */
-  --burgundy: #6a2a12; /* chocolate, as on the Ambar House shop */
-  --espresso: #2a1f1a; /* ink */
-  --gold: #a97e2f; /* ochre gold */
-  --terracotta: #b4432b;
+  --ivory: #f7efe4; /* warm cream */
+  --champagne: #ead9bf; /* deeper cream, for photo mats */
+  --emerald: #0f3b2b; /* deep emerald */
+  --emerald-2: #1b4d3a;
+  --burgundy: var(--emerald);
+  --espresso: #1d2a23; /* green-black ink */
+  --gold: #b08a3e; /* soft gold */
+  --terracotta: var(--emerald);
   --slate: #353f43; /* night-blue of old miniature paintings */
   --sage: #7c8c5e;
   --rose: #dda9a2;
 
   /* Semantic names used across components */
   --bg: var(--ivory);
-  --bg-soft: #e8d9bd;
+  --bg-soft: #f1e5d3;
   --bg-warm: var(--champagne);
   --bg-deep: var(--burgundy);
   --ink: var(--espresso);
-  --muted: #6b5a4c;
-  --muted-2: #8f7a63;
+  --muted: #4f5a52;
+  --muted-2: #857865;
   --border: rgba(42, 31, 26, 0.16);
   --border-strong: rgba(42, 31, 26, 0.32);
   --accent: var(--terracotta);
   --accent-ink: var(--ivory);
-  --gold-soft: #d9b878;
-  --on-deep: #f2e8d5;
+  --gold-soft: #d8bb7c;
+  --on-deep: #f7efe4;
   --scrim: rgba(42, 31, 26, 0.5);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -80,7 +83,6 @@
 .font-serif-display {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
-  font-variation-settings: "SOFT" 50, "WONK" 0;
   font-optical-sizing: auto;
 }
 
@@ -97,10 +99,9 @@
 .t-intro {
   font-family: var(--font-display), Georgia, serif;
   font-style: normal;
-  font-weight: 300;
-  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
 }
 
 .t-display {
@@ -111,12 +112,11 @@
   font-size: clamp(48px, 5.85vw, 84px);
 }
 
-/* Section titles are set in italic, like captions in an old catalogue */
+/* Section titles: upright classical serif */
 .t-h2 {
   font-family: var(--font-display), Georgia, serif;
-  font-style: italic;
-  font-weight: 300;
-  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
+  font-style: normal;
+  font-weight: 500;
   font-size: clamp(38px, 4.4vw, 64px);
   line-height: 1.02;
   letter-spacing: -0.015em;
@@ -124,9 +124,8 @@
 
 .t-h3 {
   font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
-  font-variation-settings: "opsz" 36, "wght" 400, "SOFT" 50, "WONK" 0;
-  font-size: 23px;
+  font-weight: 600;
+  font-size: 24px;
   line-height: 1.2;
 }
 
@@ -178,6 +177,13 @@
 .container-site {
   width: 100%;
   max-width: 1200px;
+  margin-inline: auto;
+}
+
+/* The diamonds site runs wider, as in its mockup: about 88% of the screen */
+.container-wide {
+  width: 100%;
+  max-width: 1320px;
   margin-inline: auto;
 }
 
@@ -292,7 +298,7 @@
     box-shadow 0.5s var(--ease-out);
 }
 
-/* Chocolate, with a fine inner rule like a printed stamp */
+/* Emerald, with a fine inner rule */
 .btn-solid {
   background: var(--burgundy);
   color: var(--ivory);
@@ -303,10 +309,10 @@
 }
 
 .btn-solid:hover {
-  background: var(--terracotta);
-  border-color: var(--terracotta);
+  background: var(--emerald-2);
+  border-color: var(--emerald-2);
   box-shadow:
-    inset 0 0 0 3px var(--terracotta),
+    inset 0 0 0 3px var(--emerald-2),
     inset 0 0 0 4px rgba(242, 232, 213, 0.45);
 }
 
@@ -558,12 +564,11 @@ body {
   }
 }
 
-/* The same soft, wonky display italic as .t-h2, for one-off large italics */
+/* Display italic, for one-off large italics */
 .ital-display {
   font-family: var(--font-display), Georgia, serif;
   font-style: italic;
-  font-weight: 300;
-  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 

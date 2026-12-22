@@ -8,17 +8,23 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
+import { useEffect, useState } from "react";
 
 /**
  * A thin gold rule down the right margin with a small hanging jhumka, like the edge of a printed page.
  * As the page scrolls the jhumka glides down from the navbar on a gold thread,
  * and the jhumka sways a little with the speed of the scroll before settling.
  */
-/** Height of the sticky navbar at xl: 28px padding above and below, the 40px seal, and the 5px double rule. */
-const HEADER = 101;
+/** Height of the sticky navbar at xl: the 91px bar and its 1px gold rule. */
+const HEADER = 92;
 
 export function PageRail() {
   const reduce = useReducedMotion();
+  // Drawn only in the browser: whether motion is reduced is unknown on the server,
+  // and guessing there gave a hydration mismatch.
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- mount flag
+  useEffect(() => setMounted(true), []);
   const { scrollYProgress, scrollY } = useScroll();
 
   // Smoothed progress so the jhumka eases into place instead of snapping with the wheel.
@@ -41,6 +47,8 @@ export function PageRail() {
   const cordHeight = top;
   const rawCordOpacity = useTransform(velocity, [-800, 0, 800], [1, 0.25, 1], { clamp: true });
   const cordOpacity = useSpring(rawCordOpacity, { stiffness: 80, damping: 20 });
+
+  if (!mounted) return null;
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-y-0 right-4 z-40 hidden w-8 xl:block">

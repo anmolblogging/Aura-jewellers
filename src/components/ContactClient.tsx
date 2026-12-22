@@ -88,7 +88,7 @@ export function ContactClient() {
               <dl className="mt-12 space-y-8 md:mt-14">
                 <div>
                   <dt className="t-kicker">Write directly</dt>
-                  <dd className="mt-2 space-y-1 font-serif-display text-[20px] leading-snug">
+                  <dd className="mt-2 flex flex-col items-start gap-1 font-serif-display text-[20px] leading-snug">
                     <a href={SALON_INFO.emailHref} className="link-line block w-fit">
                       {SALON_INFO.email}
                     </a>

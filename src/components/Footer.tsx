@@ -1,146 +1,138 @@
-"use client";
-
-import { useState, FormEvent } from "react";
 import { CircleLink } from "./CircleLink";
-import { NAV_CATEGORIES, SALON_INFO, enquireHref } from "@/lib/aura-data";
+import { SALON_INFO, enquireHref } from "@/lib/aura-data";
+import { Wordmark } from "./diamond/Ornaments";
 
-const HOUSE = [
-  { label: "About the house", href: "/#about" },
-  { label: "The showroom", href: "/#shop" },
-  { label: "Favourites", href: "/#vault" },
-  { label: "How pricing works", href: "/#price-guide" },
-  { label: "Visit us", href: "/contact" },
+const LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Collections", href: "/#shop" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const SOCIAL = [
-  { label: "Instagram", href: "https://www.instagram.com/" },
-  { label: "Facebook", href: "https://www.facebook.com/" },
-  { label: "WhatsApp", href: enquireHref() },
-];
-
-export function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-  };
-
+function InstagramIcon() {
   return (
-    <footer className="relative mt-auto overflow-hidden bg-[var(--terracotta)] text-[var(--ivory)]">
-      <div className="container-site gutter pt-[var(--section)]">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" className="h-[22px] w-[22px]" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" className="h-[22px] w-[22px]" aria-hidden="true">
+      <path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1Z" />
+      <path d="M9 8.6c0-.5.4-.9.8-.9h.6l1 2.2-.8.9c.5 1.1 1.4 2 2.6 2.6l.9-.8 2.2 1v.6c0 .5-.4.9-.9.9A6.6 6.6 0 0 1 9 8.6Z" />
+    </svg>
+  );
+}
+
+const SHAPES = ["Round", "Oval", "Emerald", "Pear", "Cushion", "Princess"];
+
+/**
+ * Emerald footer: an invitation to find a diamond, then the wordmark, the
+ * pages, the diamond shapes, the salon and the ways to reach the house.
+ */
+export function Footer() {
+  return (
+    <footer className="mt-auto bg-[var(--emerald)] text-[var(--ivory)]">
+      <div className="container-wide gutter">
         {/* The invitation */}
-        <div>
+        <div className="flex flex-col gap-8 border-b border-[var(--gold-soft)]/30 py-14 md:flex-row md:items-end md:justify-between md:py-20">
           <div>
-            <p className="max-w-[20ch] ital-display text-[clamp(36px,4.6vw,68px)] leading-[1.05]">
-              Come and see the pieces in person, or ask us anything on WhatsApp.
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[var(--gold-soft)]">Private consultations</p>
+            <p className="mt-4 max-w-[18ch] font-serif-display text-[clamp(36px,4vw,58px)] font-medium leading-[1.05]">
+              Find the diamond that is unmistakably yours.
             </p>
+          </div>
+          <div className="flex flex-wrap gap-4">
             <a
-              href={enquireHref()}
+              href={enquireHref("a diamond consultation")}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-block font-serif-display text-[20px] underline decoration-[var(--gold-soft)] underline-offset-[6px] hover:decoration-[var(--ivory)]"
+              className="inline-flex h-12 items-center gap-3 bg-[var(--gold-soft)] px-6 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--emerald)] transition-colors duration-500 hover:bg-[var(--ivory)]"
             >
-              Write to us on WhatsApp
+              <WhatsAppIcon /> Ask on WhatsApp
             </a>
+            <CircleLink
+              href="/contact"
+              className="inline-flex h-12 items-center border border-[var(--gold-soft)] px-6 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-500 hover:bg-[var(--gold-soft)] hover:text-[var(--emerald)]"
+            >
+              Book a viewing
+            </CircleLink>
           </div>
         </div>
 
-        {/* Letters, links and the address */}
-        <div className="mt-block grid gap-y-[var(--head-gap)] border-t border-[var(--ivory)]/25 pt-[var(--head-gap)] md:grid-cols-12 md:gap-x-[var(--grid-x)]">
-          <div className="md:col-span-4">
-            <p className="font-serif-display text-[24px]">Newsletter</p>
-            <p className="mt-2 text-[15px] text-[var(--ivory)]/70">New collections and events, a few times a year.</p>
-            {subscribed ? (
-              <p className="mt-6 text-[14px] text-[var(--ivory)]/80">Thank you. We&apos;ll write soon.</p>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-6 flex max-w-md items-stretch border border-[var(--ivory)]/45 focus-within:border-[var(--ivory)]">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email address"
-                  aria-label="Email address"
-                  className="min-w-0 flex-1 bg-transparent px-4 py-3 text-[13px] placeholder:text-[var(--ivory)]/50 focus:outline-none"
-                />
-                <button type="submit" className="t-label cursor-pointer bg-[var(--ivory)] px-5 text-[var(--terracotta)] transition-colors hover:bg-[var(--gold-soft)]">
-                  Subscribe
-                </button>
-              </form>
-            )}
-          </div>
-
-          <div className="grid grid-cols-2 gap-grid sm:grid-cols-3 md:col-span-7 md:col-start-6">
-            <div>
-              <p className="t-label text-[var(--gold-soft)]">Jewellery</p>
-              <ul className="mt-5 space-y-2.5 text-[15px]">
-                {NAV_CATEGORIES.map((l) => (
-                  <li key={l.label}>
-                    <CircleLink href={l.href} className="text-[var(--ivory)]/85 hover:text-[var(--ivory)] hover:underline">
-                      {l.label}
-                    </CircleLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="t-label text-[var(--gold-soft)]">The house</p>
-              <ul className="mt-5 space-y-2.5 text-[15px]">
-                {HOUSE.map((l) => (
-                  <li key={l.label}>
-                    <CircleLink href={l.href} className="text-[var(--ivory)]/85 hover:text-[var(--ivory)] hover:underline">
-                      {l.label}
-                    </CircleLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <p className="t-label text-[var(--gold-soft)]">Visit</p>
-              <address className="mt-5 space-y-2.5 text-[15px] not-italic text-[var(--ivory)]/85">
-                <p>
-                  <a href={SALON_INFO.mapsHref} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                    {SALON_INFO.address}
-                  </a>
-                </p>
-                <p>{SALON_INFO.hours}</p>
-                <p>
-                  <a href={SALON_INFO.phoneHref} className="hover:underline">{SALON_INFO.phone}</a>
-                </p>
-                <p>
-                  <a href={SALON_INFO.emailHref} className="hover:underline">{SALON_INFO.email}</a>
-                </p>
-              </address>
+        {/* The house */}
+        <div className="grid gap-12 py-14 sm:grid-cols-2 md:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-10">
+          <div className="flex flex-col items-start gap-5">
+            <CircleLink href="/" aria-label="Ambar House Diamonds & Gemstones, home">
+              <Wordmark tone="light" size="lg" />
+            </CircleLink>
+            <p className="max-w-[30ch] text-[15px] leading-[1.6] text-[var(--ivory)]/70">
+              The diamond house of Ambar House: diamonds and coloured gemstones, set by hand in Dubai.
+            </p>
+            <div className="flex items-center gap-5">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="transition-colors hover:text-[var(--gold-soft)]">
+                <InstagramIcon />
+              </a>
+              <a href={enquireHref()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="transition-colors hover:text-[var(--gold-soft)]">
+                <WhatsAppIcon />
+              </a>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* The name, very large, in Devanagari */}
-      <p aria-hidden="true" className="mt-block select-none whitespace-nowrap text-center font-deva text-[22vw] leading-[1.05] text-[var(--rose)] md:text-[17vw]">
-        अंबर हाउस
-      </p>
-
-      <div className="container-site gutter">
-        <div className="flex flex-col gap-4 border-t border-[var(--ivory)]/25 py-6 text-[13px] text-[var(--ivory)]/70 md:flex-row md:items-center md:justify-between">
-          <p>
-            © 2026 Ambar House. 22K gold, BIS hallmarked.
-          </p>
-          <ul className="t-label flex gap-6 text-[var(--ivory)]/85">
-            {SOCIAL.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ivory)]">
-                  {s.label}
-                </a>
+          <FooterColumn title="Explore">
+            {LINKS.map((l) => (
+              <li key={l.label}>
+                <CircleLink href={l.href} className="transition-colors hover:text-[var(--gold-soft)]">
+                  {l.label}
+                </CircleLink>
               </li>
             ))}
-          </ul>
+          </FooterColumn>
+
+          <FooterColumn title="Diamond shapes">
+            {SHAPES.map((s) => (
+              <li key={s}>
+                <CircleLink href="/#shapes" className="transition-colors hover:text-[var(--gold-soft)]">
+                  {s}
+                </CircleLink>
+              </li>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn title="The salon">
+            <li>{SALON_INFO.address}</li>
+            <li className="text-[var(--ivory)]/70">{SALON_INFO.hours}</li>
+            <li>
+              <a href={SALON_INFO.phoneHref} className="transition-colors hover:text-[var(--gold-soft)]">
+                {SALON_INFO.phone}
+              </a>
+            </li>
+            <li>
+              <a href={SALON_INFO.emailHref} className="transition-colors hover:text-[var(--gold-soft)]">
+                {SALON_INFO.email}
+              </a>
+            </li>
+          </FooterColumn>
+        </div>
+
+        <div className="flex flex-col items-center gap-2 border-t border-[var(--gold-soft)]/25 py-6 text-center text-[13px] text-[var(--ivory)]/60 md:flex-row md:justify-between md:text-left">
+          <p>© {new Date().getFullYear()} Ambar House Diamonds &amp; Gemstones</p>
+          <p>A sister house to Ambar House 22K gold</p>
         </div>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--gold-soft)]">{title}</p>
+      <ul className="mt-5 space-y-3 text-[15px] leading-[1.5] text-[var(--ivory)]/90">{children}</ul>
+    </div>
   );
 }
