@@ -175,9 +175,11 @@
 
 /* ---------- Layout ---------- */
 
+/* Full width, with the side margins set by --gutter. The cap only stops lines
+   running absurdly long on very wide (ultrawide) screens. */
 .container-site {
   width: 100%;
-  max-width: 1200px;
+  max-width: 2000px;
   margin-inline: auto;
 }
 
@@ -212,7 +214,7 @@
 
 @media (min-width: 1200px) {
   :root {
-    --gutter: 48px;
+    --gutter: clamp(48px, 5vw, 96px); /* 72px at 1440, 96px from 1920 */
     --section: 128px;
     --head-gap: 64px;
     --block-gap: 96px;

@@ -55,7 +55,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky inset-x-0 top-0 z-50 flex flex-col items-center bg-[#f2e8d5]/[0.86] text-[var(--ink)] backdrop-blur-[10px]">
-        <div className="flex w-full max-w-[1200px] items-center justify-between gap-6 px-5 py-5 md:px-8 md:py-6 xl:px-12 xl:py-7">
+        <div className="container-site gutter flex items-center justify-between gap-6 py-5 md:py-6 xl:py-7">
           {/* Seal and name, as on a letterhead */}
           <CircleLink href="/" aria-label="Ambar House, home" className="flex items-center gap-3 whitespace-nowrap">
             <span
@@ -105,7 +105,7 @@ export function Navbar() {
           </div>
         </div>
         {/* Double gold rule */}
-        <div className="w-full max-w-[1200px] px-5 md:px-8 xl:px-12">
+        <div className="container-site gutter">
           <div className="h-[5px] border-b-[3px] border-double border-[var(--gold)]" />
         </div>
       </header>
