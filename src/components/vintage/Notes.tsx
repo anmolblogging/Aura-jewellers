@@ -95,7 +95,7 @@ export function Notes() {
                 transition={{ staggerChildren: 0.035 }}
                 className="md:min-h-[300px]"
               >
-                <blockquote className="font-serif-display text-[21px] italic leading-[1.4] md:text-[24px]">
+                <blockquote className="font-serif-display text-[21px] leading-[1.4] md:text-[24px]">
                   {n.quote.split(" ").map((w, k) => (
                     <motion.span key={k} variants={INK} transition={{ duration: 0.9, ease: EASE }} className="inline-block whitespace-pre">
                       {w}{" "}
@@ -109,7 +109,7 @@ export function Notes() {
                 >
                   <span aria-hidden="true" className="h-px w-10 bg-[var(--gold)]" />
                   <span>
-                    <span className="block font-serif-display text-[22px] italic text-[var(--terracotta)]">{n.name}</span>
+                    <span className="block font-serif-display text-[22px] text-[var(--terracotta)]">{n.name}</span>
                     <span className="t-label mt-1 block text-[var(--muted)]">{n.detail}</span>
                   </span>
                 </motion.figcaption>
@@ -150,7 +150,7 @@ export function Notes() {
               );
             })}
           </div>
-          <button type="button" onClick={next} className="shrink-0 cursor-pointer font-serif-display text-[16px] italic text-[var(--terracotta)] hover:underline">
+          <button type="button" onClick={next} className="shrink-0 cursor-pointer font-serif-display text-[16px] text-[var(--terracotta)] hover:underline">
             Next letter →
           </button>
         </div>

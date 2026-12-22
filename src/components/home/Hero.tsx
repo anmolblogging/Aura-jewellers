@@ -153,7 +153,7 @@ function Scene() {
         <motion.h1
           ref={line}
           style={{ x: lineX, opacity: lineOpacity }}
-          className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap font-serif-display text-[30vw] font-light italic leading-none tracking-[-0.03em] text-[#c8c9bb] mix-blend-difference md:text-[14vw]"
+          className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap font-serif-display text-[30vw] font-light leading-none tracking-[-0.03em] text-[#c8c9bb] mix-blend-difference md:text-[14vw]"
         >
           Antique gold, made by hand to be handed down.
         </motion.h1>
@@ -170,7 +170,7 @@ function Scene() {
             <span>Hallmarked 22K · Price on request</span>
           </div>
           <p className="t-kicker mb-[calc(var(--pw)*0.36)]">Temple jewellery in 22K gold</p>
-          <p className="font-serif-display text-[clamp(36px,4.4vw,68px)] font-light italic leading-[1.02] tracking-[-0.02em] text-[var(--ink)] [text-shadow:0_0_24px_var(--ivory)]">
+          <p className="font-serif-display text-[clamp(36px,4.4vw,68px)] font-light leading-[1.02] tracking-[-0.02em] text-[var(--ink)] [text-shadow:0_0_24px_var(--ivory)]">
             Heirlooms, made by hand
           </p>
           <p className="mt-[calc(var(--pw)*0.3)] font-deva text-[clamp(20px,1.8vw,28px)] text-[var(--gold)]">विरासत</p>

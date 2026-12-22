@@ -96,7 +96,7 @@ function Tower() {
       <div className="sticky top-[72px] z-0 md:top-[96px]">
         <motion.h2
           style={{ scale: titleScale, opacity: titleOpacity }}
-          className="gutter mx-auto max-w-[1040px] origin-top pb-16 pt-6 text-center font-serif-display text-[clamp(32px,4.6vw,68px)] leading-[1.1] italic font-light tracking-[-0.02em] text-[var(--ink)]/85 md:pb-24"
+          className="gutter mx-auto max-w-[1040px] origin-top pb-16 pt-6 text-center font-serif-display text-[clamp(32px,4.6vw,68px)] leading-[1.1] font-light tracking-[-0.02em] text-[var(--ink)]/85 md:pb-24"
         >
           {HEADLINE.map((w, i) => (
             <Word key={i} word={w} i={i} />

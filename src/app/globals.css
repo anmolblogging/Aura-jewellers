@@ -111,12 +111,13 @@
   font-size: clamp(48px, 5.85vw, 84px);
 }
 
-/* Section titles are set in italic, like captions in an old catalogue */
+/* Section titles: upright, like the engraved headings of an old catalogue, in the
+   same Fraunces as the "Ambar House" wordmark in the hero */
 .t-h2 {
   font-family: var(--font-display), Georgia, serif;
-  font-style: italic;
-  font-weight: 300;
-  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "wght" 400, "SOFT" 50, "WONK" 0;
   font-size: clamp(38px, 4.4vw, 64px);
   line-height: 1.02;
   letter-spacing: -0.015em;
@@ -560,12 +561,13 @@ body {
   }
 }
 
-/* The same soft, wonky display italic as .t-h2, for one-off large italics */
+/* The same upright display face as .t-h2, for one-off large lines
+   (the name is kept so existing markup needs no change) */
 .ital-display {
   font-family: var(--font-display), Georgia, serif;
-  font-style: italic;
-  font-weight: 300;
-  font-variation-settings: "opsz" 144, "wght" 300, "SOFT" 100, "WONK" 1;
+  font-style: normal;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "wght" 400, "SOFT" 50, "WONK" 0;
   letter-spacing: -0.015em;
 }
 

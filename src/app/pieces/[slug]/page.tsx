@@ -48,9 +48,9 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 function BillLine({ n, label, value }: { n: string; label: string; value: string }) {
   return (
     <li className="grid grid-cols-[28px_1fr_auto] items-baseline gap-3 border-b border-[var(--gold)]/30 py-3.5">
-      <span className="font-serif-display text-[14px] italic text-[var(--gold)]">{n}</span>
+      <span className="font-serif-display text-[14px] text-[var(--gold)]">{n}</span>
       <span className="text-[15px] text-[var(--ink)]">{label}</span>
-      <span className="font-serif-display text-[15px] italic text-[var(--muted)]">{value}</span>
+      <span className="font-serif-display text-[15px] text-[var(--muted)]">{value}</span>
     </li>
   );
 }
@@ -93,7 +93,7 @@ export default async function PiecePage({ params }: Props) {
               <li aria-current="page" className="text-[var(--ink)]">{piece.name}</li>
             </ol>
           </nav>
-            <CloseLink className="group shrink-0 font-serif-display text-[16px] italic text-[var(--terracotta)]">
+            <CloseLink className="group shrink-0 font-serif-display text-[16px] text-[var(--terracotta)]">
               <span className="inline-block transition-transform duration-500 group-hover:-translate-x-1.5">←</span>{" "}
               <span className="group-hover:underline">Back</span>
             </CloseLink>
@@ -165,7 +165,7 @@ export default async function PiecePage({ params }: Props) {
               <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.65] text-[var(--muted)]">
                 A price printed today would be wrong tomorrow. When you ask, we weigh the piece, take that morning&rsquo;s rate for 22K gold and write the bill out for you, line by line, before you decide anything.
               </p>
-              <CircleLink href="/#price-guide" className="mt-6 inline-block font-serif-display text-[17px] italic text-[var(--terracotta)] hover:underline">
+              <CircleLink href="/#price-guide" className="mt-6 inline-block font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
                 Read the price guide →
               </CircleLink>
             </div>
@@ -201,7 +201,7 @@ export default async function PiecePage({ params }: Props) {
             <div className="container-site gutter">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <h2 className="t-h2">More {category.toLowerCase()}</h2>
-                <CircleLink href={`/#shop-${piece.category}`} className="font-serif-display text-[17px] italic text-[var(--terracotta)] hover:underline">
+                <CircleLink href={`/#shop-${piece.category}`} className="font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
                   See them all →
                 </CircleLink>
               </div>

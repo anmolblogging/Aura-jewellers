@@ -283,7 +283,7 @@ export function ContactClient() {
                 />
               </div>
             </div>
-            <figcaption className="mt-3 flex justify-between gap-4 font-serif-display text-[14px] italic text-[var(--muted)]">
+            <figcaption className="mt-3 flex justify-between gap-4 font-serif-display text-[14px] text-[var(--muted)]">
               <span>The viewing room, Villa 21</span>
               <span className="hidden sm:inline">Al Wasl Road, Jumeirah 1</span>
             </figcaption>

@@ -147,7 +147,7 @@ export function LovedBy() {
     <section ref={section} id="loved-by" className="scroll-mt-16 overflow-hidden bg-[var(--bg)] py-20 md:py-28">
       <div className="container-site gutter text-center">
         <p className="t-kicker flex items-center justify-center gap-3"><span>Kind words</span><span className="h-px w-6 bg-current opacity-50" /><span className="font-deva text-[13px] normal-case tracking-normal">शुभकामनाएँ</span></p>
-        <h2 className="mx-auto mt-5 font-serif-display text-[clamp(40px,6vw,92px)] font-light italic leading-[1.02] tracking-[-0.02em]">
+        <h2 className="mx-auto mt-5 font-serif-display text-[clamp(40px,6vw,92px)] font-light leading-[1.02] tracking-[-0.02em]">
           {TITLE.map((line, li) => (
             <span key={line} className="block">
               {line.split(" ").map((w, i) => (
@@ -204,8 +204,8 @@ export function LovedBy() {
               exit={{ opacity: 0, y: reduce ? 0 : -8 }}
               transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
             >
-              <span aria-hidden="true" className="block font-serif-display text-[64px] italic leading-[0.6] text-[var(--terracotta)]">&ldquo;</span>
-              <blockquote className="mt-4 font-serif-display text-[21px] italic font-light leading-[1.45] md:text-[26px]">
+              <span aria-hidden="true" className="block font-serif-display text-[64px] leading-[0.6] text-[var(--terracotta)]">&ldquo;</span>
+              <blockquote className="mt-4 font-serif-display text-[21px] font-light leading-[1.45] md:text-[26px]">
                 {t.quote}
               </blockquote>
               <figcaption className="mt-5 text-[13px]">

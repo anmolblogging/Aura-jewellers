@@ -78,7 +78,7 @@ export function Gallery({ name, images }: { name: string; images: Shot[] }) {
 
       {/* Caption, like the line under a plate in an old catalogue */}
       <div className="mt-3 flex items-baseline justify-between gap-4 text-[var(--muted)]">
-        <p className="font-serif-display text-[15px] italic">
+        <p className="font-serif-display text-[15px]">
           {images.length > 1 && <span className="mr-2 not-italic text-[var(--gold)]">Plate {index + 1}.</span>}
           {shot.caption}
         </p>

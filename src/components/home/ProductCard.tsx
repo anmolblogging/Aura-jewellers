@@ -22,7 +22,7 @@ export function ProductCard({ product, sizes }: { product: Product; sizes: strin
       </div>
       <p className="t-label mt-4 text-[9px] text-[var(--muted-2)]">{CATEGORY_LABELS[product.category]}</p>
       <h3 className="mt-1.5 font-serif-display text-[17px] leading-snug md:text-[19px]">{product.name}</h3>
-      <span className="mt-1.5 inline-block font-serif-display text-[14px] italic text-[var(--terracotta)] group-hover:underline">Price on request →</span>
+      <span className="mt-1.5 inline-block font-serif-display text-[14px] text-[var(--terracotta)] group-hover:underline">Price on request →</span>
     </CircleLink>
   );
 }

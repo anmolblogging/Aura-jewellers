@@ -15,7 +15,7 @@ function Row() {
     <div className="flex shrink-0 items-center">
       {WORDS.map((w) => (
         <span key={w.en} className="flex items-center gap-6 pr-6 md:gap-9 md:pr-9">
-          <span className="whitespace-nowrap font-serif-display text-[30px] italic font-light md:text-[46px]">{w.en}</span>
+          <span className="whitespace-nowrap font-serif-display text-[30px] font-light md:text-[46px]">{w.en}</span>
           <span className="whitespace-nowrap font-deva text-[22px] text-[var(--gold-soft)] md:text-[32px]">{w.hi}</span>
           <Lotus className="h-5 w-8 text-[var(--gold-soft)] md:h-7 md:w-10" />
         </span>

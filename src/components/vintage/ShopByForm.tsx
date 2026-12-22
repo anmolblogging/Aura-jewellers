@@ -10,7 +10,7 @@ export function ShopByForm() {
       <div className="container-site gutter">
         <TextRise className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h2 className="t-h2">Shop by category</h2>
-          <CircleLink href="/#shop" className="font-serif-display text-[17px] italic text-[var(--terracotta)] hover:underline">
+          <CircleLink href="/#shop" className="font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
             View all pieces →
           </CircleLink>
         </TextRise>

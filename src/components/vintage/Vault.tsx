@@ -81,7 +81,7 @@ export function Vault() {
                     <span className="t-label mr-3 text-[var(--muted-2)]">Wear with</span>
                     {p.pairs}
                   </p>
-                  <span className="mt-5 font-serif-display text-[17px] italic text-[var(--terracotta)] md:mt-auto">
+                  <span className="mt-5 font-serif-display text-[17px] text-[var(--terracotta)] md:mt-auto">
                     <span className="group-hover:underline">View this piece</span>{" "}
                     <span className="inline-block transition-transform duration-500 group-hover:translate-x-1.5">→</span>
                   </span>

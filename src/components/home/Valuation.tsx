@@ -29,7 +29,7 @@ export function Valuation() {
             <div className="arch relative aspect-[4/5]">
               <Image src={PHOTO.image} alt={`${PHOTO.name} in 22K gold`} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
             </div>
-            <p className="mt-3 text-center font-serif-display text-[14px] italic text-[var(--muted)]">{PHOTO.name}</p>
+            <p className="mt-3 text-center font-serif-display text-[14px] text-[var(--muted)]">{PHOTO.name}</p>
           </div>
 
           {/* The valuation, written out like the slip you receive */}

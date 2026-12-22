@@ -65,7 +65,7 @@ export function Showcase() {
                   setFilter(t.id);
                   setLimit(PAGE);
                 }}
-                className={`-mb-px shrink-0 cursor-pointer whitespace-nowrap border-b pb-3 font-serif-display text-[18px] italic transition-colors duration-300 md:text-[20px] ${
+                className={`-mb-px shrink-0 cursor-pointer whitespace-nowrap border-b pb-3 font-serif-display text-[18px] transition-colors duration-300 md:text-[20px] ${
                   selected
                     ? "border-[var(--terracotta)] text-[var(--terracotta)]"
                     : "border-transparent text-[var(--muted)] hover:text-[var(--ink)]"

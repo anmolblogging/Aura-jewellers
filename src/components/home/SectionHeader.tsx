@@ -3,7 +3,7 @@ import { Kicker } from "./Ornament";
 
 /**
  * The one section header used across the page: a terracotta kicker over an
- * italic title on the left, a short description on the right.
+ * upright title on the left, a short description on the right.
  */
 export function SectionHeader({
   title,

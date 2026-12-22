@@ -137,10 +137,10 @@ export function PriceStamp() {
         </div>
 
         <div className="mt-block flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--ivory)]/20 pt-8">
-          <p className="font-serif-display text-[22px] font-[300] italic text-[var(--ivory)]/85">
+          <p className="font-serif-display text-[22px] font-[300] text-[var(--ivory)]/85">
             Gold + making + stones + tax <span className="text-[var(--rose)]">= your price</span>
           </p>
-          <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="font-serif-display text-[20px] italic text-[var(--rose)] hover:underline">
+          <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="font-serif-display text-[20px] text-[var(--rose)] hover:underline">
             Ask for today&apos;s price →
           </a>
         </div>
