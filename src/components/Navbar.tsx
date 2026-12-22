@@ -7,11 +7,18 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
-import { CATEGORY_LABELS, PRODUCTS, SALON_INFO, enquireHref } from "@/lib/aura-data";
+import { SALON_INFO, enquireHref } from "@/lib/aura-data";
+import { DIAMOND_PIECES, pieceImage, pieceSubject } from "@/lib/diamond-data";
+
+/* Shown before anything is typed: a ring, earrings, a pendant and a ring with colour */
+const FEATURED = ["1H2A0782", "1H2A0410", "1H2A0316", "1H2A0846"]
+  .map((c) => DIAMOND_PIECES.find((p) => p.code === c))
+  .filter((p) => p !== undefined);
 
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "Collections", href: "/#shop" },
+  { label: "Diamond Guide", href: "/#four-cs" },
   { label: "About Us", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -45,7 +52,8 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
 /**
  * Site header for Ambar House Diamonds & Gemstones: a sticky band of warm cream
  * with the lotus wordmark on the left, spaced capitals and search on the right,
- * and a fine gold rule underneath. 92px tall from xl up (PageRail hangs from it).
+ * and a fine gold rule underneath, under a slim emerald strip linking to the
+ * gold house. 124px tall from xl up (PageRail hangs from it).
  */
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,6 +66,15 @@ export function Navbar() {
   return (
     <>
       <header className="sticky inset-x-0 top-0 z-50 border-b border-[var(--gold)]/40 bg-[var(--ivory)]/90 text-[var(--ink)] backdrop-blur-[10px]">
+        {/* The sister house: this is the diamond house; the gold house has its own site */}
+        <div className="h-8 bg-[var(--emerald)] text-[var(--ivory)]">
+          <div className="container-wide gutter flex h-full items-center justify-center gap-3 text-[10.5px] font-medium uppercase tracking-[0.2em] sm:justify-between">
+            <span className="hidden sm:inline">The diamond house of Ambar House</span>
+            <a href="https://ambarhouse.com" target="_blank" rel="noopener noreferrer" className="text-[var(--gold-soft)] transition-colors hover:text-[var(--ivory)]">
+              Visit Ambar House 22K Gold ↗
+            </a>
+          </div>
+        </div>
         <div className="container-wide gutter flex h-[76px] items-center justify-between gap-6 md:h-[84px] xl:h-[91px]">
           <CircleLink href="/" aria-label="Ambar House Diamonds & Gemstones, home" className="whitespace-nowrap">
             <Wordmark />
@@ -154,10 +171,10 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return PRODUCTS.slice(0, 4);
-    return PRODUCTS.filter((p) =>
-      `${p.name} ${p.note} ${CATEGORY_LABELS[p.category]}`.toLowerCase().includes(q),
-    ).slice(0, 8);
+    if (!q) return FEATURED;
+    return DIAMOND_PIECES.filter((p) =>
+      `${p.name} ${p.category} ${p.colour ? "coloured stones" : ""} diamond ${p.code}`.toLowerCase().includes(q),
+    ).slice(0, 12);
   }, [query]);
 
   useEffect(() => {
@@ -193,18 +210,18 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Ring, emerald, necklace…"
+                placeholder="Halo ring, studs, pendant…"
                 className="mt-3 block w-full bg-transparent font-serif-display text-[40px] leading-tight placeholder:text-[var(--muted-2)]/60 focus:outline-none md:text-[56px]"
               />
             </label>
 
             <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4 md:gap-x-8">
               {results.map((p) => (
-                <li key={p.name}>
-                  <CircleLink href={p.href} onTurn={onClose} className="group block">
+                <li key={p.code}>
+                  <a href={enquireHref(pieceSubject(p))} target="_blank" rel="noopener noreferrer" className="group block">
                     <div className="relative aspect-[4/5] overflow-hidden bg-[var(--champagne)]">
                       <Image
-                        src={p.image}
+                        src={pieceImage(p)}
                         alt={p.name}
                         fill
                         sizes="(min-width: 768px) 25vw, 50vw"
@@ -212,8 +229,8 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
                       />
                     </div>
                     <p className="mt-3 font-serif-display text-[19px] leading-snug">{p.name}</p>
-                    <p className="mt-1 text-[13px] text-[var(--muted-2)]">Price on request</p>
-                  </CircleLink>
+                    <p className="mt-1 text-[13px] text-[var(--muted-2)]">{p.colour ? "Diamonds & coloured stones" : "Diamonds"} · Ask on WhatsApp</p>
+                  </a>
                 </li>
               ))}
             </ul>

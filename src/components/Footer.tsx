@@ -5,6 +5,7 @@ import { Wordmark } from "./diamond/Ornaments";
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "Collections", href: "/#shop" },
+  { label: "Diamond Guide", href: "/#four-cs" },
   { label: "About Us", href: "/#about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -121,7 +122,12 @@ export function Footer() {
 
         <div className="flex flex-col items-center gap-2 border-t border-[var(--gold-soft)]/25 py-6 text-center text-[13px] text-[var(--ivory)]/60 md:flex-row md:justify-between md:text-left">
           <p>© {new Date().getFullYear()} Ambar House Diamonds &amp; Gemstones</p>
-          <p>A sister house to Ambar House 22K gold</p>
+          <p>
+            A sister house to{" "}
+            <a href="https://ambarhouse.com" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--gold-soft)]/60 underline-offset-4 hover:text-[var(--ivory)]">
+              Ambar House 22K Gold
+            </a>
+          </p>
         </div>
       </div>
     </footer>

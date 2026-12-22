@@ -30,7 +30,7 @@ const KINDS = [
 /** The collection by kind: three arched cards, each opening that part of the collection below. */
 export function Expressions() {
   return (
-    <section id="collections" className="relative scroll-mt-24 overflow-hidden pb-14 pt-10 md:pb-20 md:pt-14">
+    <section id="collections" className="relative scroll-mt-32 overflow-hidden pb-14 pt-10 md:pb-20 md:pt-14">
       <Sprig className="pointer-events-none absolute -left-2 top-[34%] hidden h-[220px] w-[110px] text-[var(--gold)]/70 lg:block" />
 
       <div className="container-wide gutter relative">

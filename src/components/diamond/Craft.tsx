@@ -7,7 +7,7 @@ import { Sprig } from "./Ornaments";
 /** Craftsmanship: the setter at work on the left, an emerald panel on the right. */
 export function DiamondCraft() {
   return (
-    <section id="about" className="scroll-mt-24 grid md:grid-cols-[49%_51%]">
+    <section id="about" className="scroll-mt-32 grid md:grid-cols-[49%_51%]">
       <div className="relative aspect-[498/180] md:aspect-auto md:min-h-[clamp(340px,30vw,440px)]">
         <Image
           src="/diamonds/craft.jpg"

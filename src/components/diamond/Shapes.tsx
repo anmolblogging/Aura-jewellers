@@ -50,7 +50,7 @@ const SHAPES: { name: string; note: string; d: string }[] = [
 /** Shop by shape: the eight classic cuts, each opening a WhatsApp enquiry, then the bespoke solitaire. */
 export function Shapes() {
   return (
-    <section id="shapes" className="scroll-mt-24 bg-[var(--bg-soft)] py-14 md:py-20">
+    <section id="shapes" className="scroll-mt-32 bg-[var(--bg-soft)] py-14 md:py-20">
       <div className="container-wide gutter">
         <TextRise className="text-center">
           <GemRule />

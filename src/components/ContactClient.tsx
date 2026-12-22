@@ -9,11 +9,11 @@ import { IMAGES, SALON_INFO, FAQS } from "@/lib/aura-data";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const INTEREST_OPTIONS = [
-  "Engagement rings",
-  "Fine jewellery",
-  "Watches",
-  "Bespoke commission",
-  "Care and repairs",
+  "Diamond engagement rings",
+  "Diamond earrings",
+  "Diamond necklaces and pendants",
+  "A bespoke solitaire",
+  "Care and resizing",
 ];
 
 const FIELD_BASE =
@@ -119,7 +119,7 @@ export function ContactClient() {
                   <dt className="t-kicker">What happens next</dt>
                   <dd className="mt-2 max-w-[400px] text-[15px] leading-relaxed text-[var(--muted)]">
                     We reply the same day to confirm a time. The pieces you asked about are laid
-                    out before you arrive, with today&apos;s gold rate.
+                    out before you arrive, with the details of every diamond.
                   </dd>
                 </div>
               </dl>

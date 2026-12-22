@@ -74,9 +74,9 @@ export function Collection() {
   const current = open === null ? null : items[open];
 
   return (
-    <section id="shop" className="relative scroll-mt-24 py-14 md:py-20">
+    <section id="shop" className="relative scroll-mt-32 py-14 md:py-20">
       {DIAMOND_CATEGORIES.map((c) => (
-        <span key={c.id} id={`shop-${c.id}`} className="absolute top-0 scroll-mt-24" aria-hidden="true" />
+        <span key={c.id} id={`shop-${c.id}`} className="absolute top-0 scroll-mt-32" aria-hidden="true" />
       ))}
 
       <div className="container-wide gutter">

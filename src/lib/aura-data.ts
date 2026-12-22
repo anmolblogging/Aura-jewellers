@@ -187,7 +187,7 @@ export const FAQS = [
   {
     question: "Can I order online and collect at the salon?",
     answer:
-      "Yes. Any piece can be reserved for private collection on Al Wasl Road, where our goldsmiths can also adjust sizing on the spot.",
+      "Yes. Any piece can be reserved for private collection on Al Wasl Road, where our jewellers can also adjust sizing on the spot.",
   },
   {
     question: "What if the ring does not fit?",
@@ -222,8 +222,8 @@ const WHATSAPP_NUMBER = "971500000186";
 
 export function enquireHref(subject?: string) {
   const text = subject
-    ? `Hello Ambar House, could you share today's price and details for the ${subject}?`
-    : "Hello Ambar House, I'd like to ask about a piece.";
+    ? `Hello Ambar House Diamonds, could you share the details and price for the ${subject}?`
+    : "Hello Ambar House Diamonds, I'd like to ask about a diamond piece.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
