@@ -1,13 +1,14 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Marquee } from "@/components/home/Marquee";
+import { Showcase } from "@/components/home/Showcase";
+import { Hero } from "@/components/vintage/Hero";
+import { About } from "@/components/vintage/About";
+import { Vault } from "@/components/vintage/Vault";
+import { PriceStamp } from "@/components/vintage/PriceStamp";
+import { Notes } from "@/components/vintage/Notes";
+import { Faq } from "@/components/vintage/Faq";
 import { Preloader } from "@/components/Preloader";
-import { DiamondHero } from "@/components/diamond/Hero";
-import { FourCs } from "@/components/diamond/FourCs";
-import { Shapes } from "@/components/diamond/Shapes";
-import { Expressions } from "@/components/diamond/Expressions";
-import { Collection } from "@/components/diamond/Collection";
-import { DiamondCraft } from "@/components/diamond/Craft";
-import { AmbarWoman } from "@/components/diamond/AmbarWoman";
 
 export default function HomePage() {
   return (
@@ -15,13 +16,14 @@ export default function HomePage() {
       <Preloader />
       <Navbar />
       <main className="flex-1">
-        <DiamondHero />
-        <FourCs />
-        <Shapes />
-        <Expressions />
-        <Collection />
-        <DiamondCraft />
-        <AmbarWoman />
+        <Hero />
+        <Marquee />
+        <About />
+        <Vault />
+        <Showcase />
+        <PriceStamp />
+        <Notes />
+        <Faq />
       </main>
       <Footer />
     </>

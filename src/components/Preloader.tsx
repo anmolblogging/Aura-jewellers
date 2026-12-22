@@ -109,7 +109,7 @@ export function Preloader() {
           className="preloader-sub"
           style={{ animationDelay: `${SUB_AT}s` }}
         >
-          DIAMONDS &amp; GEMSTONES
+          HANDCRAFTED · 22K GOLD · HALLMARKED
         </text>
       </svg>
     </div>
