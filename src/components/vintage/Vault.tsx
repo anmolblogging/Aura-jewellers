@@ -1,54 +1,47 @@
 import Image from "next/image";
-import { productByName } from "@/lib/aura-data";
+import { productByName, rupees } from "@/lib/aura-data";
 import { CircleLink } from "../CircleLink";
 import { TextRise } from "../home/Motion";
 
+const piece = (name: string, meta: string, story: string) => {
+  const product = productByName(name);
+  return { product, meta, title: name, story, pairs: `${rupees(product.now)} · was ${rupees(product.was)}` };
+};
+
 const PIECES = [
-  {
-    product: productByName("Chandelier Drop Diamond Set"),
-    meta: "Set · Necklace and earrings · Diamonds",
-    title: "Chandelier Drop Set",
-    story:
-      "The piece a wedding look is built around. Pear-cut green stones and diamonds along a fine chain, gathering into a small chandelier drop, with earrings to match.",
-    pairs: "A diamond bangle, a halo ring",
-  },
-  {
-    product: productByName("Oval Halo Ring"),
-    meta: "Ring · Halo · Diamonds and emerald",
-    title: "Oval Halo Ring",
-    story:
-      "A green centre stone held in a crown of small diamonds, on a split band paved on both rows. Bright enough for an evening, quiet enough to wear every day.",
-    pairs: "Diamond studs, a fine tennis bracelet",
-  },
-  {
-    product: productByName("Round Halo Studs"),
-    meta: "Earrings · Studs · Diamonds",
-    title: "Round Halo Studs",
-    story:
-      "A round diamond ringed by a halo of smaller ones, so the pair looks larger than its carat weight. The studs most often asked for, alone or with a set.",
-    pairs: "Any diamond pendant, a pavé band",
-  },
-  {
-    product: productByName("Blue Bloom Diamond Set"),
-    meta: "Set · Necklace and earrings",
-    title: "Blue Bloom Set",
-    story:
-      "A floral pendant of deep blue stones framed in diamonds, on a fine chain, with the earrings to match. For receptions, festivals and the days after the wedding.",
-    pairs: "Slim diamond bangles, a single ring",
-  },
+  piece(
+    "Royal Tea Service",
+    "SRV-01 · Serveware · Three-piece hallmarked set",
+    "Made years ago in solid 925 sterling silver at our own benches, and kept in the vault since, so it reaches you as it left the workshop.",
+  ),
+  piece(
+    "Radha Krishna Idol",
+    "DIV-03 · Divinity · Chased solid bullion",
+    "Chased by hand at the bench with hammer and punch, for the home shrine. Kept in cedar and flannel since the day it was made.",
+  ),
+  piece(
+    "Horseshoe Photo Frame & Desk Clock",
+    "DEC-02 · Art & Decor · Five-light ornate casting",
+    "Hallmarked, assayed and recorded in our ledger. Nothing plated, nothing hollow, and priced at what it cost us then.",
+  ),
+  piece(
+    "Victorian Spirit Kettle",
+    "SRV-03 · Serveware · Lion head handle accents",
+    "Ships fully insured, with its certificate of authenticity and presentation box. Once it's gone, it won't be restocked at this price.",
+  ),
 ];
 
 
 const num = (n: number) => String(n).padStart(2, "0");
 
-/** Favourite pieces, as cards that stack one over another while scrolling. */
+/** Pieces from the Vault Release, as cards that stack one over another while scrolling. */
 export function Vault() {
   return (
     <section id="vault" className="framer-paper scroll-mt-20 section-y">
       <div className="container-site gutter">
         <TextRise>
-          <p className="t-kicker">Signature pieces</p>
-          <h2 className="t-h2 mt-4">Favourites from the house</h2>
+          <p className="t-kicker">The Vault Release</p>
+          <h2 className="t-h2 mt-4">Crafted earlier. Priced then.</h2>
         </TextRise>
 
         <ol className="mt-head">
@@ -80,7 +73,7 @@ export function Vault() {
                   <h3 className="mt-3 ital-display text-[36px] leading-[1.02] md:text-[48px]">{p.title}</h3>
                   <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.6] text-[var(--muted)]">{p.story}</p>
                   <p className="mt-6 border-t border-[var(--gold)]/40 pt-4 text-[13px] text-[var(--muted)]">
-                    <span className="t-label mr-3 text-[var(--muted-2)]">Wear with</span>
+                    <span className="t-label mr-3 text-[var(--muted-2)]">Vault price</span>
                     {p.pairs}
                   </p>
                   <span className="mt-5 font-serif-display text-[17px] text-[var(--terracotta)] md:mt-auto">

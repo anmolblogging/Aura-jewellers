@@ -81,7 +81,7 @@ export function Preloader() {
     <div
       data-state={state}
       role="status"
-      aria-label="Loading Ambar House"
+      aria-label="Loading Fraser & Hawes"
       className="preloader fixed inset-0 z-[90] grid place-items-center bg-[var(--terracotta)]"
     >
       <div aria-hidden="true" className="preloader-grain absolute inset-0" />
@@ -109,7 +109,7 @@ export function Preloader() {
           className="preloader-sub"
           style={{ animationDelay: `${SUB_AT}s` }}
         >
-          DIAMONDS &amp; GEMSTONES
+          SILVERSMITHS SINCE 1869
         </text>
       </svg>
     </div>

@@ -1,4 +1,4 @@
-import { enquireHref } from "@/lib/aura-data";
+import { CircleLink } from "../CircleLink";
 
 /* Line drawings in the manner of an old jeweller's catalogue: rose line, gold accents */
 const ROSE = "#dda9a2";
@@ -77,34 +77,34 @@ function Seal() {
 const PARTS = [
   {
     art: Kundan,
-    title: "Centre diamond",
-    text: "The main stone, priced on its own four C's: carat, cut, colour and clarity. The finer the grade, the rarer the stone.",
-    lines: ["Carat & cut", "Colour & clarity", "Graded one by one"],
+    title: "Chased by hand",
+    text: "Shaped and detailed at the bench with hammer and punch. No machine stamping, no die-casting in bulk.",
+    lines: ["Hammer & punch", "One piece at a time", "At our own benches"],
   },
   {
     art: Paisley,
-    title: "Accent diamonds",
-    text: "The small diamonds of the halo and the pavé, counted stone by stone and matched so they sparkle as one.",
-    lines: ["Total carat weight", "Matched for sparkle", "Counted stone by stone"],
+    title: "Solid 925 sterling",
+    text: "Every piece is hallmarked and assayed. Nothing plated, nothing hollow.",
+    lines: ["Assay hallmarked", "Nothing plated", "Nothing hollow"],
   },
   {
     art: Scales,
-    title: "Gemstones & setting",
-    text: "Emeralds, rubies or sapphires where the design has them, and the hand-set mount that holds every stone in place.",
-    lines: ["Coloured stones, if any", "Claws & pavé, set by hand", "18K yellow, white or rose"],
+    title: "Stored, not displayed",
+    text: "Kept in cedar and flannel since the day it was made, so the surface is as it left the workshop.",
+    lines: ["Cedar & flannel", "Never on display", "As it left the workshop"],
   },
   {
     art: Seal,
-    title: "Certificate & total",
-    text: "The diamond certificate comes with the piece. Tax as set by law, then one total, sent to you on WhatsApp the same day.",
-    lines: ["Diamond certificate", "Applicable tax", "Same-day reply"],
+    title: "The presentation box",
+    text: "Ships fully insured, with its certificate of authenticity, in our velvet-lined presentation case.",
+    lines: ["Certificate of authenticity", "Fully insured", "Velvet & cedar casing"],
   },
 ];
 
 
 
 /**
- * How a diamond is priced, as a dark catalogue page: four parts of the sum, each
+ * A legacy of art in silver, as a dark catalogue page: four parts of the craft, each
  * with its own small line drawing, ruled off like columns in a ledger.
  */
 export function PriceStamp() {
@@ -113,14 +113,14 @@ export function PriceStamp() {
       <div className="container-site gutter">
         <div className="grid gap-5 md:grid-cols-12 md:items-end md:gap-x-[var(--grid-x)]">
           <div className="md:col-span-8">
-            <p className="t-kicker text-[var(--rose)]">The price guide</p>
+            <p className="t-kicker text-[var(--rose)]">How we make it</p>
             <h2 className="ital-display mt-4 text-[clamp(40px,5.4vw,76px)] leading-[1]">
-              How a diamond is priced
+              A legacy of art in silver
             </h2>
           </div>
           <p className="max-w-[44ch] text-[16px] leading-[1.6] text-[var(--ivory)]/70 md:col-span-4 md:pb-2">
-            No two diamonds are alike, so prices aren&apos;t printed here. Ask about any piece and we
-            reply with its price, every stone listed with its grade.
+            For over 150 years we&apos;ve worked the same way: slowly, by hand, one piece at a time.
+            The methods haven&apos;t changed much, and we don&apos;t want them to.
           </p>
         </div>
 
@@ -143,11 +143,11 @@ export function PriceStamp() {
 
         <div className="mt-block flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--ivory)]/20 pt-8">
           <p className="font-serif-display text-[22px] font-[300] text-[var(--ivory)]/85">
-            Diamonds + gemstones + setting + certificate <span className="text-[var(--rose)]">= your price</span>
+            Once these are gone, <span className="text-[var(--rose)]">they&apos;re gone.</span>
           </p>
-          <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="font-serif-display text-[20px] text-[var(--rose)] hover:underline">
-            Ask for a price →
-          </a>
+          <CircleLink href="/#shop" className="font-serif-display text-[20px] text-[var(--rose)] hover:underline">
+            Shop the collection →
+          </CircleLink>
         </div>
       </div>
     </section>

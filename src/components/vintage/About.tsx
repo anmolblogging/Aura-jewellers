@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { CircleLink } from "../CircleLink";
-import { productByName } from "@/lib/aura-data";
 import { TextRise } from "../home/Motion";
 
-const PHOTO = productByName("Oval Halo Ring");
 
 const PROMISES = [
-  { n: "१", title: "Made by hand", copy: "Every diamond set by hand by our setters, in 18 karat gold, and checked under the loupe before it leaves." },
-  { n: "२", title: "Priced in the open", copy: "Carat, colour, clarity, the gold and the making charge, written out for you on WhatsApp." },
-  { n: "३", title: "Looked after", copy: "Bring any piece back to the salon for cleaning and a check of every setting, whenever you like." },
+  { n: "१", title: "Crafted earlier", copy: "Fraser & Hawes crafted these pieces years ago, before silver's recent rise in market value. Every gram of solid 925 bullion was cast and hand-chased at historical metal rates." },
+  { n: "२", title: "Never sold", copy: "Preserved securely in sealed velvet and cedar casings within our private vault. Never displayed in commercial retail turnover or subjected to surface wear." },
+  { n: "३", title: "Released now", copy: "Rather than recalculating at modern inflated market valuations, we pass that original silver advantage directly on to our collectors with up to 50% benefit." },
 ];
 
 /** A gold chain of loops strung with small beads, drawn as one line */
@@ -39,17 +37,17 @@ export function About() {
       <div className="container-site gutter">
         <div className="grid items-center gap-[var(--block-gap)] md:grid-cols-[1.1fr_0.9fr]">
           <TextRise>
-            <p className="t-kicker">Craftsmanship</p>
-            <h2 className="t-h2 mt-4">Crafted with intention.</h2>
+            <p className="t-kicker">Our story</p>
+            <h2 className="t-h2 mt-4">How these pieces came to be here</h2>
 
             <div className="t-body mt-6 max-w-[600px] space-y-5">
               <p>
-                Every piece begins with an appreciation for detail. From the placement of every stone to the balance of colour, proportion and form, each element is carefully considered.
+                We made these pieces years ago, before silver&apos;s price rise, and kept them in our vault. Now we&apos;re passing that on, with up to 50% off, until 31 October.
               </p>
               <p>
-                Each one is set by hand by our jewellers. Most designs can be changed for you, a larger centre stone, white gold instead of yellow, or a coloured stone among the diamonds, and we tell you how long it will take before you decide. Come and see them at the salon on Al Wasl Road, or{" "}
+                Every piece is solid 925 sterling silver, chased by hand, hallmarked and recorded in our ledger before it leaves us. No restocks at this price: once these are gone, they&apos;re gone. Something we haven&apos;t covered?{" "}
                 <CircleLink href="/contact" className="text-[var(--terracotta)] underline decoration-[var(--terracotta)]/40 underline-offset-4 hover:decoration-[var(--terracotta)]">
-                  ask us anything
+                  Write to us
                 </CircleLink>
                 .
               </p>
@@ -64,7 +62,7 @@ export function About() {
           <div className="mx-auto w-full max-w-[420px] rounded-t-full border border-[var(--gold)]/60 bg-[var(--rose)] p-[14px]">
             <div className="rounded-t-full border border-[var(--gold)]/80 p-[3px]">
               <div className="arch relative aspect-[3/3.75]">
-                <Image src={PHOTO.image} alt={PHOTO.name} fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover" />
+                <Image src="/silver/heritage_workshop.jpg" alt="The Fraser & Hawes workshop" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover" />
               </div>
             </div>
           </div>

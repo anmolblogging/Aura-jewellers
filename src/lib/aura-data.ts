@@ -174,53 +174,38 @@ export const SALON_INFO = {
   email: "salon@aura.ae",
   emailHref: "mailto:salon@aura.ae",
   whatsappHref:
-    "https://wa.me/971500000186?text=Hello%20Ambar%20House%2C%20I%27d%20like%20to%20ask%20about%20a%20piece.",
+    "https://wa.me/971500000186?text=Hello%20Fraser%20%26%20Hawes%2C%20I%27d%20like%20to%20ask%20about%20a%20piece.",
   mapsHref: "https://maps.google.com/?q=Al+Wasl+Road+Jumeirah+1+Dubai",
 };
 
-export const FAQS = [
-  {
-    question: "Do I need an appointment?",
-    answer:
-      "No, the salon is open to walk in. An appointment lets us prepare pieces for you and keep the room private.",
-  },
-  {
-    question: "Can I order online and collect at the salon?",
-    answer:
-      "Yes. Any piece can be reserved for private collection on Al Wasl Road, where our jewellers can also adjust sizing on the spot.",
-  },
-  {
-    question: "What if the ring does not fit?",
-    answer:
-      "Complimentary resizing is included for every ring made by Ambar House. Most adjustments are completed in our workshop within three days.",
-  },
-  {
-    question: "Do you ship outside the UAE?",
-    answer:
-      "We arrange insured courier delivery worldwide, accompanied by GIA certificates and Dubai hallmark documentation.",
-  },
-];
+
 
 /* ------------------------------------------------------------------ */
-/*  Diamond catalogue. Product photography is the client's own.       */
+/*  The Vault Release: silver made years ago, priced as it was then.  */
 /* ------------------------------------------------------------------ */
 
 const WHATSAPP_NUMBER = "971500000186";
 
 export function enquireHref(subject?: string) {
   const text = subject
-    ? `Hello Ambar House, could you share the diamond details and price for the ${subject}?`
-    : "Hello Ambar House, I'd like to ask about a diamond piece.";
+    ? `Hello Fraser & Hawes, I'd like to ask about the ${subject} from the Vault Release.`
+    : "Hello Fraser & Hawes, I'd like to ask about a piece from the Vault Release.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-export type Category = "necklaces" | "earrings" | "rings";
+export type Category = "divinity" | "decor" | "serveware" | "accessories";
 
 export type Product = {
   name: string;
   image: string;
   category: Category;
+  /** The piece's provenance line */
   note: string;
+  /** Piece number, e.g. DIV-01 */
+  code: string;
+  /** Original price and Vault Release price, in rupees */
+  was: number;
+  now: number;
   /** The piece's own page */
   href: string;
 };
@@ -228,186 +213,52 @@ export type Product = {
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const setSlug = (name: string) => `${slugify(name)}-set`;
+/** ₹ in the Indian grouping, e.g. ₹1,20,000 */
+export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/*
- * Diamond necklace and earring sets photographed on the bust, one card per
- * photograph. Files live in public/products/sets/set-N/NN.jpg.
- */
-type View =
-  | "set" | "set-white"
-  | "necklace" | "necklace-side" | "necklace-close" | "necklace-white" | "necklace-angled"
-  | "earrings" | "earrings-close";
+type Item = Omit<Product, "href"> & { extra?: string };
 
-const VIEW: Record<View, { label: (n: string) => string; category: Category; note: string }> = {
-  "set":             { label: (n) => `${n} Diamond Set`,          category: "necklaces", note: "Diamond necklace with matching earrings" },
-  "set-white":       { label: (n) => `${n} Necklace & Earrings`,  category: "necklaces", note: "The full set, laid flat" },
-  "necklace":        { label: (n) => `${n} Diamond Necklace`,     category: "necklaces", note: "Shown on the bust" },
-  "necklace-side":   { label: (n) => `${n} Necklace, Side View`,  category: "necklaces", note: "Seen from the side" },
-  "necklace-close":  { label: (n) => `${n} Necklace, Close View`, category: "necklaces", note: "A closer look on the bust" },
-  "necklace-white":  { label: (n) => `${n} Necklace Detail`,      category: "necklaces", note: "Every diamond, up close" },
-  "necklace-angled": { label: (n) => `${n} Necklace, Angled`,     category: "necklaces", note: "The drape, from an angle" },
-  "earrings":        { label: (n) => `${n} Diamond Earrings`,     category: "earrings",  note: "The matching pair" },
-  "earrings-close":  { label: (n) => `${n} Earrings Detail`,      category: "earrings",  note: "The pair, up close" },
-};
+const S = (
+  category: Category,
+  code: string,
+  name: string,
+  was: number,
+  now: number,
+  note: string,
+  file: string,
+  extra?: string,
+): Item => ({ category, code, name, was, now, note, image: `/silver/products/${file}.jpg`, extra });
 
-/* What each photograph in a set's folder shows, in file order */
-const SETS: { name: string; views: View[] }[] = [
-  { name: "Cascade Drop",    views: ["set", "set-white", "necklace", "earrings", "necklace-white"] },
-  { name: "Petal Halo",      views: ["set", "set-white", "necklace", "necklace-side", "necklace-white", "necklace-angled"] },
-  { name: "Geometric Drop",  views: ["set", "set-white", "necklace", "earrings", "necklace-white", "earrings-close"] },
-  { name: "Twin Drop",       views: ["set", "set-white", "necklace", "necklace-side", "necklace-angled", "necklace-white"] },
-  { name: "Leaf Garland",    views: ["set", "set-white", "necklace", "necklace-side", "earrings", "necklace-white"] },
-  { name: "Chandelier Drop", views: ["set", "set-white", "earrings", "necklace", "necklace-side", "necklace-close", "necklace-angled", "necklace-white", "earrings-close"] },
-  { name: "Blue Bloom",      views: ["set", "set-white", "necklace-side", "earrings", "necklace-white", "earrings-close", "necklace-angled"] },
-  { name: "Ribbon Swirl",    views: ["set", "set-white", "earrings", "necklace", "necklace-angled", "necklace-white", "earrings-close"] },
+const CATALOGUE: Item[] = [
+  S("divinity", "DIV-01", "Ornate Silver Ganesha", 45000, 22500, "Calcutta Assay • 925 Sterling", "silver-ganesha", "silver-ganesha"),
+  S("divinity", "DIV-02", "Silver Mandir with Glass Panels", 60000, 30000, "Victorian Engraved Border", "silver-mandir", "silver-mandir"),
+  S("divinity", "DIV-03", "Radha Krishna Idol", 75000, 37500, "Chased Solid Bullion", "radha-krishna", "radha-krishna"),
+  S("divinity", "DIV-04", "Antique Silver Ganesha", 55000, 27500, "Hand-Burnished Archive Piece", "silver-ganesha-antique"),
+  S("decor", "DEC-01", "Victorian Silver Vase", 85000, 42500, "London Hallmarked Masterwork", "silver-vase"),
+  S("decor", "DEC-02", "Horseshoe Photo Frame & Desk Clock", 120000, 60000, "Five-Light Ornate Casting", "horseshoe-frame", "horseshoe-frame"),
+  S("decor", "DEC-04", "Engraved Polo Trophy", 32000, 16000, "Velvet Backed Sterling Mount", "polo-trophy", "polo-trophy"),
+  S("decor", "DEC-05", "Engraved Silver Urn", 98000, 49000, "Geometric Pierced Border", "engraved-urn"),
+  S("serveware", "SRV-01", "Royal Tea Service", 150000, 75000, "Three-Piece Hallmarked Set", "tea-service"),
+  S("serveware", "SRV-02", "Gilt-Lined Decanter & Beakers", 48000, 24000, "Heavy Gauge Mirror Polish", "decanter-beakers", "silver-barware"),
+  S("serveware", "SRV-03", "Victorian Spirit Kettle", 95000, 47500, "Lion Head Handle Accents", "spirit-kettle", "silver-kettle"),
+  S("accessories", "ACC-01", "Silver Desk Clock", 42000, 21000, "Barleycorn Engraved Pattern", "desk-clock"),
 ];
 
-/* Only the opening shot of each set goes in the showroom; the rest are on the set's own page */
-const SET_PRODUCTS: Product[] = SETS.map((s, si) => ({
-  name: VIEW.set.label(s.name),
-  image: `/products/sets/set-${si + 1}/01.jpg`,
-  category: "necklaces",
-  note: VIEW.set.note,
-  href: `/pieces/${setSlug(s.name)}`,
-}));
-
-/*
- * The diamond shoot ("Ambar Daimond Photos"), served from public/products/diamonds.
- * Each piece keeps its photo code (1H2A…) so these descriptive names can be
- * replaced with the house's own names or style numbers. `colour` marks pieces
- * set with coloured stones alongside the diamonds.
- */
-type CatalogueItem = Omit<Product, "href"> & { code: string };
-
-const D = (category: Category) => (code: string, name: string, colour?: boolean): CatalogueItem => ({
-  code,
-  name,
-  category,
-  image: `/products/diamonds/${code}.jpg`,
-  note: colour ? "Diamonds with coloured stones" : "Diamonds",
-});
-const E = D("earrings");
-const N = D("necklaces");
-const R = D("rings");
-
-const CATALOGUE: CatalogueItem[] = [
-  // Earrings
-  E("1H2A0264", "Floral Cluster Studs"),
-  E("1H2A0270", "Openwork Bloom Studs"),
-  E("1H2A0275", "Geometric Drop Earrings"),
-  E("1H2A0279", "Petal Cluster Studs"),
-  E("1H2A0280", "Fan Studs"),
-  E("1H2A0284", "Butterfly Studs"),
-  E("1H2A0287", "Triangle Studs"),
-  E("1H2A0294", "Leaf Vine Studs"),
-  E("1H2A0296", "Twin Flower Studs"),
-  E("1H2A0301", "Square Huggies"),
-  E("1H2A0303", "Flower Drop Earrings"),
-  E("1H2A0363", "Rose Petal Studs", true),
-  E("1H2A0370", "Emerald-Cut Halo Studs", true),
-  E("1H2A0374", "Square Cluster Studs"),
-  E("1H2A0386", "Clover Studs", true),
-  E("1H2A0401", "Spray Cluster Earrings"),
-  E("1H2A0410", "Round Halo Studs"),
-  E("1H2A0424", "Pear Drop Studs", true),
-  E("1H2A0429", "Swirl Studs", true),
-  E("1H2A0438", "Heart Studs", true),
-  E("1H2A0466", "Pavé Huggie Hoops"),
-  E("1H2A0471", "Sunray Studs"),
-  E("1H2A0477", "Rectangle Drop Earrings"),
-  E("1H2A0719", "Leaf Climber Earrings"),
-  E("1H2A0726", "Triangle Drop Earrings"),
-  E("1H2A0730", "Scroll Drop Earrings"),
-
-  // Pendants and pendant sets
-  N("1H2A0308", "Ribbon Pendant Set"),
-  N("1H2A0310", "Heart Station Necklace"),
-  N("1H2A0316", "Swan Pendant Set"),
-
-  // Rings
-  R("1H2A0324", "Halo Cocktail Ring", true),
-  R("1H2A0342", "Marquise Leaf Ring"),
-  R("1H2A0343", "Bow Cocktail Ring", true),
-  R("1H2A0347", "Starburst Bar Ring", true),
-  R("1H2A0354", "Sunburst Cocktail Ring", true),
-  R("1H2A0461", "Blossom Cocktail Ring", true),
-  R("1H2A0472", "Cage Ring"),
-  R("1H2A0475", "Bouquet Ring", true),
-  R("1H2A0492", "Open Petal Ring"),
-  R("1H2A0501", "Crossover Pavé Ring"),
-  R("1H2A0503", "Braided Band"),
-  R("1H2A0507", "Twisted Band"),
-  R("1H2A0510", "Leaf Crest Ring"),
-  R("1H2A0516", "Petite Leaf Ring"),
-  R("1H2A0520", "Wrap Ring"),
-  R("1H2A0528", "Vine Ring", true),
-  R("1H2A0530", "Fern Ring", true),
-  R("1H2A0533", "Marquise Pavé Ring"),
-  R("1H2A0551", "Arrow Ring"),
-  R("1H2A0554", "Flower Swirl Ring"),
-  R("1H2A0559", "Pear Halo Ring", true),
-  R("1H2A0574", "Twin Pear Ring"),
-  R("1H2A0585", "Open Cuff Ring", true),
-  R("1H2A0587", "Leaf Accent Ring", true),
-  R("1H2A0594", "Cluster Bloom Ring"),
-  R("1H2A0600", "Star Wave Ring"),
-  R("1H2A0609", "Pear Cluster Ring"),
-  R("1H2A0616", "Baguette Bar Ring"),
-  R("1H2A0618", "Pavé Chevron Ring"),
-  R("1H2A0625", "Geometric Open Ring"),
-  R("1H2A0637", "Bypass Ring"),
-  R("1H2A0644", "Feather Ring"),
-  R("1H2A0652", "Butterfly Ring"),
-  R("1H2A0657", "Bubble Band"),
-  R("1H2A0668", "Spiral Ring"),
-  R("1H2A0669", "Twin Heart Ring", true),
-  R("1H2A0678", "Petal Twist Ring", true),
-  R("1H2A0681", "Knot Ring"),
-  R("1H2A0687", "Bow Ring"),
-  R("1H2A0689", "Chevron Halo Ring"),
-  R("1H2A0696", "Double-Row Band"),
-  R("1H2A0699", "Pavé Band"),
-  R("1H2A0706", "Leaf Bypass Ring", true),
-  R("1H2A0707", "Single Leaf Ring", true),
-  R("1H2A0715", "Star Bypass Ring"),
-  R("1H2A0782", "Oval Cluster Ring"),
-  R("1H2A0784", "Oval Pavé Ring"),
-  R("1H2A0790", "Starburst Ring"),
-  R("1H2A0793", "Heart Knot Ring"),
-  R("1H2A0799", "Oval Halo Ring", true),
-  R("1H2A0801", "Three-Row Oval Ring", true),
-  R("1H2A0805", "Swirl Bypass Ring"),
-  R("1H2A0808", "Triple-Row Pavé Band"),
-  R("1H2A0813", "Station Band"),
-  R("1H2A0823", "Pear Bypass Ring", true),
-  R("1H2A0829", "Rose Cluster Ring", true),
-  R("1H2A0832", "Cushion Cocktail Ring", true),
-  R("1H2A0838", "Forget-me-not Ring", true),
-  R("1H2A0843", "Twin Flower Bypass Ring", true),
-  R("1H2A0846", "Garden Cluster Ring", true),
-  R("1H2A0852", "Garden Cocktail Ring", true),
-  R("1H2A0853", "Blossom Spray Ring", true),
-  R("1H2A0859", "Wild Garden Ring", true),
-  R("1H2A0867", "Cascade Ring", true),
-];
-
-/* Necklaces, earrings and rings taken in turn, so the showroom opens on variety */
+/* The categories taken in turn, so the collection opens on variety */
 function interleave<T extends { category: Category }>(items: T[]) {
-  const order: Category[] = ["necklaces", "earrings", "rings"];
+  const order: Category[] = ["divinity", "decor", "serveware", "accessories"];
   const groups = order.map((c) => items.filter((p) => p.category === c));
   const out: T[] = [];
   for (let i = 0; out.length < items.length; i++) groups.forEach((g) => g[i] && out.push(g[i]));
   return out;
 }
 
-export const PRODUCTS: Product[] = interleave([
-  ...SET_PRODUCTS,
-  ...CATALOGUE.map(({ code: _code, ...p }) => ({ ...p, href: `/pieces/${slugify(p.name)}` })),
-]);
+export const PRODUCTS: Product[] = interleave(
+  CATALOGUE.map((p) => ({ name: p.name, image: p.image, category: p.category, note: p.note, code: p.code, was: p.was, now: p.now, href: `/pieces/${slugify(p.name)}` })),
+);
 
 /* ------------------------------------------------------------------ */
-/*  Pieces: one page each. A set's photographs share one page.        */
+/*  Pieces: one page each.                                            */
 /* ------------------------------------------------------------------ */
 
 export type Piece = {
@@ -416,56 +267,40 @@ export type Piece = {
   category: Category;
   note: string;
   isSet: boolean;
-  /** The photo code from the shoot, for pieces from it */
   code?: string;
+  was: number;
+  now: number;
   images: { src: string; caption: string }[];
 };
 
-export const PIECES: Piece[] = [
-  ...SETS.map((s, si) => ({
-    slug: setSlug(s.name),
-    name: `${s.name} Diamond Set`,
-    category: "necklaces" as const,
-    note: "Diamond necklace with matching earrings",
-    isSet: true,
-    images: s.views.map((v, i) => ({
-      src: `/products/sets/set-${si + 1}/${String(i + 1).padStart(2, "0")}.jpg`,
-      caption: VIEW[v].note,
-    })),
-  })),
-  ...CATALOGUE.map((p) => ({
-    slug: slugify(p.name),
-    name: p.name,
-    category: p.category,
-    note: p.note,
-    isSet: false,
-    code: p.code,
-    images: [{ src: p.image, caption: p.note }],
-  })),
-];
+export const PIECES: Piece[] = CATALOGUE.map((p) => ({
+  slug: slugify(p.name),
+  name: p.name,
+  category: p.category,
+  note: p.note,
+  isSet: false,
+  code: p.code,
+  was: p.was,
+  now: p.now,
+  images: [
+    { src: p.image, caption: p.note },
+    ...(p.extra ? [{ src: `/silver/artifacts/${p.extra}.jpg`, caption: "From the vault" }] : []),
+  ],
+}));
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.slug === slug);
 
 /** What we can say of every piece in a category, true of each one. */
+const STORY =
+  "We made this piece years ago, when silver cost much less, and kept it in our vault in cedar and flannel. It is priced at what it cost us then, not at today's silver price. Every piece is chased by hand, hallmarked and recorded in our ledger before it leaves us.";
+const CARE = "Store it in its flannel wrap when not on display, and polish with a soft, dry cloth.";
+const RETURNS = "Returns within 30 days, with our lifetime workshop warranty";
+
 export const CATEGORY_NOTES: Record<Category, { story: string; wear: string; fit: string }> = {
-  necklaces: {
-    story:
-      "Diamonds set by hand, each one chosen for its sparkle before it is placed. Ask us for the carat weight, colour and clarity of the stones in this piece.",
-    wear: "On its own for an evening, or with the matching earrings for a wedding or reception.",
-    fit: "The chain length can be adjusted at the salon",
-  },
-  earrings: {
-    story:
-      "Diamonds set by hand and matched as a pair, so both catch the light the same way. Ask us for the carat weight and grading of the stones.",
-    wear: "Every day on their own, or with a pendant from the same line.",
-    fit: "Ask us about backs and adjustments",
-  },
-  rings: {
-    story:
-      "Diamonds set by hand, the claws and pavé checked under a loupe before the ring leaves the workshop. Ask us for the details of every stone.",
-    wear: "On its own, or stacked with a slim diamond band.",
-    fit: "Resized at the salon if it does not fit",
-  },
+  divinity: { story: STORY, wear: CARE, fit: RETURNS },
+  decor: { story: STORY, wear: CARE, fit: RETURNS },
+  serveware: { story: STORY, wear: CARE, fit: RETURNS },
+  accessories: { story: STORY, wear: CARE, fit: RETURNS },
 };
 
 export const productByName = (name: string) => {
@@ -475,16 +310,18 @@ export const productByName = (name: string) => {
 };
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  necklaces: "Necklaces & Sets",
-  earrings: "Earrings",
-  rings: "Rings",
+  divinity: "Divinity",
+  decor: "Art & Decor",
+  serveware: "Serveware",
+  accessories: "Accessories",
 };
 
 /** A line for each category, shown under the showroom tabs and on its collection page */
 export const CATEGORY_BLURBS: Record<Category, string> = {
-  rings: "Elegant forms designed to bring together brilliance, colour and individuality.",
-  earrings: "From refined silhouettes to intricate designs, created to add a touch of brilliance to every occasion.",
-  necklaces: "Delicate compositions where diamonds and gemstones take centre stage.",
+  divinity: "Idols and a mandir in solid sterling silver, made for the home shrine.",
+  decor: "Vases, frames, trophies and urns to keep for generations.",
+  serveware: "Tea services, decanters and kettles for the table.",
+  accessories: "Smaller pieces for the desk and the dresser.",
 };
 
 /** The showroom page: every piece, or one category */
@@ -492,9 +329,10 @@ export const collectionHref = (c: Category | "all") => (c === "all" ? "/showroom
 
 /** Category index on the home page: one lead image per category. */
 export const CATEGORY_INDEX: { id: Category; blurb: string; image: string }[] = [
-  { id: "necklaces", blurb: "Diamond necklaces, pendants and matching sets", image: "/products/sets/set-1/01.jpg" },
-  { id: "earrings", blurb: "Diamond studs, huggies and drops", image: "/products/diamonds/1H2A0370.jpg" },
-  { id: "rings", blurb: "Solitaire-style, halo, cocktail rings and bands", image: "/products/diamonds/1H2A0799.jpg" },
+  { id: "divinity", blurb: "Idols and a mandir for the home shrine", image: "/silver/categories/divinity.jpg" },
+  { id: "decor", blurb: "Vases, frames, trophies and urns", image: "/silver/categories/decor.jpg" },
+  { id: "serveware", blurb: "Tea services, decanters and kettles", image: "/silver/categories/serveware.jpg" },
+  { id: "accessories", blurb: "Smaller pieces for the desk and the dresser", image: "/silver/categories/accessories.jpg" },
 ];
 
 export const NAV_CATEGORIES = CATEGORY_INDEX.map((c) => ({
@@ -503,8 +341,8 @@ export const NAV_CATEGORIES = CATEGORY_INDEX.map((c) => ({
 }));
 
 /*
- * PLACEHOLDER testimonials, written to show the layout. Replace every entry
- * with a real customer's words (and their permission) before going live.
+ * The gifting book: each spread pairs a line from the Gifting section with
+ * a piece from the vault.
  */
 export const TESTIMONIALS: {
   quote: string;
@@ -514,79 +352,69 @@ export const TESTIMONIALS: {
 }[] = [
   {
     quote:
-      "I wanted a ring that felt like mine, not one from a window. They laid out three oval stones side by side and let me choose the one that caught the light best. I still look at it on the train.",
-    name: "Priya R.",
-    detail: "Engagement, Sharjah",
-    piece: "Oval Halo Ring",
+      "Any piece from the Vault can be wrapped for the occasion: our presentation box, a silk ribbon, a hand-pressed wax seal, and a note written out by our calligrapher.",
+    name: "Gift wrapping",
+    detail: "Weddings and anniversaries",
+    piece: "Victorian Silver Vase",
   },
   {
     quote:
-      "I asked about the earrings on a Tuesday evening and had the diamond details and the price before I'd finished dinner. No pressure to come in. We came in anyway.",
-    name: "Faisal and Noor",
-    detail: "Anniversary gift",
-    piece: "Round Halo Studs",
+      "Every piece is hallmarked and recorded in our ledger before it leaves us, so the gift you give today comes with a history your family can trace.",
+    name: "Silver that carries the moment",
+    detail: "Recorded in our ledger",
+    piece: "Royal Tea Service",
   },
   {
     quote:
-      "Bought the set for my daughter's nikah. A year later one stone needed tightening after my own clumsiness, and they did it while I had tea.",
-    name: "Shabana K.",
-    detail: "Mother of the bride, Dubai",
-    piece: "Cascade Drop Diamond Set",
+      "Delivered inside our signature velvet-lined heirloom presentation case with tarnish-inhibiting archival flannel wrap.",
+    name: "The presentation box",
+    detail: "Velvet & cedar casing",
+    piece: "Silver Desk Clock",
   },
   {
     quote:
-      "I live in Toronto and was nervous buying diamonds over WhatsApp. They did a video call, showed every stone under the loupe, and it arrived insured in nine days.",
-    name: "Anjali M.",
-    detail: "Ordered from Canada",
-    piece: "Garden Cluster Ring",
+      "Each piece is accompanied by an embossed document of authenticity signed by our head registrar detailing catalogued provenance.",
+    name: "Certificate of authenticity",
+    detail: "Archival registrar folio",
+    piece: "Antique Silver Ganesha",
   },
   {
     quote:
-      "Three generations of us went in together and nobody rushed us. My grandmother checked every claw with her own loupe and approved.",
-    name: "The Menon family",
-    detail: "Wedding set, Abu Dhabi",
-    piece: "Chandelier Drop Diamond Set",
-  },
-  {
-    quote:
-      "Light enough that I forgot I was wearing them by the second hour of the sangeet, and they sparkled in every photo.",
-    name: "Ritika S.",
-    detail: "Bride, Dubai",
-    piece: "Spray Cluster Earrings",
-  },
-  {
-    quote:
-      "I bought it for myself after a promotion. They wrapped it like it was for someone else, which made me laugh.",
-    name: "Hina A.",
-    detail: "A gift to herself",
-    piece: "Swan Pendant Set",
+      "Preserved securely in sealed velvet and cedar casings within our private vault. Never displayed in commercial retail turnover or subjected to surface wear.",
+    name: "Kept in our vaults",
+    detail: "Christenings and corporate gifts",
+    piece: "Engraved Silver Urn",
   },
 ];
 
 export const HOME_FAQS = [
   {
-    question: "How do I know the quality of a diamond?",
-    answer:
-      "By the four Cs: carat, cut, colour and clarity. Ask us about any piece and we will give you the details of its stones, and show them to you under the loupe at the salon or on a video call.",
+    question: "Is it genuine sterling silver?",
+    answer: "Yes. Every piece is solid 925 sterling silver and carries its assay hallmark.",
   },
   {
-    question: "Why isn't the price printed on the page?",
+    question: "Why is it discounted?",
     answer:
-      "Because each piece is priced on its own stones and metal. Ask on WhatsApp and we send the price with every line of the calculation: the diamonds, the gold, the making and VAT.",
+      "We made these pieces years ago, when silver cost much less, and kept them in our vault. We're selling them at what they cost us then, not at today's silver price.",
   },
   {
-    question: "Can I choose my own diamond?",
+    question: "Can I return it?",
     answer:
-      "Yes. Tell us the shape, size and setting you have in mind, and we will show you stones to choose from before your ring is made.",
+      "Yes, within 30 days, as long as it's in its original condition and packaging. Every piece also carries our lifetime workshop warranty.",
   },
   {
-    question: "Can you make something to order?",
-    answer:
-      "Often, yes. Send us a photo or an idea on WhatsApp. Most designs can be adapted in size, stones and metal colour, and we will give you a timeline before you commit.",
+    question: "How is it shipped?",
+    answer: "Fully insured, and someone needs to sign for it on delivery.",
   },
   {
-    question: "How do I look after diamond jewellery?",
-    answer:
-      "Keep each piece in its own soft pouch so diamonds do not scratch other jewellery, put it on after perfume and lotion, and clean it gently with warm soapy water and a soft brush. Bring it to us any time to have the claws checked.",
+    question: "Can I have it gift-wrapped?",
+    answer: "Yes. At checkout you can add our gift wrapping with a wax seal and a handwritten note.",
+  },
+  {
+    question: "Will there be more pieces?",
+    answer: "No. The Vault Release is only what we have in storage. Once a piece is sold, it won't be restocked at this price.",
   },
 ];
+
+/** The contact page asks the same questions as the home page */
+export const FAQS = HOME_FAQS;

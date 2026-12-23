@@ -16,9 +16,9 @@ export function Faq() {
             <p className="t-kicker">Good to know</p>
             <h2 className="t-h2 mt-4">Frequently asked questions</h2>
             <p className="mt-5 max-w-[32ch] text-[16px] leading-[1.6] text-[var(--muted)]">
-              Can&apos;t find your answer?{" "}
+              Something we haven&apos;t covered? Write to us and a member of the workshop will reply.{" "}
               <a href={enquireHref()} target="_blank" rel="noopener noreferrer" className="font-serif-display text-[16px] text-[var(--terracotta)] hover:underline">
-                Message us on WhatsApp
+                Contact us
               </a>
               .
             </p>

@@ -4,9 +4,9 @@ import { ContactClient } from "@/components/ContactClient";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Say hello | Ambar House",
+  title: "Contact us | Fraser & Hawes",
   description:
-    "Visit Ambar House at Villa 21, Al Wasl Road, Jumeirah 1, Dubai. Book a private viewing or enquire about fine jewellery and independent watches.",
+    "Write to Fraser & Hawes, silversmiths since 1869, and a member of the workshop will reply.",
 };
 
 export default function ContactPage() {

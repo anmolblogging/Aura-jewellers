@@ -18,7 +18,7 @@ const MIXED = CATEGORY_INDEX.flatMap((c) => PRODUCTS.find((p) => p.category === 
 export function Showcase() {
   const [filter, setFilter] = useState<Filter>("all");
 
-  // Links like /#shop-rings select that category.
+  // Links like /#shop-decor select that category.
   useEffect(() => {
     const sync = () => {
       const m = window.location.hash.match(/^#shop-(\w+)$/);
@@ -46,9 +46,9 @@ export function Showcase() {
 
       <div className="container-site gutter">
         <SectionHeader
-          kicker="The showroom"
-          title="Find your expression"
-          description="Explore the world of Ambar House Diamonds & Gemstones. Every piece is available to order: open one to see it closer and ask for the price."
+          kicker="The Vault Collection"
+          title="Every piece from the Vault Release"
+          description="Every piece from the Vault Release, in one place. Made years ago in solid 925 sterling silver, now up to 50% off until 31 October."
         />
 
         {/* The tabs, with "View all" at the end of the line: it opens the whole of the chosen tab */}
@@ -94,8 +94,8 @@ export function Showcase() {
           <p className="mt-6 max-w-[56ch] font-serif-display text-[19px] leading-[1.4] text-[var(--muted)]">{CATEGORY_BLURBS[filter]}</p>
         )}
 
-        <ul className={`mt-head grid grid-cols-2 gap-grid md:grid-cols-3 ${filter === "all" ? "" : "xl:grid-cols-4"}`}>
-          {items.slice(0, filter === "all" ? 3 : 4).map((p, i) => (
+        <ul className={`mt-head grid grid-cols-2 gap-grid md:grid-cols-3 xl:grid-cols-4`}>
+          {items.slice(0, 4).map((p, i) => (
             <li key={p.name} className={rowItem(i)}>
               <ProductCard product={p} sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 50vw" />
             </li>

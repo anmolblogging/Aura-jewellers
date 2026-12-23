@@ -4,16 +4,17 @@ import { useState, FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Minus, ChevronDown } from "lucide-react";
 import { RevealText } from "./RevealText";
-import { IMAGES, SALON_INFO, FAQS } from "@/lib/aura-data";
+import { SALON_INFO, FAQS } from "@/lib/aura-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const INTEREST_OPTIONS = [
-  "Diamond necklace sets",
-  "Diamond earrings",
-  "Diamond rings",
-  "Bespoke commission",
-  "Care and repairs",
+  "Divinity",
+  "Art & Decor",
+  "Serveware",
+  "Accessories",
+  "Gift wrapping",
+  "Private commissions",
 ];
 
 const FIELD_BASE =
@@ -74,15 +75,14 @@ export function ContactClient() {
             <div className="md:col-span-5">
               <RevealText
                 as="h1"
-                text="Say hello"
+                text="Contact us"
                 immediate
                 delay={0.15}
                 className="ital-display text-[clamp(64px,9vw,128px)] leading-[0.92] text-[var(--ink)]"
               />
               <p className="t-body mt-8 max-w-[440px]">
-                Tell us the occasion, the date it needs to be ready by, and the piece you
-                can&apos;t stop thinking about. We read every note ourselves and reply within
-                the day, usually with a question or two.
+                Something we haven&apos;t covered? Write to us and a member of the workshop
+                will reply. Tell us the piece from the Vault, and the occasion if it&apos;s a gift.
               </p>
 
               <dl className="mt-12 space-y-8 md:mt-14">
@@ -98,7 +98,7 @@ export function ContactClient() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="t-kicker">The salon</dt>
+                  <dt className="t-kicker">The workshop</dt>
                   <dd className="mt-2 max-w-[400px] text-[15px] leading-relaxed text-[var(--muted)]">
                     <a
                       href={SALON_INFO.mapsHref}
@@ -108,7 +108,7 @@ export function ContactClient() {
                     >
                       {SALON_INFO.address}
                     </a>
-                    . Viewings by appointment, Arabic coffee included.
+                    . Viewings by appointment.
                   </dd>
                 </div>
                 <div>
@@ -118,8 +118,8 @@ export function ContactClient() {
                 <div>
                   <dt className="t-kicker">What happens next</dt>
                   <dd className="mt-2 max-w-[400px] text-[15px] leading-relaxed text-[var(--muted)]">
-                    We reply the same day to confirm a time. The pieces you asked about are laid
-                    out before you arrive, with their diamond certificates.
+                    A member of the workshop replies. Every piece ships fully insured, with its
+                    certificate of authenticity and presentation box.
                   </dd>
                 </div>
               </dl>
@@ -142,7 +142,7 @@ export function ContactClient() {
                     <p className="t-body">
                       We have your request for{" "}
                       <span className="text-[var(--ink)]">{formState.interest.toLowerCase()}</span>.
-                      Our salon team on Al Wasl Road will confirm your viewing within the day.
+                      A member of the workshop will reply.
                     </p>
                     <button
                       type="button"
@@ -157,7 +157,7 @@ export function ContactClient() {
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit}>
-                    <p className="t-kicker">Book a private viewing</p>
+                    <p className="t-kicker">Write to us</p>
                     <p className="t-h3 mt-4">A few lines is plenty.</p>
 
                     <div className="mt-8 space-y-7">
@@ -245,7 +245,7 @@ export function ContactClient() {
                         <textarea
                           id="notes"
                           rows={3}
-                          placeholder="A piece you saw, a budget, an occasion"
+                          placeholder="A piece from the Vault, an occasion, gift wrapping"
                           value={formState.notes}
                           onChange={(e) => setFormState({ ...formState, notes: e.target.value })}
                           className={`${FIELD_BASE} resize-none py-3 leading-relaxed`}
@@ -267,7 +267,7 @@ export function ContactClient() {
         </div>
       </section>
 
-      {/* The salon itself, wide, before the questions */}
+      {/* The vault, wide, before the questions */}
       <section className="pb-[var(--section)]">
         <div className="container-site gutter">
           <figure>
@@ -277,15 +277,15 @@ export function ContactClient() {
                 className="group relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-soft)] md:aspect-[21/9]"
               >
                 <img
-                  src={IMAGES.salonClosing}
-                  alt="The Ambar House salon on Al Wasl Road"
+                  src="/silver/hero_wide.jpg"
+                  alt="Fraser & Hawes silver from the vault"
                   className="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]"
                 />
               </div>
             </div>
             <figcaption className="mt-3 flex justify-between gap-4 font-serif-display text-[14px] text-[var(--muted)]">
-              <span>The viewing room, Villa 21</span>
-              <span className="hidden sm:inline">Al Wasl Road, Jumeirah 1</span>
+              <span>Fraser &amp; Hawes, silversmiths since 1869</span>
+              <span className="hidden sm:inline">The Vault Release</span>
             </figcaption>
           </figure>
         </div>
@@ -298,7 +298,7 @@ export function ContactClient() {
             <div className="lg:col-span-5">
               <RevealText
                 as="h2"
-                text="Before you visit"
+                text="Something we haven't covered?"
                 className="t-h2"
               />
             </div>

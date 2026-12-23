@@ -5,11 +5,11 @@ import { CircleLink } from "./CircleLink";
 import { NAV_CATEGORIES, SALON_INFO, enquireHref } from "@/lib/aura-data";
 
 const HOUSE = [
-  { label: "About the house", href: "/#about" },
-  { label: "The showroom", href: "/showroom" },
-  { label: "Favourites", href: "/#vault" },
-  { label: "How pricing works", href: "/#price-guide" },
-  { label: "Visit us", href: "/contact" },
+  { label: "The Vault", href: "/#vault" },
+  { label: "Our story", href: "/#about" },
+  { label: "Craft", href: "/#four-cs" },
+  { label: "Gifting", href: "/#loved-by" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 const SOCIAL = [
@@ -36,16 +36,14 @@ export function Footer() {
         <div>
           <div>
             <p className="max-w-[20ch] ital-display text-[clamp(36px,4.6vw,68px)] leading-[1.05]">
-              Come and see the pieces in person, or ask us anything on WhatsApp.
+              The vault won&apos;t stay open for long.
             </p>
-            <a
-              href={enquireHref()}
-              target="_blank"
-              rel="noopener noreferrer"
+            <CircleLink
+              href="/#shop"
               className="mt-6 inline-block font-serif-display text-[20px] underline decoration-[var(--gold-soft)] underline-offset-[6px] hover:decoration-[var(--ivory)]"
             >
-              Write to us on WhatsApp
-            </a>
+              Shop the collection
+            </CircleLink>
           </div>
         </div>
 
@@ -53,7 +51,7 @@ export function Footer() {
         <div className="mt-block grid gap-y-[var(--head-gap)] border-t border-[var(--ivory)]/25 pt-[var(--head-gap)] md:grid-cols-12 md:gap-x-[var(--grid-x)]">
           <div className="md:col-span-4">
             <p className="font-serif-display text-[24px]">Newsletter</p>
-            <p className="mt-2 text-[15px] text-[var(--ivory)]/70">New collections and events, a few times a year.</p>
+            <p className="mt-2 text-[15px] text-[var(--ivory)]/70">News from the workshop, a few times a year.</p>
             {subscribed ? (
               <p className="mt-6 text-[14px] text-[var(--ivory)]/80">Thank you. We&apos;ll write soon.</p>
             ) : (
@@ -76,7 +74,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-grid sm:grid-cols-3 md:col-span-7 md:col-start-6">
             <div>
-              <p className="t-label text-[var(--gold-soft)]">Jewellery</p>
+              <p className="t-label text-[var(--gold-soft)]">Shop</p>
               <ul className="mt-5 space-y-2.5 text-[15px]">
                 {NAV_CATEGORIES.map((l) => (
                   <li key={l.label}>
@@ -88,7 +86,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <p className="t-label text-[var(--gold-soft)]">The house</p>
+              <p className="t-label text-[var(--gold-soft)]">About</p>
               <ul className="mt-5 space-y-2.5 text-[15px]">
                 {HOUSE.map((l) => (
                   <li key={l.label}>
@@ -100,7 +98,7 @@ export function Footer() {
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <p className="t-label text-[var(--gold-soft)]">Visit</p>
+              <p className="t-label text-[var(--gold-soft)]">Help</p>
               <address className="mt-5 space-y-2.5 text-[15px] not-italic text-[var(--ivory)]/85">
                 <p>
                   <a href={SALON_INFO.mapsHref} target="_blank" rel="noopener noreferrer" className="hover:underline">
@@ -122,13 +120,13 @@ export function Footer() {
 
       {/* The name, very large, in Devanagari */}
       <p aria-hidden="true" className="mt-block select-none whitespace-nowrap text-center font-deva text-[22vw] leading-[1.05] text-[var(--rose)] md:text-[17vw]">
-        अंबर हाउस
+        फ्रेज़र हॉज़
       </p>
 
       <div className="container-site gutter">
         <div className="flex flex-col gap-4 border-t border-[var(--ivory)]/25 py-6 text-[13px] text-[var(--ivory)]/70 md:flex-row md:items-center md:justify-between">
           <p>
-            © 2026 Ambar House · Diamonds &amp; Gemstones.
+            © 2026 Fraser &amp; Hawes Silversmiths. Silversmiths since 1869.
           </p>
           <ul className="t-label flex gap-6 text-[var(--ivory)]/85">
             {SOCIAL.map((s) => (

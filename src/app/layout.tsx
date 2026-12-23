@@ -29,9 +29,9 @@ const deva = Tiro_Devanagari_Hindi({
 });
 
 export const metadata: Metadata = {
-  title: "Ambar House | Diamonds & Gemstones, Dubai",
+  title: "The Vault Release | Fraser & Hawes — Silversmiths Since 1869",
   description:
-    "Diamond jewellery set by hand in 18 karat gold: diamond necklace sets, studs and drop earrings, halo and cocktail rings, with certified natural diamonds.",
+    "Silver made at yesterday's price. Yours today. We made these pieces years ago, before silver's price rise. Now we're passing that on, with up to 50% off.",
 };
 
 export default function RootLayout({

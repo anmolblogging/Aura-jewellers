@@ -18,7 +18,7 @@ export const SHOWROOM_SLUGS: ShowroomSlug[] = ["all", ...CATEGORY_INDEX.map((c) 
 
 export const SHOWROOM_TITLE: Record<ShowroomSlug, string> = { all: "All pieces", ...CATEGORY_LABELS };
 export const SHOWROOM_BLURB: Record<ShowroomSlug, string> = {
-  all: "Every piece in the showroom: diamond necklaces and sets, earrings and rings, each available to order. Open one to see it closer and ask for the price.",
+  all: "Every piece from the Vault Release, in one place.",
   ...CATEGORY_BLURBS,
 };
 
@@ -44,11 +44,11 @@ export function ShowroomPage({ slug }: { slug: ShowroomSlug }) {
                   </li>
                   <li aria-hidden="true" className="text-[var(--gold)]">·</li>
                   {slug === "all" ? (
-                    <li aria-current="page" className="text-[var(--ink)]">Showroom</li>
+                    <li aria-current="page" className="text-[var(--ink)]">The Vault Collection</li>
                   ) : (
                     <>
                       <li>
-                        <CircleLink href={collectionHref("all")} className="hover:text-[var(--ink)]">Showroom</CircleLink>
+                        <CircleLink href={collectionHref("all")} className="hover:text-[var(--ink)]">The Vault Collection</CircleLink>
                       </li>
                       <li aria-hidden="true" className="text-[var(--gold)]">·</li>
                       <li aria-current="page" className="text-[var(--ink)]">{SHOWROOM_TITLE[slug]}</li>
@@ -65,8 +65,8 @@ export function ShowroomPage({ slug }: { slug: ShowroomSlug }) {
             {/* Heading */}
             <div className="mt-10 grid gap-5 md:grid-cols-12 md:items-end md:gap-x-[var(--grid-x)]">
               <div className="md:col-span-7">
-                <Kicker>{slug === "all" ? "Ambar House" : "The showroom"}</Kicker>
-                <h1 className="t-h2 mt-4">{slug === "all" ? "The showroom" : SHOWROOM_TITLE[slug]}</h1>
+                <Kicker>{slug === "all" ? "Fraser & Hawes" : "The Vault Collection"}</Kicker>
+                <h1 className="t-h2 mt-4">{slug === "all" ? "The Vault Collection" : SHOWROOM_TITLE[slug]}</h1>
               </div>
               <p className="text-[16px] leading-[1.6] text-[var(--muted)] md:col-span-4 md:col-start-9 md:pb-2">
                 {SHOWROOM_BLURB[slug]}

@@ -3,12 +3,12 @@ import { CircleLink } from "../CircleLink";
 import { enquireHref, productByName } from "@/lib/aura-data";
 import { Lotus } from "../home/Ornament";
 
-const PIECE = productByName("Cascade Drop Diamond Set");
+const PIECE = productByName("Victorian Silver Vase");
 
 const NOTES = [
-  { label: "Stones", text: "Natural diamonds, certified, with carat, colour and clarity on every tag." },
-  { label: "Focus", text: "Diamond necklace sets, studs and drops, halo and cocktail rings." },
-  { label: "Now", text: "Prices and certificates for any piece, on WhatsApp.", link: "Ask us" },
+  { label: "Made", text: "Crafted years ago, before silver's recent rise, in solid 925 sterling." },
+  { label: "Kept", text: "Never sold. Kept in velvet and cedar in our private vault since." },
+  { label: "Released", text: "Up to 50% off, until 31 October. Once a piece is gone, it's gone.", link: "Ask us" },
 ];
 
 /* Thin, high-contrast Fraunces at its largest optical size, as on a title page */
@@ -20,9 +20,9 @@ export function Hero() {
       <div className="container-site gutter">
         {/* Folio line */}
         <div className="t-label fade-in flex items-center justify-between gap-4 pt-[30px] text-[var(--muted)]" style={{ animationDelay: "0.2s" }}>
-          <span className="text-[var(--terracotta)]">Al Wasl Road · Dubai</span>
-          <span className="hidden md:inline">Diamonds &amp; Gemstones</span>
-          <span>Certified diamonds</span>
+          <span className="text-[var(--terracotta)]">Silversmiths since 1869</span>
+          <span className="hidden md:inline">The Vault Release</span>
+          <span>Up to 50% off, until 31 October</span>
         </div>
 
         <div className="relative pb-10 pt-6 md:h-[clamp(520px,42vw,590px)] md:pb-0 md:pt-4">
@@ -31,29 +31,29 @@ export function Hero() {
           <h1 className="relative z-20">
             <span className="line-mask">
               <span className={`line-up ${TITLE} text-[26vw] text-[var(--ink)] md:text-[clamp(120px,15vw,200px)]`} style={{ animationDelay: "0.3s" }}>
-                Ambar
+                Fraser
               </span>
             </span>
             <span className="line-mask mt-[-0.04em] md:absolute md:right-[2%] md:top-[clamp(250px,23vw,330px)] md:mt-0">
               <span className={`line-up ${TITLE} text-right text-[26vw] text-[var(--terracotta)] md:text-[clamp(110px,13.5vw,180px)]`} style={{ animationDelay: "0.5s" }}>
-                House
+                &amp; Hawes
               </span>
             </span>
           </h1>
 
           <div className="fade-in relative z-10 mt-4 max-w-[330px] md:mt-3" style={{ animationDelay: "0.85s" }}>
-            <p className="font-deva text-[28px] leading-none text-[var(--gold)] md:text-[32px]">अंबर हाउस</p>
-            <p className="mt-6 font-serif-display text-[26px] leading-[1.15] text-[var(--ink)]">A new expression of Ambar</p>
+            <p className="font-deva text-[28px] leading-none text-[var(--gold)] md:text-[32px]">फ्रेज़र एंड हॉज़</p>
+            <p className="mt-6 font-serif-display text-[26px] leading-[1.15] text-[var(--ink)]">Silver made at yesterday&apos;s price. Yours today.</p>
             <p className="mt-3 text-[16px] leading-[1.6] text-[var(--muted)]">
-              Where the brilliance of diamonds meets the character of colour. Rings, earrings and necklaces,
-              set by hand with natural diamonds, emeralds, rubies and sapphires.
+              We made these pieces years ago, before silver&apos;s price rise. Now we&apos;re passing that on, with up
+              to 50% off.
             </p>
             <CircleLink href="/#shop" className="mt-5 inline-flex items-center gap-2 font-serif-display text-[19px] text-[var(--terracotta)] hover:underline">
-              Explore the collection <span aria-hidden="true" className="text-[15px]">+</span>
+              Shop the collection <span aria-hidden="true" className="text-[15px]">+</span>
             </CircleLink>
           </div>
 
-          {/* The arch, tucked against the end of "Ambar" */}
+          {/* The arch, tucked against the end of "Fraser" */}
           <div className="relative mx-auto mt-10 w-[64vw] max-w-[300px] md:absolute md:left-[47%] md:top-[clamp(20px,2vw,32px)] md:mt-0 md:w-[clamp(220px,20vw,270px)]">
             <div aria-hidden="true" className="absolute -inset-[35%] rounded-full bg-[radial-gradient(closest-side,rgba(221,169,162,0.5),transparent)]" />
             <div
@@ -63,7 +63,7 @@ export function Hero() {
             >
               <div className="rounded-t-full bg-[#f6ecd7] p-[3px]">
                 <div className="arch relative aspect-[3/4.3]">
-                  <Image src={PIECE.image} alt={`${PIECE.name}, set with diamonds`} fill preload sizes="(min-width: 768px) 20vw, 64vw" className="hero-settle object-cover" />
+                  <Image src={PIECE.image} alt={`${PIECE.name}, solid 925 sterling silver`} fill preload sizes="(min-width: 768px) 20vw, 64vw" className="hero-settle object-cover" />
                 </div>
               </div>
             </div>

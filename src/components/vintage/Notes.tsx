@@ -33,8 +33,8 @@ function LeftPage({ l, k }: { l: Letter; k: number }) {
   return (
     <div className="relative flex h-full flex-col px-[8%] pb-6 pt-7" style={PAPER}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: SPINE.left }} />
-      <p className="t-label relative text-center text-[9px] text-[var(--muted-2)]">Letters to Ambar House</p>
-      <div className="relative mx-auto mt-6 w-[62%] max-w-[250px] flex-1">
+      <p className="t-label relative text-center text-[9px] text-[var(--muted-2)]">Gifting from the vault</p>
+      <div className="relative mx-auto mt-6 w-[62%] max-w-[min(250px,27svh)] flex-1">
         <div className="rounded-t-full border border-[var(--gold)]/70 bg-[var(--rose)]/70 p-[6px] shadow-[0_14px_26px_-18px_rgba(42,31,26,0.7)]">
           <div className="arch relative aspect-[3/4] bg-[#e9d6b4]">
             <Image src={l.product.image} alt={l.product.name} fill sizes="250px" className="object-cover [filter:sepia(0.12)_contrast(1.02)]" />
@@ -54,7 +54,7 @@ function RightPage({ l, k }: { l: Letter; k: number }) {
   return (
     <div className="relative flex h-full flex-col px-[9%] pb-6 pt-7" style={PAPER}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: SPINE.right }} />
-      <p className="t-label relative text-center text-[9px] text-[var(--muted-2)]">The Ambar woman · {pad(k + 1)}</p>
+      <p className="t-label relative text-center text-[9px] text-[var(--muted-2)]">Silver that carries the moment · {pad(k + 1)}</p>
 
       {/* On a phone the book shows one page, so the piece sits small at the top */}
       <div className="relative mx-auto mt-5 w-[86px] md:hidden">
@@ -87,8 +87,8 @@ function RightPage({ l, k }: { l: Letter; k: number }) {
 type Turn = { from: number; to: number; dir: "fwd" | "back" };
 
 /**
- * Customers' letters, bound into an old book. Each letter is a spread: the
- * piece on the left page, the letter on the right. The pages turn on their own
+ * The gifting notes, bound into an old book. Each note is a spread: the
+ * piece on the left page, the note on the right. The pages turn on their own
  * while the book is in view, or when a page number is chosen.
  */
 export function Notes() {
@@ -129,11 +129,11 @@ export function Notes() {
       <div className="container-site gutter">
         <div className="grid gap-5 border-b border-[var(--gold)]/50 pb-5 md:grid-cols-12 md:items-end md:gap-x-[var(--grid-x)]">
           <div className="md:col-span-7">
-            <p className="t-kicker">The Ambar woman</p>
-            <h2 className="t-h2 mt-4">For women who define their own brilliance</h2>
+            <p className="t-kicker">Gifting</p>
+            <h2 className="t-h2 mt-4">Weddings, anniversaries, corporate gifts, christenings.</h2>
           </div>
           <p className="text-[16px] leading-[1.6] text-[var(--muted)] md:col-span-4 md:col-start-9 md:pb-2">
-            She chooses jewellery that feels personal. Sometimes delicate. Sometimes expressive. Always her own. In her words:
+            Any piece from the Vault can be wrapped for the occasion, and comes with a history your family can trace.
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export function Notes() {
             {/* Page edges, stacked under the open pages */}
             <div aria-hidden="true" className="absolute inset-x-[16px] bottom-[5px] h-[8px] rounded-b-[3px] bg-[repeating-linear-gradient(to_bottom,#efe3c8_0_1px,#d9c7a2_1px_2px)] md:inset-x-[22px] md:bottom-[7px]" />
 
-            <div className="relative grid h-[600px] [perspective:2400px] max-md:overflow-hidden md:h-[clamp(500px,46vw,600px)] md:grid-cols-2">
+            <div className="relative grid h-[600px] [perspective:2400px] max-md:overflow-hidden md:h-[clamp(420px,min(46vw,calc(100svh-250px)),600px)] md:grid-cols-2">
               <div className="hidden md:block">
                 <LeftPage l={LETTERS[leftK]} k={leftK} />
               </div>
@@ -197,8 +197,8 @@ export function Notes() {
         </div>
 
         {/* Page numbers; a gold line runs out under the letter being read */}
-        <div className="mx-auto mt-head flex max-w-[1080px] items-center justify-between gap-6 border-t border-[var(--gold)]/50 pt-5">
-          <div role="tablist" aria-label="Customer letters" className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="mx-auto mt-5 flex max-w-[1080px] items-center justify-between gap-6 border-t border-[var(--gold)]/50 pt-4">
+          <div role="tablist" aria-label="Gifting pages" className="flex flex-wrap gap-x-5 gap-y-2">
             {LETTERS.map((l, k) => {
               const on = k === (turn ? turn.to : i);
               return (
@@ -207,7 +207,7 @@ export function Notes() {
                   type="button"
                   role="tab"
                   aria-selected={on}
-                  aria-label={`Letter from ${l.name}`}
+                  aria-label={`Page: ${l.name}`}
                   onClick={() => go(k)}
                   className={`relative cursor-pointer pb-1.5 font-serif-display text-[15px] tabular-nums transition-colors ${
                     on ? "text-[var(--terracotta)]" : "text-[var(--muted)] hover:text-[var(--ink)]"

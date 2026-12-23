@@ -14,6 +14,7 @@ import {
   collectionHref,
   enquireHref,
   pieceBySlug,
+  rupees,
 } from "@/lib/aura-data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const piece = pieceBySlug((await params).slug);
   if (!piece) return {};
   return {
-    title: `${piece.name} | Ambar House`,
-    description: `${piece.name}: ${piece.note.toLowerCase()}. Natural diamonds, set by hand in 18K gold. Ask for the price on WhatsApp.`,
+    title: `${piece.name} | Fraser & Hawes`,
+    description: `${piece.name}: ${piece.note}. Made years ago in solid 925 sterling silver, now ${rupees(piece.now)} in the Vault Release, 50% below the original.`,
     openGraph: { images: [piece.images[0].src] },
   };
 }
@@ -64,14 +65,12 @@ export default async function PiecePage({ params }: Props) {
   const category = CATEGORY_LABELS[piece.category];
   const ask = enquireHref(piece.name);
 
-  // Other pieces from the same category, one card per piece (not per photograph)
-  const seen = new Set<string>([`/pieces/${piece.slug}`]);
-  const related = PRODUCTS.filter((p) => {
-    const page = p.href.split("#")[0];
-    if (p.category !== piece.category || seen.has(page)) return false;
-    seen.add(page);
-    return true;
-  }).slice(0, 4);
+  // You may also like: pieces from the same category first, then the rest of the vault
+  const others = PRODUCTS.filter((p) => p.href !== `/pieces/${piece.slug}`);
+  const related = [
+    ...others.filter((p) => p.category === piece.category),
+    ...others.filter((p) => p.category !== piece.category),
+  ].slice(0, 4);
 
   return (
     <>
@@ -105,7 +104,7 @@ export default async function PiecePage({ params }: Props) {
 
             {/* The description, kept in view while the photographs scroll */}
             <div className="lg:sticky lg:top-[110px] lg:self-start">
-              <Kicker deva="हीरा">{piece.isSet ? "Necklace set" : category} · Diamonds</Kicker>
+              <Kicker deva="चाँदी">{category} · Solid 925 sterling silver</Kicker>
               <h1 className="ital-display mt-4 text-[44px] leading-[1] md:text-[60px]">
                 <span className="line-mask">
                   <span className="line-up" style={{ animationDelay: "0.45s" }}>{piece.name}</span>
@@ -116,40 +115,38 @@ export default async function PiecePage({ params }: Props) {
               <Divider className="my-7" />
 
               <p className="max-w-[52ch] text-[16px] leading-[1.65] text-[var(--muted)]">
-                {piece.isSet
-                  ? "A necklace with the earrings made to go with it, photographed on the bust and laid flat so you can see every stone. The pieces can be ordered together or on their own."
-                  : notes.story}
+                {piece.note}. Made years ago in solid 925 sterling silver at our own benches, and kept in the vault since, so it reaches you as it left the workshop.
               </p>
 
               <dl className="mt-7 border-y border-[var(--gold)]/50">
-                <Row label="Diamonds">Natural, certified, details on request</Row>
-                <Row label="Metal">18 karat gold, yellow, white or rose</Row>
-                {piece.code && <Row label="Reference">{piece.code}</Row>}
-                <Row label="Fit">{notes.fit}</Row>
-                <Row label="Delivery">Insured, UAE and worldwide</Row>
+                {piece.code && <Row label="Piece no.">{piece.code}</Row>}
+                <Row label="Category">{category}</Row>
+                <Row label="Material">Solid 925 sterling silver</Row>
+                <Row label="Hallmark">Assay hallmarked</Row>
+                <Row label="Detail">{piece.note}</Row>
               </dl>
 
               {/* Price */}
               <div className="panel mt-8 p-6 md:p-7">
                 <div className="flex items-baseline justify-between gap-4">
-                  <p className="ital-display text-[30px] leading-none text-[var(--burgundy)]">Price on request</p>
-                  <p className="t-label text-[9px] text-[var(--muted-2)]">Certificate included</p>
+                  <p className="ital-display text-[30px] leading-none text-[var(--burgundy)]">{rupees(piece.now)}</p>
+                  <p className="t-label text-[9px] text-[var(--muted-2)]">Was {rupees(piece.was)}</p>
                 </div>
                 <p className="mt-3 text-[14px] leading-[1.6] text-[var(--muted)]">
-                  Every diamond is priced on its own, so we send the price on WhatsApp the day you ask, with the four C&rsquo;s of every stone and each line of the sum.
+                  Vault Release price, 50% below the original. Ships fully insured, with its certificate of authenticity and presentation box.
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a href={ask} target="_blank" rel="noopener noreferrer" className="btn-solid flex-1">
-                    Ask for the price
+                    Ask about this piece
                   </a>
                   <CircleLink href="/contact" className="btn-outline flex-1">
-                    See it at the salon
+                    Contact us
                   </CircleLink>
                 </div>
               </div>
 
               <p className="mt-6 text-[14px] text-[var(--muted)]">
-                <span className="t-label mr-3 text-[10px] text-[var(--muted-2)]">Wear with</span>
+                <span className="t-label mr-3 text-[10px] text-[var(--muted-2)]">Care</span>
                 {notes.wear}
               </p>
             </div>
@@ -157,17 +154,17 @@ export default async function PiecePage({ params }: Props) {
         </div>
         </div>
 
-        {/* How the price is reached, set out as a bill */}
+        {/* The Vault Release price, set out as a bill */}
         <section className="bg-[var(--bg-soft)] section-y">
           <div className="container-site gutter grid grid-cols-1 gap-[var(--block-gap)] md:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
             <div>
-              <Kicker>Priced by the stone</Kicker>
-              <h2 className="t-h2 mt-4">How we work out your price</h2>
+              <Kicker>Crafted earlier. Priced then.</Kicker>
+              <h2 className="t-h2 mt-4">About this piece</h2>
               <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.65] text-[var(--muted)]">
-                No two diamonds are alike. When you ask, we list every stone in the piece with its grade and certificate, and write the bill out for you, line by line, before you decide anything.
+                {notes.story}
               </p>
               <CircleLink href="/#price-guide" className="mt-6 inline-block font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
-                Read the price guide →
+                How we make it →
               </CircleLink>
             </div>
 
@@ -177,21 +174,21 @@ export default async function PiecePage({ params }: Props) {
               style={{ background: "var(--ivory)", boxShadow: "inset 0 0 0 5px var(--ivory), inset 0 0 0 6px rgba(169, 126, 47, 0.35)" }}
             >
               <div className="flex items-baseline justify-between border-b border-[var(--gold)]/60 pb-3">
-                <p className="font-serif-display text-[20px]">Ambar House</p>
-                <p className="t-label text-[9px] text-[var(--muted-2)]">Estimate · {piece.name}</p>
+                <p className="font-serif-display text-[20px]">Fraser &amp; Hawes</p>
+                <p className="t-label text-[9px] text-[var(--muted-2)]">{piece.code} · {piece.name}</p>
               </div>
               <ol>
-                <BillLine n="i." label="Centre diamond" value="by its four C's" />
-                <BillLine n="ii." label="Accent diamonds" value="total carat weight" />
-                <BillLine n="iii." label="Coloured gemstones" value="if any" />
-                <BillLine n="iv." label="Hand-set 18K mount" value="claws & pavé" />
-                <BillLine n="v." label="Diamond certificate" value="included" />
-                <BillLine n="vi." label="VAT" value="as applicable" />
+                <BillLine n="i." label="Original price" value={rupees(piece.was)} />
+                <BillLine n="ii." label="Vault Release benefit" value={`− ${rupees(piece.was - piece.now)}`} />
+                <BillLine n="iii." label="Certificate of authenticity" value="included" />
+                <BillLine n="iv." label="Presentation box" value="included" />
+                <BillLine n="v." label="Insured shipping" value="included" />
+                <BillLine n="vi." label="Returns" value="within 30 days" />
               </ol>
               <div className="mt-5 flex items-baseline justify-between">
-                <p className="t-label text-[10px]">Your price</p>
+                <p className="t-label text-[10px]">Vault Release price</p>
                 <a href={ask} target="_blank" rel="noopener noreferrer" className="ital-display text-[26px] text-[var(--terracotta)] hover:underline">
-                  Ask on WhatsApp →
+                  {rupees(piece.now)} →
                 </a>
               </div>
             </div>
@@ -202,7 +199,7 @@ export default async function PiecePage({ params }: Props) {
           <section className="section-y">
             <div className="container-site gutter">
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                <h2 className="t-h2">More {category.toLowerCase()}</h2>
+                <h2 className="t-h2">You may also like</h2>
                 <CircleLink href={collectionHref(piece.category)} className="font-serif-display text-[17px] text-[var(--terracotta)] hover:underline">
                   See them all →
                 </CircleLink>

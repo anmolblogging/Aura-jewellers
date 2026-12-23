@@ -2,12 +2,12 @@ import { Lotus } from "./Ornament";
 
 /* What the house makes, in English and in Devanagari, as on an old shop board */
 const WORDS = [
-  { en: "Diamond Sets", hi: "हीरे का हार" },
-  { en: "Solitaires", hi: "हीरा" },
-  { en: "Halo Rings", hi: "अंगूठी" },
-  { en: "Diamond Studs", hi: "टॉप्स" },
-  { en: "Drop Earrings", hi: "झुमके" },
-  { en: "Cocktail Rings", hi: "चमक" },
+  { en: "Idols", hi: "मूर्ति" },
+  { en: "Mandirs", hi: "मंदिर" },
+  { en: "Vases", hi: "फूलदान" },
+  { en: "Tea Services", hi: "चायदानी" },
+  { en: "Trophies", hi: "ट्रॉफ़ी" },
+  { en: "Desk Clocks", hi: "घड़ी" },
 ];
 
 
@@ -36,7 +36,7 @@ export function Marquee() {
             <Row />
             <Row />
           </div>
-          <p className="sr-only">Diamond sets, solitaires, halo rings, diamond studs, drop earrings and cocktail rings</p>
+          <p className="sr-only">Idols, mandirs, vases, tea services, trophies and desk clocks in solid sterling silver</p>
         </div>
       </div>
     </div>

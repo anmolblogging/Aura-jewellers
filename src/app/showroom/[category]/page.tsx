@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   if (!isCategory(category)) return {};
   return {
-    title: `${SHOWROOM_TITLE[category]} | Ambar House`,
+    title: `${SHOWROOM_TITLE[category]} | The Vault Collection | Fraser & Hawes`,
     description: SHOWROOM_BLURB[category],
   };
 }

@@ -9,14 +9,14 @@ import { Search, X } from "lucide-react";
 import { CATEGORY_LABELS, NAV_CATEGORIES, PRODUCTS, SALON_INFO, enquireHref } from "@/lib/aura-data";
 
 const LEFT = [
-  { label: "About", href: "/#about" },
-  { label: "Favourites", href: "/#vault" },
-  { label: "Showroom", href: "/showroom" },
+  { label: "The Vault", href: "/#vault" },
+  { label: "Collections", href: "/showroom" },
+  { label: "Our story", href: "/#about" },
 ];
 
 const RIGHT = [
-  { label: "Pricing", href: "/#price-guide" },
-  { label: "Visit", href: "/contact" },
+  { label: "Craft", href: "/#four-cs" },
+  { label: "Gifting", href: "/#loved-by" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -57,16 +57,16 @@ export function Navbar() {
       <header className="sticky inset-x-0 top-0 z-50 flex flex-col items-center bg-[#f2e8d5]/[0.86] text-[var(--ink)] backdrop-blur-[10px]">
         <div className="container-site gutter flex items-center justify-between gap-6 py-5 md:py-6 xl:py-7">
           {/* Seal and name, as on a letterhead */}
-          <CircleLink href="/" aria-label="Ambar House, home" className="flex items-center gap-3 whitespace-nowrap">
+          <CircleLink href="/" aria-label="Fraser & Hawes, home" className="flex items-center gap-3 whitespace-nowrap">
             <span
               aria-hidden="true"
               className="flex h-10 w-10 items-center justify-center rounded-[20px_20px_4px_4px] bg-[var(--terracotta)] pt-1 font-deva text-[26px] leading-none text-[#f2e8d5]"
             >
-              अ
+              फ़
             </span>
             <span className="flex flex-col">
-              <span className="font-serif-display text-[20px] leading-[1.2] sm:text-[23px]">Ambar House</span>
-              <span className="t-label mt-0.5 text-[9px] tracking-[0.22em] text-[var(--terracotta)]">Diamonds &amp; Gemstones</span>
+              <span className="font-serif-display text-[20px] leading-[1.2] sm:text-[23px]">Fraser &amp; Hawes</span>
+              <span className="t-label mt-0.5 text-[9px] tracking-[0.22em] text-[var(--terracotta)]">Silversmiths since 1869</span>
             </span>
           </CircleLink>
 
@@ -125,7 +125,7 @@ export function Navbar() {
             aria-label="Menu"
           >
             <div className="gutter flex h-[72px] shrink-0 items-center justify-between">
-              <span className="whitespace-nowrap font-serif-display text-[19px] font-medium tracking-[0.24em] sm:text-[24px]">AMBAR HOUSE</span>
+              <span className="whitespace-nowrap font-serif-display text-[19px] font-medium tracking-[0.24em] sm:text-[24px]">FRASER &amp; HAWES</span>
               <button type="button" onClick={() => setMenuOpen(false)} className="t-label cursor-pointer">
                 Close
               </button>
@@ -152,7 +152,7 @@ export function Navbar() {
             </ul>
 
             <div className="gutter mt-10">
-              <p className="t-label text-[var(--muted-2)]">Jewellery</p>
+              <p className="t-label text-[var(--muted-2)]">The Vault Collection</p>
               <ul className="mt-4 grid grid-cols-2 gap-y-3 text-[15px]">
                 {NAV_CATEGORIES.map((c) => (
                   <li key={c.label}>
